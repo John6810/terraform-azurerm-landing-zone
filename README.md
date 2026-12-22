@@ -2,10 +2,6 @@
 
 This repository is a reading guide to my work on Azure infrastructure. The deployment code and environment configurations are private. This repository contains no Terraform modules.
 
-## Try the public code
-
-The separate [Azure platform reference](https://github.com/John6810/azure-platform-reference) uses fictional data. It models hub-and-spoke networking, a private Blob endpoint and DNS ownership. Run the [Terraform tests](https://github.com/John6810/azure-platform-reference/tree/main/tests) without Azure credentials.
-
 ## Start with the engineering decisions
 
 1. **[Building the first landing zone](https://jonathan-aerts.dev/blog/azure-landing-zone)** covers network design, naming conventions and module interfaces.
