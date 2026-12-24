@@ -1,0 +1,98 @@
+{
+  "mg-con": {
+    "policy_assignments": {
+      "Enable-DDoS-VNET": {
+        "parameters": {
+          "ddosPlan": "{\"value\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example-management/providers/Microsoft.Network/ddosProtectionPlans/ddos-example\"}"
+        }
+      }
+    }
+  },
+  "mg-idt": {
+    "policy_assignments": {
+      "Deploy-VM-Backup": {
+        "parameters": {
+          "exclusionTagValue": "{\"value\":[\"NoBackup\",\"OfflineExample\"]}"
+        }
+      }
+    }
+  },
+  "mg-lz": {
+    "policy_assignments": {
+      "Deploy-AMBA-VMSS": {
+        "parameters": {
+          "ALZManagementSubscriptionId": "{\"value\":\"00000000-0000-0000-0000-000000000001\"}",
+          "ALZMonitorResourceGroupLocation": "{\"value\":\"germanywestcentral\"}",
+          "ALZMonitorResourceGroupName": "{\"value\":\"rg-example-monitoring\"}",
+          "ALZMonitorResourceGroupTags": "{\"value\":{\"Purpose\":\"OfflineContract\"}}",
+          "BYOUserAssignedManagedIdentityResourceId": "{\"value\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example-management/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-example-ama\"}"
+        }
+      },
+      "Deploy-VMSS-ChangeTrack": {
+        "not_scopes": [
+          "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example-aks-nodes"
+        ]
+      },
+      "Deploy-VMSS-Monitoring": {
+        "not_scopes": [
+          "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example-aks-nodes"
+        ]
+      },
+      "Enable-DDoS-VNET": {
+        "parameters": {
+          "ddosPlan": "{\"value\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example-management/providers/Microsoft.Network/ddosProtectionPlans/ddos-example\"}"
+        }
+      },
+      "Enforce-GR-KeyVault": {
+        "parameters": {
+          "minimumSecretsLifeDaysBeforeExpiry": "{\"value\":30}"
+        }
+      }
+    }
+  },
+  "mg-lzr": {
+    "policy_assignments": {
+      "Deploy-ASC-Monitoring": {
+        "parameters": {
+          "allowedContainerImagesInKubernetesClusterRegex": "{\"value\":\"^(mcr\\\\.microsoft\\\\.com|[a-z0-9]+\\\\.azurecr\\\\.io)/.*$\"}"
+        }
+      },
+      "Deploy-MDFC-Config-H224": {
+        "parameters": {
+          "ascExportResourceGroupLocation": "{\"value\":\"germanywestcentral\"}",
+          "emailSecurityContact": "{\"value\":\"security@example.invalid\"}",
+          "enableAscForAppServices": "{\"value\":\"DeployIfNotExists\"}",
+          "enableAscForArm": "{\"value\":\"DeployIfNotExists\"}",
+          "enableAscForContainers": "{\"value\":\"DeployIfNotExists\"}",
+          "enableAscForCosmosDbs": "{\"value\":\"DeployIfNotExists\"}",
+          "enableAscForCspm": "{\"value\":\"DeployIfNotExists\"}",
+          "enableAscForKeyVault": "{\"value\":\"DeployIfNotExists\"}",
+          "enableAscForOssDb": "{\"value\":\"DeployIfNotExists\"}",
+          "enableAscForServers": "{\"value\":\"DeployIfNotExists\"}",
+          "enableAscForServersVulnerabilityAssessments": "{\"value\":\"DeployIfNotExists\"}",
+          "enableAscForSql": "{\"value\":\"DeployIfNotExists\"}",
+          "enableAscForSqlOnVm": "{\"value\":\"DeployIfNotExists\"}",
+          "enableAscForStorage": "{\"value\":\"Disabled\"}"
+        }
+      },
+      "Deploy-SvcHealth-BuiltIn": {
+        "parameters": {
+          "resourceGroupLocation": "{\"value\":\"germanywestcentral\"}"
+        }
+      }
+    }
+  },
+  "mg-plat": {
+    "policy_assignments": {
+      "Deploy-AMBA-VMSS": {
+        "parameters": {
+          "ALZManagementSubscriptionId": "{\"value\":\"00000000-0000-0000-0000-000000000001\"}",
+          "ALZMonitorResourceGroupLocation": "{\"value\":\"germanywestcentral\"}",
+          "ALZMonitorResourceGroupName": "{\"value\":\"rg-example-monitoring\"}",
+          "ALZMonitorResourceGroupTags": "{\"value\":{\"Purpose\":\"OfflineContract\"}}",
+          "BYOUserAssignedManagedIdentityResourceId": "{\"value\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example-management/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-example-ama\"}"
+        }
+      }
+    }
+  }
+}

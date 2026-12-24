@@ -1,0 +1,224 @@
+[
+  {
+    "Column": "BasePrice",
+    "Properties": {
+      "Field": "BasePrice"
+    }
+  },
+  {
+    "Column": "BillingAccountId",
+    "Properties": {
+      "Field": "BillingAccountId"
+    }
+  },
+  {
+    "Column": "BillingAccountName",
+    "Properties": {
+      "Field": "BillingAccountName"
+    }
+  },
+  {
+    "Column": "BillingCurrency",
+    "Properties": {
+      "Field": "BillingCurrency"
+    }
+  },
+  {
+    "Column": "BillingProfileId",
+    "Properties": {
+      "Field": "BillingProfileId"
+    }
+  },
+  {
+    "Column": "BillingProfileName",
+    "Properties": {
+      "Field": "BillingProfileName"
+    }
+  },
+  {
+    "Column": "Currency",
+    "Properties": {
+      "Field": "Currency"
+    }
+  },
+  {
+    "Column": "CurrencyCode",
+    "Properties": {
+      "Field": "CurrencyCode"
+    }
+  },
+  {
+    "Column": "EffectiveEndDate",
+    "Properties": {
+      "Field": "EffectiveEndDate"
+    }
+  },
+  {
+    "Column": "EffectiveStartDate",
+    "Properties": {
+      "Field": "EffectiveStartDate"
+    }
+  },
+  {
+    "Column": "EnrollmentNumber",
+    "Properties": {
+      "Field": "EnrollmentNumber"
+    }
+  },
+  {
+    "Column": "IncludedQuantity",
+    "Properties": {
+      "Field": "IncludedQuantity"
+    }
+  },
+  {
+    "Column": "MarketPrice",
+    "Properties": {
+      "Field": "MarketPrice"
+    }
+  },
+  {
+    "Column": "MeterCategory",
+    "Properties": {
+      "Field": "MeterCategory"
+    }
+  },
+  {
+    "Column": "MeterId",
+    "Properties": {
+      "Field": "MeterId"
+    }
+  },
+  {
+    "Column": "MeterID",
+    "Properties": {
+      "Field": "MeterID"
+    }
+  },
+  {
+    "Column": "MeterName",
+    "Properties": {
+      "Field": "MeterName"
+    }
+  },
+  {
+    "Column": "MeterRegion",
+    "Properties": {
+      "Field": "MeterRegion"
+    }
+  },
+  {
+    "Column": "MeterSubCategory",
+    "Properties": {
+      "Field": "MeterSubCategory"
+    }
+  },
+  {
+    "Column": "MeterType",
+    "Properties": {
+      "Field": "MeterType"
+    }
+  },
+  {
+    "Column": "OfferID",
+    "Properties": {
+      "Field": "OfferID"
+    }
+  },
+  {
+    "Column": "PartNumber",
+    "Properties": {
+      "Field": "PartNumber"
+    }
+  },
+  {
+    "Column": "PriceType",
+    "Properties": {
+      "Field": "PriceType"
+    }
+  },
+  {
+    "Column": "Product",
+    "Properties": {
+      "Field": "Product"
+    }
+  },
+  {
+    "Column": "ProductId",
+    "Properties": {
+      "Field": "ProductId"
+    }
+  },
+  {
+    "Column": "ProductID",
+    "Properties": {
+      "Field": "ProductID"
+    }
+  },
+  {
+    "Column": "ServiceFamily",
+    "Properties": {
+      "Field": "ServiceFamily"
+    }
+  },
+  {
+    "Column": "SkuId",
+    "Properties": {
+      "Field": "SkuId"
+    }
+  },
+  {
+    "Column": "SkuID",
+    "Properties": {
+      "Field": "SkuID"
+    }
+  },
+  {
+    "Column": "Term",
+    "Properties": {
+      "Field": "Term"
+    }
+  },
+  {
+    "Column": "TierMinimumUnits",
+    "Properties": {
+      "Field": "TierMinimumUnits"
+    }
+  },
+  {
+    "Column": "UnitOfMeasure",
+    "Properties": {
+      "Field": "UnitOfMeasure"
+    }
+  },
+  {
+    "Column": "UnitPrice",
+    "Properties": {
+      "Field": "UnitPrice"
+    }
+  },
+  {
+    "Column": "x_SourceName",
+    "Properties": {
+      "Field": "x_SourceName"
+    }
+  },
+  {
+    "Column": "x_SourceProvider",
+    "Properties": {
+      "Field": "x_SourceProvider"
+    }
+  },
+  {
+    "Column": "x_SourceType",
+    "Properties": {
+      "Field": "x_SourceType"
+    }
+  },
+  {
+    "Column": "x_SourceVersion",
+    "Properties": {
+      "Field": "x_SourceVersion"
+    }
+  }
+]

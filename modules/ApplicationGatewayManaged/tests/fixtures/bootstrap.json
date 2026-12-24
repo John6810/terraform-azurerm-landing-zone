@@ -1,0 +1,29 @@
+{
+  "subscription_acronym": "tst",
+  "environment": "test",
+  "region_code": "weu",
+  "workload": "waf",
+  "location": "westeurope",
+  "resource_group_name": "rg-example-waf",
+  "tags": {
+    "Environment": "test",
+    "Purpose": "OfflineFixture"
+  },
+  "identity_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-waf/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-example-waf",
+  "configuration": {
+    "name": "agw-example-waf",
+    "public_ip_name": "pip-example-waf",
+    "waf_policy_name": "waf-example",
+    "subnet_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-network/providers/Microsoft.Network/virtualNetworks/vnet-example/subnets/appgw",
+    "availability_zones": [
+      "1",
+      "2",
+      "3"
+    ],
+    "autoscale": {
+      "min_capacity": 0,
+      "max_capacity": 2
+    },
+    "bootstrap_mode": true
+  }
+}

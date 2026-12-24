@@ -1,0 +1,111 @@
+// Fonctions de production injectees par le runner ; aucune ecriture ADX.
+let ManifestFixtureInputs = datatable(PlatformExportId:string, PlatformExportRunId:string, ExportSubmittedTime:datetime, PeriodStart:datetime, PeriodEnd:datetime, ExpectedRows:long, ExpectedParts:long, Parts:dynamic, SourceLocation:string)[
+  "scope-1", "source-separate-times", datetime(2025-01-02T08:00:00Z), datetime(2025-01-01), datetime(2025-01-10), 3, 2, dynamic([{"blobName":"usage","dataRowCount":2},{"blobName":"purchase","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-separate-times/10000000-0000-0000-0000-000000000001/manifest.json",
+  "scope-2", "source-old-complete", datetime(2025-02-02T08:00:00Z), datetime(2025-02-01), datetime(2025-02-10), 2, 1, dynamic([{"blobName":"a","dataRowCount":2}]), "https://example.invalid/ingestion/manifests/source-old-complete/10000000-0000-0000-0000-000000000002/manifest.json",
+  "scope-2", "source-new-partial", datetime(2025-02-03T08:00:00Z), datetime(2025-02-01), datetime(2025-02-10), 3, 2, dynamic([{"blobName":"a","dataRowCount":2},{"blobName":"b","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-new-partial/10000000-0000-0000-0000-000000000003/manifest.json",
+  "scope-3", "source-larger-old", datetime(2025-03-02T08:00:00Z), datetime(2025-03-01), datetime(2025-03-10), 3, 1, dynamic([{"blobName":"a","dataRowCount":3}]), "https://example.invalid/ingestion/manifests/source-larger-old/10000000-0000-0000-0000-000000000004/manifest.json",
+  "scope-3", "source-smaller-new", datetime(2025-03-03T08:00:00Z), datetime(2025-03-01), datetime(2025-03-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-smaller-new/10000000-0000-0000-0000-000000000005/manifest.json",
+  "scope-4", "source-latest-source", datetime(2025-04-03T08:00:00Z), datetime(2025-04-01), datetime(2025-04-10), 2, 1, dynamic([{"blobName":"a","dataRowCount":2}]), "https://example.invalid/ingestion/manifests/source-latest-source/10000000-0000-0000-0000-000000000006/manifest.json",
+  "scope-4", "source-old-replay", datetime(2025-04-02T08:00:00Z), datetime(2025-04-01), datetime(2025-04-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-old-replay/10000000-0000-0000-0000-000000000007/manifest.json",
+  "scope-5", "source-zero-export", datetime(2025-05-02T08:00:00Z), datetime(2025-05-01), datetime(2025-05-10), 0, 0, dynamic([]), "https://example.invalid/ingestion/manifests/source-zero-export/10000000-0000-0000-0000-000000000008/manifest.json",
+  "scope-6", "source-duplicate-file", datetime(2025-06-02T08:00:00Z), datetime(2025-06-01), datetime(2025-06-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-duplicate-file/10000000-0000-0000-0000-000000000009/manifest.json",
+  "scope-7", "source-legit-duplicates", datetime(2025-07-02T08:00:00Z), datetime(2025-07-01), datetime(2025-07-10), 2, 1, dynamic([{"blobName":"a","dataRowCount":2}]), "https://example.invalid/ingestion/manifests/source-legit-duplicates/10000000-0000-0000-0000-000000000010/manifest.json",
+  "scope-8", "source-unexpected-file", datetime(2025-08-02T08:00:00Z), datetime(2025-08-01), datetime(2025-08-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-unexpected-file/10000000-0000-0000-0000-000000000011/manifest.json",
+  "scope-10", "source-wrong-month", datetime(2025-10-02T08:00:00Z), datetime(2025-10-01), datetime(2025-10-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-wrong-month/10000000-0000-0000-0000-000000000012/manifest.json",
+  "scope-11", "source-empty-file", datetime(2025-11-02T08:00:00Z), datetime(2025-11-01), datetime(2025-11-10), 0, 1, dynamic([{"blobName":"empty","dataRowCount":0}]), "https://example.invalid/ingestion/manifests/source-empty-file/10000000-0000-0000-0000-000000000013/manifest.json",
+  "scope-12", "source-duplicate-manifest", datetime(2025-12-02T08:00:00Z), datetime(2025-12-01), datetime(2025-12-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-duplicate-manifest/10000000-0000-0000-0000-000000000014/manifest.json",
+  "scope-12", "source-duplicate-manifest", datetime(2025-12-02T08:00:00Z), datetime(2025-12-01), datetime(2025-12-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-duplicate-manifest/10000000-0000-0000-0000-000000000014/manifest.json",
+  "scope-12", "source-duplicate-manifest", datetime(2025-12-02T08:00:00Z), datetime(2025-12-01), datetime(2025-12-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-duplicate-manifest/10000000-0000-0000-0000-000000000015/manifest.json"
+];
+let PlatformExportManifests = ManifestFixtureInputs
+    | extend PlatformCopyRunId=extract(@"/([0-9a-f-]{36})/manifest\.json$",1,SourceLocation)
+    | extend PlatformCopyStartedTime=case(
+        PlatformCopyRunId endswith "000000000015", datetime(2025-12-04T08:00:00Z),
+        PlatformExportRunId == "source-old-replay", datetime(2025-04-09T08:00:00Z),
+        ExportSubmittedTime);
+let PlatformCosts_final_v1_2 = datatable(PlatformExportId:string, PlatformExportRunId:string, PlatformCopyRunId:string, PlatformSourcePart:string, ResourceName:string, BilledCost:real, ChargePeriodStart:datetime, x_IngestionTime:datetime)[
+  "scope-1", "source-separate-times", "10000000-0000-0000-0000-000000000001", "usage", "separate-times", 10, datetime(2025-01-01), datetime(2025-01-02T08:00:00Z),
+  "scope-1", "source-separate-times", "10000000-0000-0000-0000-000000000001", "usage", "separate-times", 20, datetime(2025-01-01), datetime(2025-01-02T08:00:00Z),
+  "scope-1", "source-separate-times", "10000000-0000-0000-0000-000000000001", "purchase", "separate-times", 30, datetime(2025-01-01), datetime(2025-01-02T08:05:00Z),
+  "scope-2", "source-old-complete", "10000000-0000-0000-0000-000000000002", "a", "old-complete", 20, datetime(2025-02-01), datetime(2025-02-02T08:00:00Z),
+  "scope-2", "source-old-complete", "10000000-0000-0000-0000-000000000002", "a", "old-complete", 30, datetime(2025-02-01), datetime(2025-02-02T08:00:00Z),
+  "scope-2", "source-new-partial", "10000000-0000-0000-0000-000000000003", "a", "new-partial", 200, datetime(2025-02-01), datetime(2025-02-02T08:00:00Z),
+  "scope-2", "source-new-partial", "10000000-0000-0000-0000-000000000003", "a", "new-partial", 200, datetime(2025-02-01), datetime(2025-02-02T08:00:00Z),
+  "scope-3", "source-larger-old", "10000000-0000-0000-0000-000000000004", "a", "larger-old", 10, datetime(2025-03-01), datetime(2025-03-02T08:00:00Z),
+  "scope-3", "source-larger-old", "10000000-0000-0000-0000-000000000004", "a", "larger-old", 10, datetime(2025-03-01), datetime(2025-03-02T08:00:00Z),
+  "scope-3", "source-larger-old", "10000000-0000-0000-0000-000000000004", "a", "larger-old", 10, datetime(2025-03-01), datetime(2025-03-02T08:00:00Z),
+  "scope-3", "source-smaller-new", "10000000-0000-0000-0000-000000000005", "a", "smaller-new", 5, datetime(2025-03-01), datetime(2025-03-02T08:00:00Z),
+  "scope-4", "source-latest-source", "10000000-0000-0000-0000-000000000006", "a", "latest-source", 11, datetime(2025-04-01), datetime(2025-04-03T08:00:00Z),
+  "scope-4", "source-latest-source", "10000000-0000-0000-0000-000000000006", "a", "latest-source", 11, datetime(2025-04-01), datetime(2025-04-03T08:00:00Z),
+  "scope-4", "source-old-replay", "10000000-0000-0000-0000-000000000007", "a", "old-replay", 90, datetime(2025-04-01), datetime(2025-04-09T08:00:00Z),
+  "scope-6", "source-duplicate-file", "10000000-0000-0000-0000-000000000009", "a", "duplicate-file", 5, datetime(2025-06-01), datetime(2025-06-02T08:00:00Z),
+  "scope-6", "source-duplicate-file", "10000000-0000-0000-0000-000000000009", "a", "duplicate-file", 5, datetime(2025-06-01), datetime(2025-06-02T08:00:00Z),
+  "scope-7", "source-legit-duplicates", "10000000-0000-0000-0000-000000000010", "a", "legit-duplicates", 5, datetime(2025-07-01), datetime(2025-07-02T08:00:00Z),
+  "scope-7", "source-legit-duplicates", "10000000-0000-0000-0000-000000000010", "a", "legit-duplicates", 5, datetime(2025-07-01), datetime(2025-07-02T08:00:00Z),
+  "scope-8", "source-unexpected-file", "10000000-0000-0000-0000-000000000011", "a", "unexpected-file", 5, datetime(2025-08-01), datetime(2025-08-02T08:00:00Z),
+  "scope-8", "source-unexpected-file", "10000000-0000-0000-0000-000000000011", "b", "unexpected-file", 6, datetime(2025-08-01), datetime(2025-08-02T08:00:00Z),
+  "scope-9", "no-manifest", "10000000-0000-0000-0000-000000000099", "a", "unpublished", 100, datetime(2025-09-01), datetime(2025-09-02),
+  "scope-10", "source-wrong-month", "10000000-0000-0000-0000-000000000012", "a", "wrong-month", 5, datetime(2025-11-01), datetime(2025-10-02T08:00:00Z),
+  "scope-12", "source-duplicate-manifest", "10000000-0000-0000-0000-000000000014", "a", "duplicate-manifest", 7, datetime(2025-12-01), datetime(2025-12-02T08:00:00Z),
+  "scope-12", "source-duplicate-manifest", "10000000-0000-0000-0000-000000000015", "a", "duplicate-manifest", 8, datetime(2025-12-01), datetime(2025-12-04T08:00:00Z)
+];
+let LegacyCosts = datatable(ResourceName:string, BilledCost:real, ChargePeriodStart:datetime, x_IngestionTime:datetime)[
+  "legacy", 99, datetime(2025-01-01), datetime(2025-01-02),
+  "legacy", 99, datetime(2025-02-01), datetime(2025-02-02),
+  "legacy", 99, datetime(2025-03-01), datetime(2025-03-02),
+  "legacy", 99, datetime(2025-04-01), datetime(2025-04-02),
+  "legacy", 99, datetime(2025-05-01), datetime(2025-05-02),
+  "legacy", 99, datetime(2025-06-01), datetime(2025-06-02),
+  "legacy", 99, datetime(2025-07-01), datetime(2025-07-02),
+  "legacy", 99, datetime(2025-08-01), datetime(2025-08-02),
+  "legacy", 99, datetime(2025-09-01), datetime(2025-09-02),
+  "legacy", 99, datetime(2025-10-01), datetime(2025-10-02),
+  "legacy", 99, datetime(2025-11-01), datetime(2025-11-02),
+  "legacy", 99, datetime(2025-12-01), datetime(2025-12-02)
+];
+let Costs_v1_2 = () { LegacyCosts };
+__PRODUCTION_FUNCTIONS__
+let ExpectedCosts = datatable(Month:datetime, ExpectedRows:long, ExpectedBilled:real)[
+  datetime(2025-01-01), 3, 60,
+  datetime(2025-02-01), 2, 50,
+  datetime(2025-03-01), 1, 5,
+  datetime(2025-04-01), 2, 22,
+  datetime(2025-05-01), 0, 0,
+  datetime(2025-06-01), 1, 99,
+  datetime(2025-07-01), 2, 10,
+  datetime(2025-08-01), 1, 99,
+  datetime(2025-09-01), 1, 99,
+  datetime(2025-10-01), 1, 99,
+  datetime(2025-11-01), 0, 0,
+  datetime(2025-12-01), 1, 8
+];
+let ExpectedStatus = datatable(PlatformCopyRunId:string, ExpectedReady:bool, ExpectedRejected:bool)[
+  "10000000-0000-0000-0000-000000000001", true, false,
+  "10000000-0000-0000-0000-000000000002", true, false,
+  "10000000-0000-0000-0000-000000000003", false, false,
+  "10000000-0000-0000-0000-000000000004", true, false,
+  "10000000-0000-0000-0000-000000000005", true, false,
+  "10000000-0000-0000-0000-000000000006", true, false,
+  "10000000-0000-0000-0000-000000000007", true, false,
+  "10000000-0000-0000-0000-000000000008", true, false,
+  "10000000-0000-0000-0000-000000000009", false, true,
+  "10000000-0000-0000-0000-000000000010", true, false,
+  "10000000-0000-0000-0000-000000000011", false, true,
+  "10000000-0000-0000-0000-000000000012", false, true,
+  "10000000-0000-0000-0000-000000000013", true, false,
+  "10000000-0000-0000-0000-000000000014", true, false,
+  "10000000-0000-0000-0000-000000000015", true, false
+];
+let ActualCosts = Costs() | summarize ActualRows=count(), ActualBilled=sum(BilledCost) by Month=startofmonth(ChargePeriodStart);
+let CostFailures = ExpectedCosts
+    | join kind=fullouter ActualCosts on Month
+    | where isnull(ExpectedRows) or ExpectedRows != coalesce(ActualRows, long(0)) or abs(ExpectedBilled - coalesce(ActualBilled, real(0))) > 0.000001
+    | project Failure=strcat("Cost selection ", coalesce(Month, Month1), ": expected ", ExpectedRows, "/", ExpectedBilled, ", actual ", ActualRows, "/", ActualBilled);
+let StatusFailures = ExpectedStatus
+    | join kind=fullouter (PlatformExportStatus()) on PlatformCopyRunId
+    | where isnull(ExpectedReady) or isnull(IsReady) or ExpectedReady != IsReady or ExpectedRejected != IsRejected
+    | project Failure=strcat("Manifest ", coalesce(PlatformCopyRunId, PlatformCopyRunId1), ": expected ready/rejected ", ExpectedReady, "/", ExpectedRejected, ", actual ", IsReady, "/", IsRejected);
+let Failures = union CostFailures, StatusFailures;
+print Assertions=toscalar(ExpectedCosts | count)+toscalar(ExpectedStatus | count),
+      Failures=toscalar(Failures | count),
+      Details=toscalar(Failures | summarize make_list(Failure))

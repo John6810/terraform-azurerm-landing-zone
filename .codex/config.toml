@@ -1,0 +1,4 @@
+# Project agents inherit the selected session model, reasoning effort,
+# MCP connections and permissions. Personal credentials stay outside the repo.
+[agents]
+enabled = true

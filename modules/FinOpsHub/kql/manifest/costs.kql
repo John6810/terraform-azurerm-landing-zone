@@ -1,0 +1,52 @@
+// L'historique est conserve sans reprise. Les nouveaux exports sont selectionnes
+// selon leur date source et leur manifeste, jamais selon leur volume maximal.
+.create-or-alter function with (folder='Platform', docstring='Selection historique avant le suivi des manifestes.')
+CostsLegacy()
+{
+    let _src = materialize(Costs_v1_2() | extend _Month = startofmonth(ChargePeriodStart));
+    let _waves = materialize(_src
+        | summarize _WaveRows = count() by _Month, x_IngestionTime);
+    let _largest = _waves
+        | summarize _MaxRows = max(_WaveRows) by _Month;
+    let _keep = _waves
+        | lookup kind=inner (_largest) on _Month
+        | where _WaveRows == _MaxRows
+        | summarize _KeepWave = max(x_IngestionTime) by _Month;
+    _src
+    | lookup kind=inner (_keep) on _Month
+    | where x_IngestionTime == _KeepWave
+    | project-away _Month, _KeepWave
+}
+
+.create-or-alter function with (folder='Platform', docstring='Dernier export complet par perimetre et mois.')
+PlatformReadyExports()
+{
+    let _valid = materialize(database('Ingestion').PlatformExportStatus() | where IsReady);
+    let _latest = _valid
+        | summarize LatestSubmittedTime = max(ExportSubmittedTime) by PlatformExportId, ExportMonth;
+    let _source = _valid
+        | lookup kind=inner (_latest) on PlatformExportId, ExportMonth
+        | where ExportSubmittedTime == LatestSubmittedTime;
+    let _processed = _source
+        | summarize LastProcessing = max(PlatformCopyStartedTime) by PlatformExportId, ExportMonth;
+    _source
+    | lookup kind=inner (_processed) on PlatformExportId, ExportMonth
+    | where PlatformCopyStartedTime == LastProcessing
+    // Departage stable des reexecutions equivalentes du meme export source.
+    | summarize arg_max(PlatformCopyRunId, *) by PlatformExportId, ExportMonth
+    | project PlatformExportId, PlatformExportRunId, PlatformCopyRunId, ExportMonth
+}
+
+.create-or-alter function with (folder='Costs', docstring='Couts du dernier export complet, controle par manifeste.')
+Costs()
+{
+    let _ready = materialize(PlatformReadyExports());
+    let _new = database('Ingestion').PlatformCosts_final_v1_2
+        | lookup kind=inner (_ready | project-away ExportMonth)
+            on PlatformExportId, PlatformExportRunId, PlatformCopyRunId
+        | project-away PlatformExportId, PlatformExportRunId, PlatformCopyRunId, PlatformSourcePart;
+    let _legacy = CostsLegacy()
+        | where startofmonth(ChargePeriodStart) !in (_ready | project ExportMonth);
+    // Un export valide de zero ligne remplace aussi la version precedente.
+    union _legacy, _new
+}

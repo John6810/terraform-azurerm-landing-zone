@@ -1,0 +1,32 @@
+[
+  [
+    "modules/GrafanaDashboards/README.md",
+    "generic-api-key",
+    "118699a445ea15b0e0e2a1301a4b816658f885663cbf0bba6831e39cc507346d"
+  ],
+  [
+    "modules/GrafanaDashboards/tests/folder_overrides.tftest.hcl",
+    "generic-api-key",
+    "bec4e10aa97a25643a4d32f9048400eb394e5de304c8c6d7fd1d27f9a1f8b40c"
+  ],
+  [
+    "modules/Naming/tests/basic.tftest.hcl",
+    "generic-api-key",
+    "1816ee62f895abdc739c3feb1055fb12be615f6f57d74d988ed0de6a547a3e14"
+  ],
+  [
+    "modules/PaloCluster/tests/inbound.tftest.hcl",
+    "hashicorp-tf-password",
+    "a0086501a5c553320c61295ae963be5aeefa6e13f03cd832f2a14fadb7dd781c"
+  ],
+  [
+    "modules/TlsSelfSignedCert/README.md",
+    "private-key",
+    "a42f749980358de7c67f9d644f242ad9ce3bca121726c9fbfb20a9f6e8f30ce6"
+  ],
+  [
+    "modules/Vm-Custom/tests/basic.tftest.hcl",
+    "hashicorp-tf-password",
+    "634d1769d96099d5a45106e74895a6a28d8b456827ca870a139bab3b96f7e8e8"
+  ]
+]

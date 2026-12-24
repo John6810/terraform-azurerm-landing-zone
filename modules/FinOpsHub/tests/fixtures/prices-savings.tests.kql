@@ -1,0 +1,146 @@
+// Fonctions de production injectees par le runner ; aucune ecriture ADX.
+let ManifestFixtureInputs = datatable(PlatformExportId:string, PlatformExportRunId:string, ExportSubmittedTime:datetime, PeriodStart:datetime, PeriodEnd:datetime, ExpectedRows:long, ExpectedParts:long, Parts:dynamic, SourceLocation:string)[
+  "scope-1", "source-separate-times", datetime(2025-01-02T08:00:00Z), datetime(2025-01-01), datetime(2025-01-10), 3, 2, dynamic([{"blobName":"usage","dataRowCount":2},{"blobName":"purchase","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-separate-times/10000000-0000-0000-0000-000000000001/manifest.json",
+  "scope-2", "source-old-complete", datetime(2025-02-02T08:00:00Z), datetime(2025-02-01), datetime(2025-02-10), 2, 1, dynamic([{"blobName":"a","dataRowCount":2}]), "https://example.invalid/ingestion/manifests/source-old-complete/10000000-0000-0000-0000-000000000002/manifest.json",
+  "scope-2", "source-new-partial", datetime(2025-02-03T08:00:00Z), datetime(2025-02-01), datetime(2025-02-10), 3, 2, dynamic([{"blobName":"a","dataRowCount":2},{"blobName":"b","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-new-partial/10000000-0000-0000-0000-000000000003/manifest.json",
+  "scope-3", "source-larger-old", datetime(2025-03-02T08:00:00Z), datetime(2025-03-01), datetime(2025-03-10), 3, 1, dynamic([{"blobName":"a","dataRowCount":3}]), "https://example.invalid/ingestion/manifests/source-larger-old/10000000-0000-0000-0000-000000000004/manifest.json",
+  "scope-3", "source-smaller-new", datetime(2025-03-03T08:00:00Z), datetime(2025-03-01), datetime(2025-03-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-smaller-new/10000000-0000-0000-0000-000000000005/manifest.json",
+  "scope-4", "source-latest-source", datetime(2025-04-03T08:00:00Z), datetime(2025-04-01), datetime(2025-04-10), 2, 1, dynamic([{"blobName":"a","dataRowCount":2}]), "https://example.invalid/ingestion/manifests/source-latest-source/10000000-0000-0000-0000-000000000006/manifest.json",
+  "scope-4", "source-old-replay", datetime(2025-04-02T08:00:00Z), datetime(2025-04-01), datetime(2025-04-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-old-replay/10000000-0000-0000-0000-000000000007/manifest.json",
+  "scope-5", "source-zero-export", datetime(2025-05-02T08:00:00Z), datetime(2025-05-01), datetime(2025-05-10), 0, 0, dynamic([]), "https://example.invalid/ingestion/manifests/source-zero-export/10000000-0000-0000-0000-000000000008/manifest.json",
+  "scope-6", "source-duplicate-file", datetime(2025-06-02T08:00:00Z), datetime(2025-06-01), datetime(2025-06-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-duplicate-file/10000000-0000-0000-0000-000000000009/manifest.json",
+  "scope-7", "source-legit-duplicates", datetime(2025-07-02T08:00:00Z), datetime(2025-07-01), datetime(2025-07-10), 2, 1, dynamic([{"blobName":"a","dataRowCount":2}]), "https://example.invalid/ingestion/manifests/source-legit-duplicates/10000000-0000-0000-0000-000000000010/manifest.json",
+  "scope-8", "source-unexpected-file", datetime(2025-08-02T08:00:00Z), datetime(2025-08-01), datetime(2025-08-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-unexpected-file/10000000-0000-0000-0000-000000000011/manifest.json",
+  "scope-10", "source-wrong-month", datetime(2025-10-02T08:00:00Z), datetime(2025-10-01), datetime(2025-10-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-wrong-month/10000000-0000-0000-0000-000000000012/manifest.json",
+  "scope-11", "source-empty-file", datetime(2025-11-02T08:00:00Z), datetime(2025-11-01), datetime(2025-11-10), 0, 1, dynamic([{"blobName":"empty","dataRowCount":0}]), "https://example.invalid/ingestion/manifests/source-empty-file/10000000-0000-0000-0000-000000000013/manifest.json",
+  "scope-12", "source-duplicate-manifest", datetime(2025-12-02T08:00:00Z), datetime(2025-12-01), datetime(2025-12-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-duplicate-manifest/10000000-0000-0000-0000-000000000014/manifest.json",
+  "scope-12", "source-duplicate-manifest", datetime(2025-12-02T08:00:00Z), datetime(2025-12-01), datetime(2025-12-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-duplicate-manifest/10000000-0000-0000-0000-000000000014/manifest.json",
+  "scope-12", "source-duplicate-manifest", datetime(2025-12-02T08:00:00Z), datetime(2025-12-01), datetime(2025-12-10), 1, 1, dynamic([{"blobName":"a","dataRowCount":1}]), "https://example.invalid/ingestion/manifests/source-duplicate-manifest/10000000-0000-0000-0000-000000000015/manifest.json"
+];
+let PlatformPriceManifests = ManifestFixtureInputs
+    | extend PlatformCopyRunId=extract(@"/([0-9a-f-]{36})/manifest\.json$",1,SourceLocation)
+    | extend PlatformCopyStartedTime=case(
+        PlatformCopyRunId endswith "000000000015", datetime(2025-12-04T08:00:00Z),
+        PlatformExportRunId == "source-old-replay", datetime(2025-04-09T08:00:00Z),
+        ExportSubmittedTime);
+let PlatformPrices_raw = datatable(PlatformExportId:string, PlatformExportRunId:string, PlatformCopyRunId:string, PlatformSourcePart:string, ResourceName:string, BilledCost:real, ChargePeriodStart:datetime, x_IngestionTime:datetime)[
+  "scope-1", "source-separate-times", "10000000-0000-0000-0000-000000000001", "usage", "separate-times", 10, datetime(2025-01-01), datetime(2025-01-02T08:00:00Z),
+  "scope-1", "source-separate-times", "10000000-0000-0000-0000-000000000001", "usage", "separate-times", 20, datetime(2025-01-01), datetime(2025-01-02T08:00:00Z),
+  "scope-1", "source-separate-times", "10000000-0000-0000-0000-000000000001", "purchase", "separate-times", 30, datetime(2025-01-01), datetime(2025-01-02T08:05:00Z),
+  "scope-2", "source-old-complete", "10000000-0000-0000-0000-000000000002", "a", "old-complete", 20, datetime(2025-02-01), datetime(2025-02-02T08:00:00Z),
+  "scope-2", "source-old-complete", "10000000-0000-0000-0000-000000000002", "a", "old-complete", 30, datetime(2025-02-01), datetime(2025-02-02T08:00:00Z),
+  "scope-2", "source-new-partial", "10000000-0000-0000-0000-000000000003", "a", "new-partial", 200, datetime(2025-02-01), datetime(2025-02-02T08:00:00Z),
+  "scope-2", "source-new-partial", "10000000-0000-0000-0000-000000000003", "a", "new-partial", 200, datetime(2025-02-01), datetime(2025-02-02T08:00:00Z),
+  "scope-3", "source-larger-old", "10000000-0000-0000-0000-000000000004", "a", "larger-old", 10, datetime(2025-03-01), datetime(2025-03-02T08:00:00Z),
+  "scope-3", "source-larger-old", "10000000-0000-0000-0000-000000000004", "a", "larger-old", 10, datetime(2025-03-01), datetime(2025-03-02T08:00:00Z),
+  "scope-3", "source-larger-old", "10000000-0000-0000-0000-000000000004", "a", "larger-old", 10, datetime(2025-03-01), datetime(2025-03-02T08:00:00Z),
+  "scope-3", "source-smaller-new", "10000000-0000-0000-0000-000000000005", "a", "smaller-new", 5, datetime(2025-03-01), datetime(2025-03-02T08:00:00Z),
+  "scope-4", "source-latest-source", "10000000-0000-0000-0000-000000000006", "a", "latest-source", 11, datetime(2025-04-01), datetime(2025-04-03T08:00:00Z),
+  "scope-4", "source-latest-source", "10000000-0000-0000-0000-000000000006", "a", "latest-source", 11, datetime(2025-04-01), datetime(2025-04-03T08:00:00Z),
+  "scope-4", "source-old-replay", "10000000-0000-0000-0000-000000000007", "a", "old-replay", 90, datetime(2025-04-01), datetime(2025-04-09T08:00:00Z),
+  "scope-6", "source-duplicate-file", "10000000-0000-0000-0000-000000000009", "a", "duplicate-file", 5, datetime(2025-06-01), datetime(2025-06-02T08:00:00Z),
+  "scope-6", "source-duplicate-file", "10000000-0000-0000-0000-000000000009", "a", "duplicate-file", 5, datetime(2025-06-01), datetime(2025-06-02T08:00:00Z),
+  "scope-7", "source-legit-duplicates", "10000000-0000-0000-0000-000000000010", "a", "legit-duplicates", 5, datetime(2025-07-01), datetime(2025-07-02T08:00:00Z),
+  "scope-7", "source-legit-duplicates", "10000000-0000-0000-0000-000000000010", "a", "legit-duplicates", 5, datetime(2025-07-01), datetime(2025-07-02T08:00:00Z),
+  "scope-8", "source-unexpected-file", "10000000-0000-0000-0000-000000000011", "a", "unexpected-file", 5, datetime(2025-08-01), datetime(2025-08-02T08:00:00Z),
+  "scope-8", "source-unexpected-file", "10000000-0000-0000-0000-000000000011", "b", "unexpected-file", 6, datetime(2025-08-01), datetime(2025-08-02T08:00:00Z),
+  "scope-9", "no-manifest", "10000000-0000-0000-0000-000000000099", "a", "unpublished", 100, datetime(2025-09-01), datetime(2025-09-02),
+  "scope-10", "source-wrong-month", "10000000-0000-0000-0000-000000000012", "a", "wrong-month", 5, datetime(2025-11-01), datetime(2025-10-02T08:00:00Z),
+  "scope-12", "source-duplicate-manifest", "10000000-0000-0000-0000-000000000014", "a", "duplicate-manifest", 7, datetime(2025-12-01), datetime(2025-12-02T08:00:00Z),
+  "scope-12", "source-duplicate-manifest", "10000000-0000-0000-0000-000000000015", "a", "duplicate-manifest", 8, datetime(2025-12-01), datetime(2025-12-04T08:00:00Z)
+];
+let LegacyCosts = datatable(ResourceName:string, BilledCost:real, ChargePeriodStart:datetime, x_IngestionTime:datetime)[
+  "legacy", 99, datetime(2025-01-01), datetime(2025-01-02),
+  "legacy", 99, datetime(2025-02-01), datetime(2025-02-02),
+  "legacy", 99, datetime(2025-03-01), datetime(2025-03-02),
+  "legacy", 99, datetime(2025-04-01), datetime(2025-04-02),
+  "legacy", 99, datetime(2025-05-01), datetime(2025-05-02),
+  "legacy", 99, datetime(2025-06-01), datetime(2025-06-02),
+  "legacy", 99, datetime(2025-07-01), datetime(2025-07-02),
+  "legacy", 99, datetime(2025-08-01), datetime(2025-08-02),
+  "legacy", 99, datetime(2025-09-01), datetime(2025-09-02),
+  "legacy", 99, datetime(2025-10-01), datetime(2025-10-02),
+  "legacy", 99, datetime(2025-11-01), datetime(2025-11-02),
+  "legacy", 99, datetime(2025-12-01), datetime(2025-12-02)
+];
+let Costs_v1_2 = () { LegacyCosts };
+
+let PriceFixture = datatable(x_BillingProfileId:string,x_EffectivePeriodStart:datetime,x_SkuMeterId:string,x_SkuOfferId:string,PricingCurrency:string,PricingUnit:string,x_SkuPriceType:string,x_SkuTier:real,x_PricingBlockSize:real,ListUnitPrice:real,ContractedUnitPrice:real)[
+'p',datetime(2026-10-01),'a','','EUR','Hours','Consumption',0,100,200,150,
+'p',datetime(2026-10-01),'a','','EUR','Hours','Consumption',0,1,2,1.5,
+'p',datetime(2026-10-01),'a','','USD','Hours','Consumption',0,1,10,8,
+'p',datetime(2026-09-01),'a','','EUR','Hours','Consumption',0,1,5,4,
+'p',datetime(2026-10-01),'b','','EUR','Hours','Consumption',0,1,2,1.5,
+'p',datetime(2026-10-01),'b','','EUR','Hours','Consumption',0,1,3,1.5,
+'p',datetime(2026-10-01),'c','','EUR','Hours','Consumption',0,1,2,1.5,
+'p',datetime(2026-10-01),'c','','EUR','Hours','Consumption',100,1,1,0.8,
+'p',datetime(2026-10-01),'zero','','EUR','Hours','Consumption',0,1,0,0
+];
+let PlatformOnDemandPrices=(){ PriceFixture };
+let CostFixture=datatable(ResourceName:string,ChargeCategory:string,x_SourceChanges:string,ListCost:real,ContractedCost:real,EffectiveCost:real)[
+'good','Usage','PlatformPriceChecked',100,80,60,
+'negative','Usage','PlatformPriceChecked',100,110,120,
+'purchase','Purchase','PlatformPriceChecked',1000,1000,0,
+'missing','Usage','PlatformPriceChecked,PlatformPriceMissing',80,80,80,
+'history','Usage','',100,90,80
+];
+let Costs=(){CostFixture};
+// Le referentiel historique vide ne doit pas casser le rapprochement Platform.
+let PricingUnits=datatable(x_PricingUnitDescription:string,x_PricingBlockSize:real,PricingUnit:string)[];
+let PriceUnitRows=(){
+    datatable(UnitOfMeasure:string, MeterId:string)[
+        '1 Hour','lowercase', '1 HOUR','uppercase', '1000 MAUs','block', 'unknown fixture','unknown'
+    ]
+    | extend PriceType='Consumption', BillingProfileId='p', EnrollmentNumber='', EffectiveStartDate=datetime(2026-10-01),
+        MeterID='', OfferID='', Currency='USD', CurrencyCode='', TierMinimumUnits=real(0), MarketPrice=real(200), UnitPrice=real(150)
+};
+__PRODUCTION_FUNCTIONS__
+let SavingsPlanPricesUnderTest=(){
+    let prices=datatable(tmp_SavingsPlanKey:string,x_SkuMeterId:string,ListUnitPrice:real,ContractedUnitPrice:real,x_BaseUnitPrice:real)[
+        'unique','a',2,1.5,2, 'unique','a',2,1.5,2,
+        'ambiguous','b',2,1.5,2, 'ambiguous','b',3,2,3
+    ] | extend x_SkuPriceType='Consumption';
+    let spMeters=datatable(x_SkuMeterId:string)['a','b','c'];
+    datatable(tmp_SavingsPlanKey:string,ListUnitPrice:real,ContractedUnitPrice:real,x_BaseUnitPrice:real)[
+        'unique',real(null),real(null),real(null),
+        'ambiguous',real(null),real(null),real(null),
+        'missing',real(null),real(null),real(null)
+    ]
+    __SP_LOOKUP__
+};
+let Status=materialize(PlatformPriceExportStatus());
+let Ready=materialize(PlatformReadyPriceExports());
+let Rates=materialize(PlatformPriceLookup());
+let S=materialize(Savings());
+let Assertions=union
+(print Test='savings_plan_join_preserves_source_rows', Passed=toscalar(SavingsPlanPricesUnderTest()|count)==3),
+(print Test='savings_plan_unique_reference', Passed=toscalar(SavingsPlanPricesUnderTest()|where tmp_SavingsPlanKey=='unique'|project ListUnitPrice1)==2),
+(print Test='savings_plan_ambiguous_reference', Passed=toscalar(SavingsPlanPricesUnderTest()|where tmp_SavingsPlanKey=='ambiguous'|project isnull(ListUnitPrice1) and isnull(ContractedUnitPrice1))),
+(print Test='savings_plan_missing_reference', Passed=toscalar(SavingsPlanPricesUnderTest()|where tmp_SavingsPlanKey=='missing'|project isnull(ListUnitPrice1))),
+(print Test='unit_reference_survives_empty_open_data', Passed=toscalar(PriceUnitsUnderTest()|where x_SkuMeterId=='lowercase'|project PricingUnit=='Hours' and x_PricingBlockSize==1)),
+(print Test='unit_case_normalization', Passed=toscalar(PriceUnitsUnderTest()|where x_SkuMeterId=='uppercase'|project PricingUnit=='Hours' and x_PricingBlockSize==1)),
+(print Test='unit_block_preserved', Passed=toscalar(PriceUnitsUnderTest()|where x_SkuMeterId=='block'|project PricingUnit=='Users/Month' and x_PricingBlockSize==1000)),
+(print Test='unknown_unit_unverified', Passed=toscalar(PriceUnitsUnderTest()|where x_SkuMeterId=='unknown'|project isempty(PricingUnit) and isnull(x_PricingBlockSize))),
+(print Test='unit_reference_has_no_duplicate_keys', Passed=toscalar(PlatformPricingUnits()|summarize N=count() by x_PricingUnitDescription|summarize countif(N!=1))==0),
+(print Test='separate_parts_complete', Passed=toscalar(Status|where PlatformExportRunId=='source-separate-times'|project IsReady)),
+(print Test='new_partial_hidden', Passed=not(toscalar(Status|where PlatformExportRunId=='source-new-partial'|project IsReady))),
+(print Test='previous_complete_selected', Passed=toscalar(Ready|where PlatformExportId=='scope-2'|project PlatformExportRunId)=='source-old-complete'),
+(print Test='smaller_correction_selected', Passed=toscalar(Ready|where PlatformExportId=='scope-3'|project PlatformExportRunId)=='source-smaller-new'),
+(print Test='source_date_wins', Passed=toscalar(Ready|where PlatformExportId=='scope-4'|project PlatformExportRunId)=='source-latest-source'),
+(print Test='empty_export_ready', Passed=toscalar(Status|where PlatformExportRunId=='source-zero-export'|project IsReady)),
+(print Test='duplicate_part_rejected', Passed=toscalar(Status|where PlatformExportRunId=='source-duplicate-file'|project IsRejected)),
+(print Test='legitimate_equal_rows_kept', Passed=toscalar(Status|where PlatformExportRunId=='source-legit-duplicates'|project IsReady)),
+(print Test='unexpected_part_rejected', Passed=toscalar(Status|where PlatformExportRunId=='source-unexpected-file'|project IsRejected)),
+(print Test='unit_scale_and_equal_prices', Passed=toscalar(Rates|where tmp_ReservationPriceLookupKey=='p|2026-10|a||eur|hours'|project ListUnitPrice)==2.0),
+(print Test='currency_isolation', Passed=toscalar(Rates|where tmp_ReservationPriceLookupKey=='p|2026-10|a||usd|hours'|project ListUnitPrice)==10.0),
+(print Test='month_isolation', Passed=toscalar(Rates|where tmp_ReservationPriceLookupKey=='p|2026-09|a||eur|hours'|project ListUnitPrice)==5.0),
+(print Test='conflicting_prices_not_minimum', Passed=toscalar(Rates|where tmp_ReservationPriceLookupKey=='p|2026-10|b||eur|hours'|project isnull(ListUnitPrice))),
+(print Test='tier_not_assumed', Passed=toscalar(Rates|where tmp_ReservationPriceLookupKey=='p|2026-10|c||eur|hours'|project ListUnitPrice)==2.0),
+(print Test='zero_reference_excluded', Passed=toscalar(Rates|where tmp_ReservationPriceLookupKey contains '|zero|'|count)==0),
+(print Test='purchase_excluded', Passed=toscalar(S|where ResourceName=='purchase'|count)==0),
+(print Test='positive_savings', Passed=toscalar(S|where ResourceName=='good'|project TotalSavings)==40.0),
+(print Test='negative_savings_retained', Passed=toscalar(S|where ResourceName=='negative'|project TotalSavings)==-20.0),
+(print Test='missing_price_unavailable', Passed=toscalar(S|where ResourceName=='missing'|project isnull(TotalSavings) and not(PriceVerified))),
+(print Test='unverified_history_unavailable', Passed=toscalar(S|where ResourceName=='history'|project isnull(TotalSavings) and not(PriceVerified))),
+(print Test='decomposition_identity', Passed=toscalar(S|where PriceVerified|summarize countif(abs(TotalSavings-CommitmentSavings-NegotiatedSavings)>0.000000001))==0);
+print Assertions=toscalar(Assertions|count),Failures=toscalar(Assertions|where not(Passed) or isnull(Passed)|count),Details=toscalar(Assertions|where not(Passed) or isnull(Passed)|summarize make_list(Test))

@@ -1,0 +1,348 @@
+{
+  "terraform": {
+    "required_version": ">= 1.12.0",
+    "required_providers": {
+      "azapi": {
+        "source": "Azure/azapi",
+        "version": "~> 2.14"
+      }
+    }
+  },
+  "resource": {
+    "azapi_resource": {
+      "diagnostics": {
+        "type": "Microsoft.ApiManagement/service/apis/diagnostics@2025-09-01-preview",
+        "name": "azuremonitor",
+        "parent_id": "${azapi_resource.this.id}",
+        "body": {
+          "properties": {
+            "backend": {
+              "request": {
+                "body": {
+                  "bytes": 0
+                },
+                "dataMasking": {
+                  "headers": [
+                    {
+                      "mode": "Mask",
+                      "value": "Authorization"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Proxy-Authorization"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Ocp-Apim-Subscription-Key"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Cookie"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Set-Cookie"
+                    }
+                  ],
+                  "queryParams": [
+                    {
+                      "mode": "Hide",
+                      "value": "access_token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "id_token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "refresh_token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "code"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "subscription-key"
+                    }
+                  ]
+                },
+                "headers": []
+              },
+              "response": {
+                "body": {
+                  "bytes": 0
+                },
+                "dataMasking": {
+                  "headers": [
+                    {
+                      "mode": "Mask",
+                      "value": "Authorization"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Proxy-Authorization"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Ocp-Apim-Subscription-Key"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Cookie"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Set-Cookie"
+                    }
+                  ],
+                  "queryParams": [
+                    {
+                      "mode": "Hide",
+                      "value": "access_token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "id_token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "refresh_token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "code"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "subscription-key"
+                    }
+                  ]
+                },
+                "headers": []
+              }
+            },
+            "frontend": {
+              "request": {
+                "body": {
+                  "bytes": 0
+                },
+                "dataMasking": {
+                  "headers": [
+                    {
+                      "mode": "Mask",
+                      "value": "Authorization"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Proxy-Authorization"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Ocp-Apim-Subscription-Key"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Cookie"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Set-Cookie"
+                    }
+                  ],
+                  "queryParams": [
+                    {
+                      "mode": "Hide",
+                      "value": "access_token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "id_token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "refresh_token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "code"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "subscription-key"
+                    }
+                  ]
+                },
+                "headers": []
+              },
+              "response": {
+                "body": {
+                  "bytes": 0
+                },
+                "dataMasking": {
+                  "headers": [
+                    {
+                      "mode": "Mask",
+                      "value": "Authorization"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Proxy-Authorization"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Ocp-Apim-Subscription-Key"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Cookie"
+                    },
+                    {
+                      "mode": "Mask",
+                      "value": "Set-Cookie"
+                    }
+                  ],
+                  "queryParams": [
+                    {
+                      "mode": "Hide",
+                      "value": "access_token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "id_token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "refresh_token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "token"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "code"
+                    },
+                    {
+                      "mode": "Hide",
+                      "value": "subscription-key"
+                    }
+                  ]
+                },
+                "headers": []
+              }
+            },
+            "logClientIp": false,
+            "loggerId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example/providers/Microsoft.ApiManagement/service/apim-example/loggers/azuremonitor",
+            "sampling": {
+              "percentage": 100,
+              "samplingType": "fixed"
+            },
+            "verbosity": "error"
+          }
+        },
+        "schema_validation_enabled": true,
+        "response_export_values": []
+      },
+      "policy": {
+        "type": "Microsoft.ApiManagement/service/apis/policies@2025-09-01-preview",
+        "name": "policy",
+        "parent_id": "${azapi_resource.this.id}",
+        "body": {
+          "properties": {
+            "format": "rawxml",
+            "value": "<policies>\r\n    <inbound>\r\n        <validate-jwt header-name=\"Authorization\" require-scheme=\"Bearer\" require-expiration-time=\"true\" require-signed-tokens=\"true\" failed-validation-httpcode=\"401\" failed-validation-error-message=\"Unauthorized\">\r\n            <openid-config url=\"https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/v2.0/.well-known/openid-configuration\" validate-connectivity=\"false\" />\r\n            <audiences>\r\n                <audience>00000000-0000-0000-0000-000000000003</audience>\r\n            </audiences>\r\n            <issuers>\r\n                <issuer>https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/v2.0</issuer>\r\n            </issuers>\r\n            <required-claims>\r\n                <claim name=\"ver\" match=\"all\">\r\n                    <value>2.0</value>\r\n                </claim>\r\n                <claim name=\"tid\" match=\"all\">\r\n                    <value>00000000-0000-0000-0000-000000000002</value>\r\n                </claim>\r\n                <claim name=\"azp\" match=\"any\">\r\n                    <value>00000000-0000-0000-0000-000000000004</value>\r\n                </claim>\r\n                <claim name=\"roles\" match=\"all\">\r\n                    <value>FinOps.Read</value>\r\n                </claim>\r\n            </required-claims>\r\n        </validate-jwt>\r\n    </inbound>\r\n    <backend>\r\n        <forward-request buffer-request-body=\"false\" buffer-response=\"false\" follow-redirects=\"false\" />\r\n    </backend>\r\n    <outbound>\r\n        <set-header name=\"Authorization\" exists-action=\"delete\" />\r\n        <set-header name=\"Proxy-Authorization\" exists-action=\"delete\" />\r\n        <set-header name=\"Ocp-Apim-Subscription-Key\" exists-action=\"delete\" />\r\n    </outbound>\r\n    <on-error>\r\n        <set-header name=\"Authorization\" exists-action=\"delete\" />\r\n        <set-header name=\"Proxy-Authorization\" exists-action=\"delete\" />\r\n        <set-header name=\"Ocp-Apim-Subscription-Key\" exists-action=\"delete\" />\r\n    </on-error>\r\n</policies>\r\n"
+          }
+        },
+        "schema_validation_enabled": true,
+        "response_export_values": [],
+        "read_query_parameters": {
+          "format": [
+            "rawxml"
+          ]
+        }
+      },
+      "this": {
+        "type": "Microsoft.ApiManagement/service/apis@2025-09-01-preview",
+        "name": "finops",
+        "parent_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example/providers/Microsoft.ApiManagement/service/apim-example",
+        "body": {
+          "properties": {
+            "displayName": "finops",
+            "mcpProperties": {
+              "endpoints": {
+                "message": {
+                  "uriTemplate": "/mcp"
+                }
+              },
+              "transportType": "streamable"
+            },
+            "path": "finops",
+            "protocols": [
+              "https"
+            ],
+            "serviceUrl": "https://finops.example.com",
+            "subscriptionRequired": false,
+            "type": "mcp"
+          }
+        },
+        "schema_validation_enabled": false,
+        "response_export_values": [],
+        "create_headers": {
+          "If-Match": "*"
+        },
+        "update_headers": {
+          "If-Match": "*"
+        },
+        "delete_headers": {
+          "If-Match": "*"
+        },
+        "lifecycle": {
+          "ignore_changes": [
+            "body.properties.subscriptionRequired"
+          ]
+        }
+      }
+    },
+    "azapi_resource_action": {
+      "subscription_free": {
+        "type": "Microsoft.ApiManagement/service/apis@2025-09-01-preview",
+        "resource_id": "${azapi_resource.this.id}",
+        "method": "PATCH",
+        "when": "apply",
+        "body": {
+          "properties": {
+            "subscriptionRequired": false
+          }
+        },
+        "headers": {
+          "If-Match": "*"
+        },
+        "response_export_values": [],
+        "depends_on": [
+          "azapi_resource.policy",
+          "azapi_resource.diagnostics"
+        ],
+        "lifecycle": {
+          "replace_triggered_by": [
+            "azapi_resource.this",
+            "azapi_resource.policy",
+            "azapi_resource.diagnostics"
+          ]
+        }
+      }
+    }
+  }
+}

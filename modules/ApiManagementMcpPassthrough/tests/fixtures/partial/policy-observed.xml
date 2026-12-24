@@ -1,0 +1,40 @@
+<policies>
+    <inbound>
+        <validate-jwt header-name="Authorization" require-scheme="Bearer" require-expiration-time="true" require-signed-tokens="true" failed-validation-httpcode="401" failed-validation-error-message="Unauthorized">
+            <openid-config url="https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/v2.0/.well-known/openid-configuration" validate-connectivity="false" />
+            <audiences>
+                <audience>00000000-0000-0000-0000-000000000003</audience>
+            </audiences>
+            <issuers>
+                <issuer>https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/v2.0</issuer>
+            </issuers>
+            <required-claims>
+                <claim name="ver" match="all">
+                    <value>2.0</value>
+                </claim>
+                <claim name="tid" match="all">
+                    <value>00000000-0000-0000-0000-000000000002</value>
+                </claim>
+                <claim name="azp" match="any">
+                    <value>00000000-0000-0000-0000-000000000004</value>
+                </claim>
+                <claim name="roles" match="all">
+                    <value>FinOps.Read</value>
+                </claim>
+            </required-claims>
+        </validate-jwt>
+    </inbound>
+    <backend>
+        <forward-request buffer-request-body="false" buffer-response="false" follow-redirects="false" />
+    </backend>
+    <outbound>
+        <set-header name="Authorization" exists-action="delete" />
+        <set-header name="Proxy-Authorization" exists-action="delete" />
+        <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+    </outbound>
+    <on-error>
+        <set-header name="Authorization" exists-action="delete" />
+        <set-header name="Proxy-Authorization" exists-action="delete" />
+        <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+    </on-error>
+</policies>

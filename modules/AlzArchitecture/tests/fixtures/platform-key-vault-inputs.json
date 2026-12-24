@@ -1,0 +1,30 @@
+{
+  "management_root_id": "00000000-0000-0000-0000-000000000000",
+  "location": "germanywestcentral",
+  "management_subscription_id": "00000000-0000-0000-0000-000000000001",
+  "connectivity_subscription_id": "00000000-0000-0000-0000-000000000002",
+  "subscription_placement": {},
+  "ddos_protection_plan_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example-management/providers/Microsoft.Network/ddosProtectionPlans/ddos-example",
+  "ama_identity_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example-management/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-example-ama",
+  "action_group_ids": [],
+  "log_analytics_workspace_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example-management/providers/Microsoft.OperationalInsights/workspaces/law-example",
+  "dcr_vm_insights_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example-management/providers/Microsoft.Insights/dataCollectionRules/dcr-example-insights",
+  "dcr_change_tracking_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example-management/providers/Microsoft.Insights/dataCollectionRules/dcr-example-change",
+  "dcr_defender_sql_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example-management/providers/Microsoft.Insights/dataCollectionRules/dcr-example-sql",
+  "private_dns_zone_resource_group_name": "rg-example-dns",
+  "email_security_contact": "security@example.invalid",
+  "amba_resource_group_name": "rg-example-monitoring",
+  "amba_resource_group_tags": {
+    "Purpose": "OfflineContract"
+  },
+  "vmss_policy_not_scopes": [
+    "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example-aks-nodes"
+  ],
+  "backup_exclusion_tags": [
+    "NoBackup",
+    "OfflineExample"
+  ],
+  "defender_plans": {
+    "storage": "Disabled"
+  }
+}

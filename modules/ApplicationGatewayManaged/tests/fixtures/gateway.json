@@ -1,0 +1,67 @@
+{
+  "subscription_acronym": "tst",
+  "environment": "test",
+  "region_code": "weu",
+  "workload": "waf",
+  "location": "westeurope",
+  "resource_group_name": "rg-example-waf",
+  "tags": {
+    "Environment": "test",
+    "Purpose": "OfflineFixture"
+  },
+  "identity_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-waf/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-example-waf",
+  "configuration": {
+    "name": "agw-example-waf",
+    "public_ip_name": "pip-example-waf",
+    "waf_policy_name": "waf-example",
+    "subnet_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example-network/providers/Microsoft.Network/virtualNetworks/vnet-example/subnets/appgw",
+    "availability_zones": [
+      "1",
+      "2",
+      "3"
+    ],
+    "autoscale": {
+      "min_capacity": 2,
+      "max_capacity": 4
+    },
+    "backend_pools": {
+      "web": {
+        "ip_addresses": [
+          "10.20.3.26",
+          "10.20.3.27"
+        ]
+      }
+    },
+    "backend_settings": {
+      "web": {
+        "probe_key": "web",
+        "sni_name": "web.example.invalid"
+      }
+    },
+    "certificates": {
+      "web": "https://kv-example-waf.vault.azure.net/secrets/web"
+    },
+    "listeners": {
+      "web": {
+        "certificate_key": "web",
+        "host_names": [
+          "web.example.invalid"
+        ]
+      }
+    },
+    "probes": {
+      "web": {
+        "path": "/health",
+        "host": "web.example.invalid"
+      }
+    },
+    "routing_rules": {
+      "web": {
+        "listener_key": "web",
+        "backend_pool_key": "web",
+        "backend_settings_key": "web",
+        "priority": 100
+      }
+    }
+  }
+}

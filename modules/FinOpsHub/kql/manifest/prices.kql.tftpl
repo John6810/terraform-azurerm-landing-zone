@@ -1,0 +1,151 @@
+${pricing_units}
+
+// La normalisation lit toutes les partitions du dernier export complet.
+.create-merge table PlatformPrices_raw (
+${lineage_schema},
+${price_raw_schema}
+)
+
+.create-or-alter table PlatformPrices_raw ingestion parquet mapping "PlatformPrices_raw_mapping"
+```
+${price_raw_mapping}
+```
+
+.alter-merge table PlatformPrices_raw policy retention softdelete = ${retention_days}d
+
+.create-merge table PlatformPriceManifests (
+    PlatformExportId:string, PlatformExportRunId:string, ExportSubmittedTime:datetime,
+    PeriodStart:datetime, PeriodEnd:datetime, ExpectedRows:long, ExpectedParts:long,
+    Parts:dynamic, PlatformCopyRunId:string, PlatformCopyStartedTime:datetime, SourceLocation:string
+)
+
+.create-or-alter table PlatformPriceManifests ingestion json mapping "PlatformPriceManifests_mapping"
+```
+[
+ {"Column":"PlatformExportId","Properties":{"Path":"$.exportConfig.resourceId"}},
+ {"Column":"PlatformExportRunId","Properties":{"Path":"$.runInfo.runId"}},
+ {"Column":"ExportSubmittedTime","Properties":{"Path":"$.runInfo.submittedTime"}},
+ {"Column":"PeriodStart","Properties":{"Path":"$.runInfo.startDate"}},
+ {"Column":"PeriodEnd","Properties":{"Path":"$.runInfo.endDate"}},
+ {"Column":"ExpectedRows","Properties":{"Path":"$.dataRowCount"}},
+ {"Column":"ExpectedParts","Properties":{"Path":"$.blobCount"}},
+ {"Column":"Parts","Properties":{"Path":"$.blobs"}},
+ {"Column":"PlatformCopyRunId","Properties":{"Path":"$.PlatformCopyRunId"}},
+ {"Column":"PlatformCopyStartedTime","Properties":{"Path":"$.PlatformCopyStartedTime"}},
+ {"Column":"SourceLocation","Properties":{"Transform":"SourceLocation"}}
+]
+```
+
+.alter-merge table PlatformPriceManifests policy retention softdelete = ${retention_days}d
+
+
+.create-or-alter function with (folder='Platform', docstring='Controle exact des partitions et lignes annoncees par chaque manifeste.')
+PlatformPriceExportStatus()
+{
+    let _manifests = materialize(PlatformPriceManifests
+        | where isnotempty(PlatformCopyRunId)
+        | summarize arg_max(ingestion_time(), *) by PlatformExportId, PlatformExportRunId, PlatformCopyRunId
+        | extend ExportMonth = startofmonth(PeriodStart));
+    let _expected = _manifests
+        | mv-expand Part = Parts
+        | extend PlatformSourcePart = tostring(Part.blobName), ExpectedPartRows = tolong(Part.dataRowCount)
+        | summarize ExpectedPartRows = sum(ExpectedPartRows), Occurrences = count(), BadDeclaration = countif(isempty(PlatformSourcePart) or isnull(ExpectedPartRows) or ExpectedPartRows < 0)
+            by PlatformExportId, PlatformExportRunId, PlatformCopyRunId, PlatformSourcePart;
+    let _actual = PlatformPrices_raw
+        | summarize ActualPartRows = count()
+            by PlatformExportId, PlatformExportRunId, PlatformCopyRunId, PlatformSourcePart;
+    let _checks = _expected
+        | join kind=fullouter (_actual) on PlatformExportId, PlatformExportRunId, PlatformCopyRunId, PlatformSourcePart
+        | extend
+            PlatformExportId = coalesce(PlatformExportId, PlatformExportId1),
+            PlatformExportRunId = coalesce(PlatformExportRunId, PlatformExportRunId1),
+            PlatformCopyRunId = coalesce(PlatformCopyRunId, PlatformCopyRunId1)
+        | summarize
+            DeclaredRows = sum(ExpectedPartRows), IngestedRows = sum(ActualPartRows),
+            CheckedParts = count(),
+            InvalidParts = countif(isnull(ExpectedPartRows) or BadDeclaration > 0 or Occurrences != 1 or coalesce(ActualPartRows, long(0)) != ExpectedPartRows),
+            RejectedParts = countif(isnull(ExpectedPartRows) or BadDeclaration > 0 or Occurrences != 1 or ActualPartRows > ExpectedPartRows)
+            by PlatformExportId, PlatformExportRunId, PlatformCopyRunId;
+    _manifests
+    | lookup kind=leftouter (_checks) on PlatformExportId, PlatformExportRunId, PlatformCopyRunId
+    | extend IngestedRows = coalesce(IngestedRows, long(0)), InvalidParts = coalesce(InvalidParts, long(0))
+    | extend ValidManifest = coalesce(ExpectedRows >= 0 and ExpectedParts >= 0
+        and array_length(Parts) == ExpectedParts
+        and coalesce(CheckedParts, long(0)) == ExpectedParts
+        and coalesce(DeclaredRows, long(0)) == ExpectedRows
+        and isnotnull(ExportSubmittedTime) and isnotnull(PlatformCopyStartedTime) and PeriodStart == ExportMonth
+        and PeriodEnd >= PeriodStart and PeriodEnd < datetime_add('month', 1, ExportMonth), false)
+    | extend IsRejected = not(ValidManifest) or coalesce(RejectedParts, long(0)) > 0
+    | extend IsReady = ValidManifest and not(IsRejected) and InvalidParts == 0 and IngestedRows == ExpectedRows
+    | project PlatformExportId, PlatformExportRunId, PlatformCopyRunId, ExportMonth,
+        ExportSubmittedTime, PlatformCopyStartedTime, ExpectedRows, IngestedRows, ExpectedParts, InvalidParts,
+        IsReady, IsRejected
+}
+
+.create-or-alter function with (folder='Platform', docstring='Dernier export complet par perimetre et mois.')
+PlatformReadyPriceExports()
+{
+    let _valid = materialize(PlatformPriceExportStatus() | where IsReady);
+    let _latest = _valid
+        | summarize LatestSubmittedTime = max(ExportSubmittedTime) by PlatformExportId, ExportMonth;
+    let _source = _valid
+        | lookup kind=inner (_latest) on PlatformExportId, ExportMonth
+        | where ExportSubmittedTime == LatestSubmittedTime;
+    let _processed = _source
+        | summarize LastProcessing = max(PlatformCopyStartedTime) by PlatformExportId, ExportMonth;
+    _source
+    | lookup kind=inner (_processed) on PlatformExportId, ExportMonth
+    | where PlatformCopyStartedTime == LastProcessing
+    // Departage stable des reexecutions equivalentes du meme export source.
+    | summarize arg_max(PlatformCopyRunId, *) by PlatformExportId, ExportMonth
+    | project PlatformExportId, PlatformExportRunId, PlatformCopyRunId, ExportMonth
+}
+
+
+.create-or-alter function with (folder='Platform', docstring='Lignes brutes des derniers exports complets uniquement.')
+PlatformPriceRows()
+{
+    let Ready=materialize(PlatformReadyPriceExports());
+    PlatformPrices_raw
+    | where PlatformCopyRunId in (Ready | project PlatformCopyRunId)
+    | lookup kind=inner (Ready | project-away ExportMonth)
+        on PlatformExportId, PlatformExportRunId, PlatformCopyRunId
+}
+
+.create-or-alter function with (folder='Platform', docstring='Tarifs du dernier export complet par mois et profil, normalises par le module.')
+PlatformPrices()
+{${price_transform_body}
+}
+
+.create-or-alter function with (folder='Platform', docstring='Reference a la demande sans normaliser les millions de tarifs de reservation.')
+PlatformOnDemandPrices()
+{
+    PlatformPriceRows()
+    | where PriceType == 'Consumption'
+    | extend x_PricingUnitDescription=tolower(UnitOfMeasure)
+    | lookup kind=leftouter (PlatformPricingUnits()) on x_PricingUnitDescription
+    | project
+        x_BillingProfileId=iff(BillingProfileId startswith '/', tostring(split(BillingProfileId, '/')[-1]), coalesce(BillingProfileId,EnrollmentNumber)),
+        x_EffectivePeriodStart=EffectiveStartDate, x_SkuMeterId=coalesce(MeterId,MeterID),
+        x_SkuOfferId=OfferID, PricingCurrency=coalesce(Currency,CurrencyCode),
+        PricingUnit, x_PricingBlockSize, x_SkuPriceType=PriceType,
+        x_SkuTier=TierMinimumUnits, ListUnitPrice=MarketPrice, ContractedUnitPrice=UnitPrice
+}
+
+// Les declinaisons au meme prix sont equivalentes ; un tarif divergent reste
+// ambigu. Le rapprochement inclut la devise et l'unite elementaire.
+.create-or-alter function with (folder='Platform', docstring='Tarifs a la demande non ambigus, par unite elementaire.')
+PlatformPriceLookup()
+{
+    PlatformOnDemandPrices()
+    | where x_SkuPriceType == 'Consumption' and coalesce(x_SkuTier, real(0)) == 0
+    | where x_PricingBlockSize > 0 and ListUnitPrice > 0 and ContractedUnitPrice > 0
+    | extend tmp_ReservationPriceLookupKey = tolower(strcat(x_BillingProfileId, '|', format_datetime(x_EffectivePeriodStart, 'yyyy-MM'), '|', x_SkuMeterId, '|', x_SkuOfferId, '|', PricingCurrency, '|', PricingUnit))
+    | extend UnitList = ListUnitPrice / x_PricingBlockSize, UnitContracted = ContractedUnitPrice / x_PricingBlockSize
+    | summarize MinList=min(UnitList), MaxList=max(UnitList), MinContracted=min(UnitContracted), MaxContracted=max(UnitContracted)
+        by tmp_ReservationPriceLookupKey, PricingUnit
+    | extend UniquePrice=abs(MaxList-MinList)<0.000000001 and abs(MaxContracted-MinContracted)<0.000000001
+    | project tmp_ReservationPriceLookupKey, PricingUnit, x_PricingBlockSize=real(1),
+        ListUnitPrice=iff(UniquePrice, MinList, real(null)),
+        ContractedUnitPrice=iff(UniquePrice, MinContracted, real(null))
+}

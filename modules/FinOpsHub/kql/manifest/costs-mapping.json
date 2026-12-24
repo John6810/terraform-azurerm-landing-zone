@@ -1,0 +1,866 @@
+[
+  {
+    "Column": "AvailabilityZone",
+    "Properties": {
+      "Field": "AvailabilityZone"
+    }
+  },
+  {
+    "Column": "BilledCost",
+    "Properties": {
+      "Field": "BilledCost"
+    }
+  },
+  {
+    "Column": "BillingAccountId",
+    "Properties": {
+      "Field": "BillingAccountId"
+    }
+  },
+  {
+    "Column": "BillingAccountName",
+    "Properties": {
+      "Field": "BillingAccountName"
+    }
+  },
+  {
+    "Column": "BillingAccountType",
+    "Properties": {
+      "Field": "BillingAccountType"
+    }
+  },
+  {
+    "Column": "BillingCurrency",
+    "Properties": {
+      "Field": "BillingCurrency"
+    }
+  },
+  {
+    "Column": "BillingPeriodEnd",
+    "Properties": {
+      "Field": "BillingPeriodEnd"
+    }
+  },
+  {
+    "Column": "BillingPeriodStart",
+    "Properties": {
+      "Field": "BillingPeriodStart"
+    }
+  },
+  {
+    "Column": "CapacityReservationId",
+    "Properties": {
+      "Field": "CapacityReservationId"
+    }
+  },
+  {
+    "Column": "CapacityReservationStatus",
+    "Properties": {
+      "Field": "CapacityReservationStatus"
+    }
+  },
+  {
+    "Column": "ChargeCategory",
+    "Properties": {
+      "Field": "ChargeCategory"
+    }
+  },
+  {
+    "Column": "ChargeClass",
+    "Properties": {
+      "Field": "ChargeClass"
+    }
+  },
+  {
+    "Column": "ChargeDescription",
+    "Properties": {
+      "Field": "ChargeDescription"
+    }
+  },
+  {
+    "Column": "ChargeFrequency",
+    "Properties": {
+      "Field": "ChargeFrequency"
+    }
+  },
+  {
+    "Column": "ChargePeriodEnd",
+    "Properties": {
+      "Field": "ChargePeriodEnd"
+    }
+  },
+  {
+    "Column": "ChargePeriodStart",
+    "Properties": {
+      "Field": "ChargePeriodStart"
+    }
+  },
+  {
+    "Column": "ChargeSubcategory",
+    "Properties": {
+      "Field": "ChargeSubcategory"
+    }
+  },
+  {
+    "Column": "CommitmentDiscountCategory",
+    "Properties": {
+      "Field": "CommitmentDiscountCategory"
+    }
+  },
+  {
+    "Column": "CommitmentDiscountId",
+    "Properties": {
+      "Field": "CommitmentDiscountId"
+    }
+  },
+  {
+    "Column": "CommitmentDiscountName",
+    "Properties": {
+      "Field": "CommitmentDiscountName"
+    }
+  },
+  {
+    "Column": "CommitmentDiscountQuantity",
+    "Properties": {
+      "Field": "CommitmentDiscountQuantity"
+    }
+  },
+  {
+    "Column": "CommitmentDiscountStatus",
+    "Properties": {
+      "Field": "CommitmentDiscountStatus"
+    }
+  },
+  {
+    "Column": "CommitmentDiscountType",
+    "Properties": {
+      "Field": "CommitmentDiscountType"
+    }
+  },
+  {
+    "Column": "CommitmentDiscountUnit",
+    "Properties": {
+      "Field": "CommitmentDiscountUnit"
+    }
+  },
+  {
+    "Column": "ConsumedQuantity",
+    "Properties": {
+      "Field": "ConsumedQuantity"
+    }
+  },
+  {
+    "Column": "ConsumedUnit",
+    "Properties": {
+      "Field": "ConsumedUnit"
+    }
+  },
+  {
+    "Column": "ContractedCost",
+    "Properties": {
+      "Field": "ContractedCost"
+    }
+  },
+  {
+    "Column": "ContractedUnitPrice",
+    "Properties": {
+      "Field": "ContractedUnitPrice"
+    }
+  },
+  {
+    "Column": "EffectiveCost",
+    "Properties": {
+      "Field": "EffectiveCost"
+    }
+  },
+  {
+    "Column": "InvoiceId",
+    "Properties": {
+      "Field": "InvoiceId"
+    }
+  },
+  {
+    "Column": "InvoiceIssuerName",
+    "Properties": {
+      "Field": "InvoiceIssuerName"
+    }
+  },
+  {
+    "Column": "ListCost",
+    "Properties": {
+      "Field": "ListCost"
+    }
+  },
+  {
+    "Column": "ListUnitPrice",
+    "Properties": {
+      "Field": "ListUnitPrice"
+    }
+  },
+  {
+    "Column": "PricingCategory",
+    "Properties": {
+      "Field": "PricingCategory"
+    }
+  },
+  {
+    "Column": "PricingCurrency",
+    "Properties": {
+      "Field": "PricingCurrency"
+    }
+  },
+  {
+    "Column": "PricingQuantity",
+    "Properties": {
+      "Field": "PricingQuantity"
+    }
+  },
+  {
+    "Column": "PricingUnit",
+    "Properties": {
+      "Field": "PricingUnit"
+    }
+  },
+  {
+    "Column": "ProviderName",
+    "Properties": {
+      "Field": "ProviderName"
+    }
+  },
+  {
+    "Column": "PublisherName",
+    "Properties": {
+      "Field": "PublisherName"
+    }
+  },
+  {
+    "Column": "Region",
+    "Properties": {
+      "Field": "Region"
+    }
+  },
+  {
+    "Column": "RegionId",
+    "Properties": {
+      "Field": "RegionId"
+    }
+  },
+  {
+    "Column": "RegionName",
+    "Properties": {
+      "Field": "RegionName"
+    }
+  },
+  {
+    "Column": "ResourceId",
+    "Properties": {
+      "Field": "ResourceId"
+    }
+  },
+  {
+    "Column": "ResourceName",
+    "Properties": {
+      "Field": "ResourceName"
+    }
+  },
+  {
+    "Column": "ResourceType",
+    "Properties": {
+      "Field": "ResourceType"
+    }
+  },
+  {
+    "Column": "ServiceCategory",
+    "Properties": {
+      "Field": "ServiceCategory"
+    }
+  },
+  {
+    "Column": "ServiceName",
+    "Properties": {
+      "Field": "ServiceName"
+    }
+  },
+  {
+    "Column": "ServiceSubcategory",
+    "Properties": {
+      "Field": "ServiceSubcategory"
+    }
+  },
+  {
+    "Column": "SkuId",
+    "Properties": {
+      "Field": "SkuId"
+    }
+  },
+  {
+    "Column": "SkuMeter",
+    "Properties": {
+      "Field": "SkuMeter"
+    }
+  },
+  {
+    "Column": "SkuPriceDetails",
+    "Properties": {
+      "Field": "SkuPriceDetails"
+    }
+  },
+  {
+    "Column": "SkuPriceId",
+    "Properties": {
+      "Field": "SkuPriceId"
+    }
+  },
+  {
+    "Column": "SubAccountId",
+    "Properties": {
+      "Field": "SubAccountId"
+    }
+  },
+  {
+    "Column": "SubAccountName",
+    "Properties": {
+      "Field": "SubAccountName"
+    }
+  },
+  {
+    "Column": "SubAccountType",
+    "Properties": {
+      "Field": "SubAccountType"
+    }
+  },
+  {
+    "Column": "Tags",
+    "Properties": {
+      "Field": "Tags"
+    }
+  },
+  {
+    "Column": "UsageAmount",
+    "Properties": {
+      "Field": "UsageAmount"
+    }
+  },
+  {
+    "Column": "UsageQuantity",
+    "Properties": {
+      "Field": "UsageQuantity"
+    }
+  },
+  {
+    "Column": "UsageUnit",
+    "Properties": {
+      "Field": "UsageUnit"
+    }
+  },
+  {
+    "Column": "x_AccountId",
+    "Properties": {
+      "Field": "x_AccountId"
+    }
+  },
+  {
+    "Column": "x_AccountName",
+    "Properties": {
+      "Field": "x_AccountName"
+    }
+  },
+  {
+    "Column": "x_AccountOwnerId",
+    "Properties": {
+      "Field": "x_AccountOwnerId"
+    }
+  },
+  {
+    "Column": "x_AmortizationClass",
+    "Properties": {
+      "Field": "x_AmortizationClass"
+    }
+  },
+  {
+    "Column": "x_BilledCostInUsd",
+    "Properties": {
+      "Field": "x_BilledCostInUsd"
+    }
+  },
+  {
+    "Column": "x_BilledUnitPrice",
+    "Properties": {
+      "Field": "x_BilledUnitPrice"
+    }
+  },
+  {
+    "Column": "x_BillingAccountId",
+    "Properties": {
+      "Field": "x_BillingAccountId"
+    }
+  },
+  {
+    "Column": "x_BillingAccountName",
+    "Properties": {
+      "Field": "x_BillingAccountName"
+    }
+  },
+  {
+    "Column": "x_BillingExchangeRate",
+    "Properties": {
+      "Field": "x_BillingExchangeRate"
+    }
+  },
+  {
+    "Column": "x_BillingExchangeRateDate",
+    "Properties": {
+      "Field": "x_BillingExchangeRateDate"
+    }
+  },
+  {
+    "Column": "x_BillingItemCode",
+    "Properties": {
+      "Field": "x_BillingItemCode"
+    }
+  },
+  {
+    "Column": "x_BillingItemName",
+    "Properties": {
+      "Field": "x_BillingItemName"
+    }
+  },
+  {
+    "Column": "x_BillingProfileId",
+    "Properties": {
+      "Field": "x_BillingProfileId"
+    }
+  },
+  {
+    "Column": "x_BillingProfileName",
+    "Properties": {
+      "Field": "x_BillingProfileName"
+    }
+  },
+  {
+    "Column": "x_ChargeId",
+    "Properties": {
+      "Field": "x_ChargeId"
+    }
+  },
+  {
+    "Column": "x_ContractedCostInUsd",
+    "Properties": {
+      "Field": "x_ContractedCostInUsd"
+    }
+  },
+  {
+    "Column": "x_CommodityCode",
+    "Properties": {
+      "Field": "x_CommodityCode"
+    }
+  },
+  {
+    "Column": "x_CommodityName",
+    "Properties": {
+      "Field": "x_CommodityName"
+    }
+  },
+  {
+    "Column": "x_ComponentName",
+    "Properties": {
+      "Field": "x_ComponentName"
+    }
+  },
+  {
+    "Column": "x_ComponentType",
+    "Properties": {
+      "Field": "x_ComponentType"
+    }
+  },
+  {
+    "Column": "x_Cost",
+    "Properties": {
+      "Field": "x_Cost"
+    }
+  },
+  {
+    "Column": "x_CostAllocationRuleName",
+    "Properties": {
+      "Field": "x_CostAllocationRuleName"
+    }
+  },
+  {
+    "Column": "x_CostCategories",
+    "Properties": {
+      "Field": "x_CostCategories"
+    }
+  },
+  {
+    "Column": "x_CostCenter",
+    "Properties": {
+      "Field": "x_CostCenter"
+    }
+  },
+  {
+    "Column": "x_Credits",
+    "Properties": {
+      "Field": "x_Credits"
+    }
+  },
+  {
+    "Column": "x_CostType",
+    "Properties": {
+      "Field": "x_CostType"
+    }
+  },
+  {
+    "Column": "x_CurrencyConversionRate",
+    "Properties": {
+      "Field": "x_CurrencyConversionRate"
+    }
+  },
+  {
+    "Column": "x_CustomerId",
+    "Properties": {
+      "Field": "x_CustomerId"
+    }
+  },
+  {
+    "Column": "x_CustomerName",
+    "Properties": {
+      "Field": "x_CustomerName"
+    }
+  },
+  {
+    "Column": "x_Discount",
+    "Properties": {
+      "Field": "x_Discount"
+    }
+  },
+  {
+    "Column": "x_EffectiveCostInUsd",
+    "Properties": {
+      "Field": "x_EffectiveCostInUsd"
+    }
+  },
+  {
+    "Column": "x_EffectiveUnitPrice",
+    "Properties": {
+      "Field": "x_EffectiveUnitPrice"
+    }
+  },
+  {
+    "Column": "x_ExportTime",
+    "Properties": {
+      "Field": "x_ExportTime"
+    }
+  },
+  {
+    "Column": "x_InstanceID",
+    "Properties": {
+      "Field": "x_InstanceID"
+    }
+  },
+  {
+    "Column": "x_InvoiceId",
+    "Properties": {
+      "Field": "x_InvoiceId"
+    }
+  },
+  {
+    "Column": "x_InvoiceIssuerId",
+    "Properties": {
+      "Field": "x_InvoiceIssuerId"
+    }
+  },
+  {
+    "Column": "x_InvoiceSectionId",
+    "Properties": {
+      "Field": "x_InvoiceSectionId"
+    }
+  },
+  {
+    "Column": "x_InvoiceSectionName",
+    "Properties": {
+      "Field": "x_InvoiceSectionName"
+    }
+  },
+  {
+    "Column": "x_ListCostInUsd",
+    "Properties": {
+      "Field": "x_ListCostInUsd"
+    }
+  },
+  {
+    "Column": "x_Location",
+    "Properties": {
+      "Field": "x_Location"
+    }
+  },
+  {
+    "Column": "x_OnDemandCost",
+    "Properties": {
+      "Field": "x_OnDemandCost"
+    }
+  },
+  {
+    "Column": "x_OnDemandCostInUsd",
+    "Properties": {
+      "Field": "x_OnDemandCostInUsd"
+    }
+  },
+  {
+    "Column": "x_OnDemandUnitPrice",
+    "Properties": {
+      "Field": "x_OnDemandUnitPrice"
+    }
+  },
+  {
+    "Column": "x_Operation",
+    "Properties": {
+      "Field": "x_Operation"
+    }
+  },
+  {
+    "Column": "x_OwnerAccountID",
+    "Properties": {
+      "Field": "x_OwnerAccountID"
+    }
+  },
+  {
+    "Column": "x_PartnerCreditApplied",
+    "Properties": {
+      "Field": "x_PartnerCreditApplied"
+    }
+  },
+  {
+    "Column": "x_PartnerCreditRate",
+    "Properties": {
+      "Field": "x_PartnerCreditRate"
+    }
+  },
+  {
+    "Column": "x_PricingBlockSize",
+    "Properties": {
+      "Field": "x_PricingBlockSize"
+    }
+  },
+  {
+    "Column": "x_PricingCurrency",
+    "Properties": {
+      "Field": "x_PricingCurrency"
+    }
+  },
+  {
+    "Column": "x_PricingSubcategory",
+    "Properties": {
+      "Field": "x_PricingSubcategory"
+    }
+  },
+  {
+    "Column": "x_PricingUnitDescription",
+    "Properties": {
+      "Field": "x_PricingUnitDescription"
+    }
+  },
+  {
+    "Column": "x_Project",
+    "Properties": {
+      "Field": "x_Project"
+    }
+  },
+  {
+    "Column": "x_PublisherCategory",
+    "Properties": {
+      "Field": "x_PublisherCategory"
+    }
+  },
+  {
+    "Column": "x_PublisherId",
+    "Properties": {
+      "Field": "x_PublisherId"
+    }
+  },
+  {
+    "Column": "x_ResellerId",
+    "Properties": {
+      "Field": "x_ResellerId"
+    }
+  },
+  {
+    "Column": "x_ResellerName",
+    "Properties": {
+      "Field": "x_ResellerName"
+    }
+  },
+  {
+    "Column": "x_ResourceGroupName",
+    "Properties": {
+      "Field": "x_ResourceGroupName"
+    }
+  },
+  {
+    "Column": "x_ResourceType",
+    "Properties": {
+      "Field": "x_ResourceType"
+    }
+  },
+  {
+    "Column": "x_ServiceCode",
+    "Properties": {
+      "Field": "x_ServiceCode"
+    }
+  },
+  {
+    "Column": "x_ServiceId",
+    "Properties": {
+      "Field": "x_ServiceId"
+    }
+  },
+  {
+    "Column": "x_ServiceModel",
+    "Properties": {
+      "Field": "x_ServiceModel"
+    }
+  },
+  {
+    "Column": "x_ServicePeriodEnd",
+    "Properties": {
+      "Field": "x_ServicePeriodEnd"
+    }
+  },
+  {
+    "Column": "x_ServicePeriodStart",
+    "Properties": {
+      "Field": "x_ServicePeriodStart"
+    }
+  },
+  {
+    "Column": "x_SkuDescription",
+    "Properties": {
+      "Field": "x_SkuDescription"
+    }
+  },
+  {
+    "Column": "x_SkuDetails",
+    "Properties": {
+      "Field": "x_SkuDetails"
+    }
+  },
+  {
+    "Column": "x_SkuIsCreditEligible",
+    "Properties": {
+      "Field": "x_SkuIsCreditEligible"
+    }
+  },
+  {
+    "Column": "x_SkuMeterCategory",
+    "Properties": {
+      "Field": "x_SkuMeterCategory"
+    }
+  },
+  {
+    "Column": "x_SkuMeterId",
+    "Properties": {
+      "Field": "x_SkuMeterId"
+    }
+  },
+  {
+    "Column": "x_SkuMeterName",
+    "Properties": {
+      "Field": "x_SkuMeterName"
+    }
+  },
+  {
+    "Column": "x_SkuMeterSubcategory",
+    "Properties": {
+      "Field": "x_SkuMeterSubcategory"
+    }
+  },
+  {
+    "Column": "x_SkuOfferId",
+    "Properties": {
+      "Field": "x_SkuOfferId"
+    }
+  },
+  {
+    "Column": "x_SkuOrderId",
+    "Properties": {
+      "Field": "x_SkuOrderId"
+    }
+  },
+  {
+    "Column": "x_SkuOrderName",
+    "Properties": {
+      "Field": "x_SkuOrderName"
+    }
+  },
+  {
+    "Column": "x_SkuPartNumber",
+    "Properties": {
+      "Field": "x_SkuPartNumber"
+    }
+  },
+  {
+    "Column": "x_SkuPlanName",
+    "Properties": {
+      "Field": "x_SkuPlanName"
+    }
+  },
+  {
+    "Column": "x_SkuRegion",
+    "Properties": {
+      "Field": "x_SkuRegion"
+    }
+  },
+  {
+    "Column": "x_SkuServiceFamily",
+    "Properties": {
+      "Field": "x_SkuServiceFamily"
+    }
+  },
+  {
+    "Column": "x_SkuTerm",
+    "Properties": {
+      "Field": "x_SkuTerm"
+    }
+  },
+  {
+    "Column": "x_SkuTier",
+    "Properties": {
+      "Field": "x_SkuTier"
+    }
+  },
+  {
+    "Column": "x_SourceName",
+    "Properties": {
+      "Field": "x_SourceName"
+    }
+  },
+  {
+    "Column": "x_SourceProvider",
+    "Properties": {
+      "Field": "x_SourceProvider"
+    }
+  },
+  {
+    "Column": "x_SourceType",
+    "Properties": {
+      "Field": "x_SourceType"
+    }
+  },
+  {
+    "Column": "x_SourceVersion",
+    "Properties": {
+      "Field": "x_SourceVersion"
+    }
+  },
+  {
+    "Column": "x_SubproductName",
+    "Properties": {
+      "Field": "x_SubproductName"
+    }
+  },
+  {
+    "Column": "x_UsageType",
+    "Properties": {
+      "Field": "x_UsageType"
+    }
+  }
+]

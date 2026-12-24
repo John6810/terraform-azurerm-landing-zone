@@ -1,0 +1,10 @@
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+__pycache__/
+*.pyc
+
+# Local-only MCP server config (contains machine-specific absolute paths).
+.mcp.json

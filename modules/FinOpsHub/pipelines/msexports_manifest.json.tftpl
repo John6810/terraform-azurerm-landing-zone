@@ -1,0 +1,506 @@
+[
+  {
+    "name": "ReadManifest",
+    "description": "Lire les partitions et nombres de lignes attendus.",
+    "type": "Lookup",
+    "dependsOn": [],
+    "policy": {
+      "timeout": "0.01:00:00",
+      "retry": 2,
+      "retryIntervalInSeconds": 30
+    },
+    "typeProperties": {
+      "source": {
+        "type": "JsonSource",
+        "storeSettings": {
+          "type": "AzureBlobFSReadSettings",
+          "recursive": false
+        },
+        "formatSettings": {
+          "type": "JsonReadSettings",
+          "compressionProperties": null
+        }
+      },
+      "dataset": {
+        "referenceName": ${jsonencode(manifest_source_dataset)},
+        "type": "DatasetReference",
+        "parameters": {
+          "folderPath": {
+            "value": "@substring(pipeline().parameters.folderPath, add(indexOf(pipeline().parameters.folderPath, '/'), 1), sub(length(pipeline().parameters.folderPath), add(indexOf(pipeline().parameters.folderPath, '/'), 1)))",
+            "type": "Expression"
+          }
+        }
+      },
+      "firstRowOnly": true
+    }
+  },
+  {
+    "name": "ValidateManifest",
+    "description": "Verifier le format FOCUS et le perimetre Platform avant toute copie.",
+    "type": "IfCondition",
+    "dependsOn": [
+      {
+        "activity": "ReadManifest",
+        "dependencyConditions": [
+          "Succeeded"
+        ]
+      }
+    ],
+    "typeProperties": {
+      "expression": {
+        "value": "@and(and(and(and(and(and(equals(activity('ReadManifest').output.firstRow.manifestVersion, '2024-04-01'),equals(activity('ReadManifest').output.firstRow.exportConfig.type, 'FocusCost')),equals(activity('ReadManifest').output.firstRow.exportConfig.dataVersion, '1.0r2')),equals(toLower(activity('ReadManifest').output.firstRow.exportConfig.resourceId), toLower(pipeline().parameters.expectedExportId))),equals(activity('ReadManifest').output.firstRow.deliveryConfig.fileFormat, 'Parquet')),equals(int(activity('ReadManifest').output.firstRow.blobCount), length(activity('ReadManifest').output.firstRow.blobs))),greaterOrEquals(int(activity('ReadManifest').output.firstRow.dataRowCount), 0))",
+        "type": "Expression"
+      },
+      "ifTrueActivities": [],
+      "ifFalseActivities": [
+        {
+          "name": "RejectManifest",
+          "type": "Fail",
+          "typeProperties": {
+            "message": "Manifeste, format ou perimetre non pris en charge. Aucune partition n'est publiee.",
+            "errorCode": "UnsupportedFinOpsManifest"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "WaitForPriceSheet",
+    "description": "Attendre une grille tarifaire complete du mois avant de normaliser les couts.",
+    "type": "Until",
+    "dependsOn": [
+      {
+        "activity": "ValidateManifest",
+        "dependencyConditions": [
+          "Succeeded"
+        ]
+      }
+    ],
+    "typeProperties": {
+      "timeout": "0.02:00:00",
+      "expression": {
+        "value": "@equals(variables('priceStatus'), 'ready')",
+        "type": "Expression"
+      },
+      "activities": [
+        {
+          "name": "CheckPriceSheet",
+          "type": "Lookup",
+          "dependsOn": [],
+          "policy": {
+            "timeout": "0.00:10:00",
+            "retry": 2,
+            "retryIntervalInSeconds": 15
+          },
+          "typeProperties": {
+            "source": {
+              "type": "AzureDataExplorerSource",
+              "query": {
+                "value": "@concat('PlatformReadyPriceExports() | where PlatformExportId =~ ', decodeUriComponent('%27'), pipeline().parameters.expectedPriceExportId, decodeUriComponent('%27'), ' and ExportMonth == startofmonth(datetime(',formatDateTime(activity('ReadManifest').output.firstRow.runInfo.startDate,'yyyy-MM-01T00:00:00Z'),')) | summarize Ready=count()')",
+                "type": "Expression"
+              },
+              "queryTimeout": "00:02:00"
+            },
+            "dataset": {
+              "referenceName": ${jsonencode(adx_status_dataset)},
+              "type": "DatasetReference"
+            },
+            "firstRowOnly": true
+          }
+        },
+        {
+          "name": "SetPriceStatus",
+          "type": "SetVariable",
+          "dependsOn": [
+            {
+              "activity": "CheckPriceSheet",
+              "dependencyConditions": [
+                "Succeeded"
+              ]
+            }
+          ],
+          "typeProperties": {
+            "variableName": "priceStatus",
+            "value": {
+              "value": "@if(equals(activity('CheckPriceSheet').output.firstRow.Ready, 1), 'ready', 'pending')",
+              "type": "Expression"
+            }
+          }
+        },
+        {
+          "name": "WaitForPrices",
+          "type": "Wait",
+          "dependsOn": [
+            {
+              "activity": "SetPriceStatus",
+              "dependencyConditions": [
+                "Succeeded"
+              ]
+            }
+          ],
+          "typeProperties": {
+            "waitTimeInSeconds": 30
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "CopyManifestParts",
+    "description": "Copier exactement les fichiers declares avec leur lignage et verifier leurs lignes.",
+    "type": "ForEach",
+    "dependsOn": [
+      {
+        "activity": "WaitForPriceSheet",
+        "dependencyConditions": [
+          "Succeeded"
+        ]
+      }
+    ],
+    "typeProperties": {
+      "isSequential": false,
+      "batchCount": 4,
+      "items": {
+        "value": "@activity('ReadManifest').output.firstRow.blobs",
+        "type": "Expression"
+      },
+      "activities": [
+        {
+          "name": "CopyExportPart",
+          "type": "Copy",
+          "dependsOn": [],
+          "policy": {
+            "timeout": "0.01:00:00",
+            "retry": 2,
+            "retryIntervalInSeconds": 30
+          },
+          "inputs": [
+            {
+              "referenceName": ${jsonencode(source_dataset)},
+              "type": "DatasetReference"
+            }
+          ],
+          "outputs": [
+            {
+              "referenceName": ${jsonencode(sink_dataset)},
+              "type": "DatasetReference",
+              "parameters": {
+                "folderPath": {
+                  "value": "@concat('costs/1.0/', activity('ReadManifest').output.firstRow.runInfo.runId, '/', pipeline().RunId, '/parts/', item().blobName)",
+                  "type": "Expression"
+                }
+              }
+            }
+          ],
+          "typeProperties": {
+            "source": {
+              "type": "ParquetSource",
+              "additionalColumns": [
+                {
+                  "name": "PlatformExportId",
+                  "value": {
+                    "value": "@activity('ReadManifest').output.firstRow.exportConfig.resourceId",
+                    "type": "Expression"
+                  }
+                },
+                {
+                  "name": "PlatformExportRunId",
+                  "value": {
+                    "value": "@activity('ReadManifest').output.firstRow.runInfo.runId",
+                    "type": "Expression"
+                  }
+                },
+                {
+                  "name": "PlatformCopyRunId",
+                  "value": {
+                    "value": "@pipeline().RunId",
+                    "type": "Expression"
+                  }
+                },
+                {
+                  "name": "PlatformSourcePart",
+                  "value": {
+                    "value": "@item().blobName",
+                    "type": "Expression"
+                  }
+                }
+              ],
+              "storeSettings": {
+                "type": "AzureBlobFSReadSettings",
+                "recursive": false,
+                "wildcardFolderPath": {
+                  "value": "@substring(item().blobName, 0, lastIndexOf(item().blobName, '/'))",
+                  "type": "Expression"
+                },
+                "wildcardFileName": {
+                  "value": "@last(split(item().blobName, '/'))",
+                  "type": "Expression"
+                }
+              }
+            },
+            "sink": {
+              "type": "ParquetSink",
+              "storeSettings": {
+                "type": "AzureBlobFSWriteSettings",
+                "metadata": [
+                  {
+                    "name": "kustoTable",
+                    "value": "PlatformCosts_raw"
+                  },
+                  {
+                    "name": "kustoDataFormat",
+                    "value": "parquet"
+                  },
+                  {
+                    "name": "kustoIngestionMappingReference",
+                    "value": "PlatformCosts_raw_mapping"
+                  }
+                ]
+              },
+              "formatSettings": {
+                "type": "ParquetWriteSettings"
+              }
+            },
+            "enableStaging": false
+          }
+        },
+        {
+          "name": "ValidatePartRows",
+          "type": "IfCondition",
+          "dependsOn": [
+            {
+              "activity": "CopyExportPart",
+              "dependencyConditions": [
+                "Succeeded"
+              ]
+            }
+          ],
+          "typeProperties": {
+            "expression": {
+              "value": "@and(equals(activity('CopyExportPart').output.rowsRead, int(item().dataRowCount)), equals(activity('CopyExportPart').output.rowsCopied, int(item().dataRowCount)))",
+              "type": "Expression"
+            },
+            "ifTrueActivities": [],
+            "ifFalseActivities": [
+              {
+                "name": "RejectPartRows",
+                "type": "Fail",
+                "typeProperties": {
+                  "message": "Le nombre de lignes differe du manifeste ; cet export ne sera pas publie.",
+                  "errorCode": "FinOpsPartRowsMismatch"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "PublishManifest",
+    "description": "Publier le manifeste apres la copie validee de toutes les partitions.",
+    "type": "Copy",
+    "dependsOn": [
+      {
+        "activity": "CopyManifestParts",
+        "dependencyConditions": [
+          "Succeeded"
+        ]
+      }
+    ],
+    "policy": {
+      "timeout": "0.01:00:00",
+      "retry": 2,
+      "retryIntervalInSeconds": 30
+    },
+    "inputs": [
+      {
+        "referenceName": ${jsonencode(manifest_source_dataset)},
+        "type": "DatasetReference",
+        "parameters": {
+          "folderPath": {
+            "value": "@substring(pipeline().parameters.folderPath, add(indexOf(pipeline().parameters.folderPath, '/'), 1), sub(length(pipeline().parameters.folderPath), add(indexOf(pipeline().parameters.folderPath, '/'), 1)))",
+            "type": "Expression"
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "referenceName": ${jsonencode(manifest_sink_dataset)},
+        "type": "DatasetReference",
+        "parameters": {
+          "folderPath": {
+            "value": "@concat('manifests/', activity('ReadManifest').output.firstRow.runInfo.runId, '/', pipeline().RunId)",
+            "type": "Expression"
+          }
+        }
+      }
+    ],
+    "typeProperties": {
+      "source": {
+        "type": "JsonSource",
+        "storeSettings": {
+          "type": "AzureBlobFSReadSettings",
+          "recursive": false
+        },
+        "formatSettings": {
+          "type": "JsonReadSettings",
+          "compressionProperties": null
+        },
+        "additionalColumns": [
+          {
+            "name": "PlatformCopyRunId",
+            "value": {
+              "value": "@pipeline().RunId",
+              "type": "Expression"
+            }
+          },
+          {
+            "name": "PlatformCopyStartedTime",
+            "value": {
+              "value": "@pipeline().TriggerTime",
+              "type": "Expression"
+            }
+          }
+        ]
+      },
+      "sink": {
+        "type": "JsonSink",
+        "storeSettings": {
+          "type": "AzureBlobFSWriteSettings",
+          "metadata": [
+            {
+              "name": "kustoTable",
+              "value": "PlatformExportManifests"
+            },
+            {
+              "name": "kustoDataFormat",
+              "value": "multijson"
+            },
+            {
+              "name": "kustoIngestionMappingReference",
+              "value": "PlatformExportManifests_mapping"
+            }
+          ]
+        },
+        "formatSettings": {
+          "type": "JsonWriteSettings",
+          "filePattern": "setOfObjects"
+        }
+      },
+      "enableStaging": false
+    }
+  },
+  {
+    "name": "WaitForCompleteExport",
+    "description": "Attendre la validation du lot dans ADX avant d'annoncer le succes.",
+    "type": "Until",
+    "dependsOn": [
+      {
+        "activity": "PublishManifest",
+        "dependencyConditions": [
+          "Succeeded"
+        ]
+      }
+    ],
+    "typeProperties": {
+      "timeout": "0.00:20:00",
+      "expression": {
+        "value": "@not(equals(variables('exportStatus'), 'pending'))",
+        "type": "Expression"
+      },
+      "activities": [
+        {
+          "name": "CheckExportReady",
+          "type": "Lookup",
+          "dependsOn": [],
+          "policy": {
+            "timeout": "0.00:10:00",
+            "retry": 2,
+            "retryIntervalInSeconds": 15
+          },
+          "typeProperties": {
+            "source": {
+              "type": "AzureDataExplorerSource",
+              "query": {
+                "value": "@concat('PlatformExportStatus() | where PlatformCopyRunId == ', decodeUriComponent('%27'), pipeline().RunId, decodeUriComponent('%27'), ' | summarize Ready=countif(IsReady), Rejected=countif(IsRejected)')",
+                "type": "Expression"
+              },
+              "queryTimeout": "00:02:00"
+            },
+            "dataset": {
+              "referenceName": ${jsonencode(adx_status_dataset)},
+              "type": "DatasetReference"
+            },
+            "firstRowOnly": true
+          }
+        },
+        {
+          "name": "SetExportStatus",
+          "type": "SetVariable",
+          "dependsOn": [
+            {
+              "activity": "CheckExportReady",
+              "dependencyConditions": [
+                "Succeeded"
+              ]
+            }
+          ],
+          "typeProperties": {
+            "variableName": "exportStatus",
+            "value": {
+              "value": "@if(equals(activity('CheckExportReady').output.firstRow.Ready, 1), 'ready', if(equals(activity('CheckExportReady').output.firstRow.Rejected, 1), 'rejected', 'pending'))",
+              "type": "Expression"
+            }
+          }
+        },
+        {
+          "name": "WaitForIngestion",
+          "type": "Wait",
+          "dependsOn": [
+            {
+              "activity": "SetExportStatus",
+              "dependencyConditions": [
+                "Succeeded"
+              ]
+            }
+          ],
+          "typeProperties": {
+            "waitTimeInSeconds": 15
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "ValidateCompleteExport",
+    "description": "Refuser tout lot rejete ou incomplet.",
+    "type": "IfCondition",
+    "dependsOn": [
+      {
+        "activity": "WaitForCompleteExport",
+        "dependencyConditions": [
+          "Succeeded"
+        ]
+      }
+    ],
+    "typeProperties": {
+      "expression": {
+        "value": "@equals(variables('exportStatus'), 'ready')",
+        "type": "Expression"
+      },
+      "ifTrueActivities": [],
+      "ifFalseActivities": [
+        {
+          "name": "RejectIncompleteExport",
+          "type": "Fail",
+          "typeProperties": {
+            "message": "ADX a rejete le lot : consulter PlatformExportStatus(). Le dernier export complet reste utilise.",
+            "errorCode": "FinOpsExportIncomplete"
+          }
+        }
+      ]
+    }
+  }
+]

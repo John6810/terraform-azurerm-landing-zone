@@ -1,0 +1,46 @@
+# Direct-command guardrails for this module library.
+# These prefixes are not a sandbox or an exhaustive control over wrappers,
+# absolute paths, preceding flags, tests or MCP calls. See docs/agent-workflows.md.
+prefix_rule(
+    pattern = [["terraform", "terraform.exe"], ["apply", "destroy"]],
+    decision = "forbidden",
+    justification = "This library is validated locally; deploy through an authorized downstream environment.",
+    match = ["terraform apply", "terraform destroy -auto-approve", "terraform.exe apply saved.tfplan"],
+    not_match = ["terraform validate", "terraform fmt -check", "terraform init -backend=false", "terraform providers schema -json", "terraform test"],
+)
+
+prefix_rule(
+    pattern = [["terragrunt", "terragrunt.exe"], ["apply", "destroy"]],
+    decision = "forbidden",
+    justification = "Infrastructure changes belong to the downstream deployment repository, not this module library.",
+    match = ["terragrunt apply", "terragrunt.exe destroy"],
+    not_match = ["terragrunt validate"],
+)
+
+prefix_rule(
+    pattern = [["terragrunt", "terragrunt.exe"], "run-all", ["apply", "destroy"]],
+    decision = "forbidden",
+    justification = "Do not deploy or destroy downstream stacks from the module library.",
+    match = ["terragrunt run-all apply", "terragrunt.exe run-all destroy"],
+)
+
+prefix_rule(
+    pattern = [["terragrunt", "terragrunt.exe"], "run", ["apply", "destroy"]],
+    decision = "forbidden",
+    justification = "Do not deploy or destroy infrastructure from the module library.",
+    match = ["terragrunt run apply", "terragrunt.exe run destroy"],
+)
+
+prefix_rule(
+    pattern = [["terragrunt", "terragrunt.exe"], "run", ["--all", "--"], ["apply", "destroy"]],
+    decision = "forbidden",
+    justification = "Do not deploy or destroy infrastructure from the module library.",
+    match = ["terragrunt run --all apply", "terragrunt run -- destroy"],
+)
+
+prefix_rule(
+    pattern = [["terragrunt", "terragrunt.exe"], "run", "--all", "--", ["apply", "destroy"]],
+    decision = "forbidden",
+    justification = "Do not deploy or destroy downstream stacks from the module library.",
+    match = ["terragrunt run --all -- apply", "terragrunt.exe run --all -- destroy"],
+)

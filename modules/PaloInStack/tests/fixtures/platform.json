@@ -1,0 +1,185 @@
+{
+  "description": "Synthetic four-module composition fixture. Names, GUIDs, network IDs and IP addresses are fictional. No state, password or key material is included.",
+  "subscription_id": "00000000-0000-0000-0000-000000000000",
+  "tenant_id": "00000000-0000-0000-0000-000000000001",
+  "des_principal_id": "00000000-0000-0000-0000-000000000003",
+  "vault_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-net-prod-gwc-palo-in/providers/Microsoft.KeyVault/vaults/kv-net-prod-gwc-in",
+  "key_uri": "https://kv-net-prod-gwc-in.vault.azure.net/keys/key-palo-in-disk-encryption",
+  "des_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-net-prod-gwc-palo-in/providers/Microsoft.Compute/diskEncryptionSets/des-net-prod-gwc-palo-in",
+  "components": {
+    "vault": {
+      "subscription_acronym": "net",
+      "environment": "prod",
+      "region_code": "gwc",
+      "location": "germanywestcentral",
+      "resource_group_name": "rg-net-prod-gwc-palo-in",
+      "workload": "in",
+      "tenant_id": "00000000-0000-0000-0000-000000000001",
+      "kv_name": "kv-net-prod-gwc-in",
+      "sku_name": "standard",
+      "enable_rbac": true,
+      "assign_rbac_to_current_user": false,
+      "purge_protection_enabled": true,
+      "soft_delete_retention_days": 90,
+      "public_network_access_enabled": false,
+      "enabled_for_disk_encryption": false,
+      "enabled_for_deployment": false,
+      "enabled_for_template_deployment": false,
+      "network_acls": {
+        "default_action": "Deny",
+        "bypass": "AzureServices",
+        "ip_rules": [],
+        "subnet_ids": []
+      },
+      "subnet_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/vnet-shared/subnets/pe",
+      "pe_custom_network_interface_name": "nic-net-prod-gwc-kv-in",
+      "private_dns_zone_ids": [
+        "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dns/providers/Microsoft.Network/privateDnsZones/privatelink.vaultcore.azure.net"
+      ],
+      "tags": {
+        "Environment": "prod",
+        "ManagedBy": "Terragrunt",
+        "Project": "AzureLandingZone",
+        "Subscription": "Connectivity",
+        "Workload": "palo-in"
+      }
+    },
+    "access": {
+      "identity_assignments": {
+        "in_keys": {
+          "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-net-prod-gwc-palo-in/providers/Microsoft.KeyVault/vaults/kv-net-prod-gwc-in",
+          "principal_id": "00000000-0000-0000-0000-000000000002",
+          "principal_type": "ServicePrincipal",
+          "role_definition_id_or_name": "Key Vault Crypto Officer",
+          "skip_service_principal_aad_check": true,
+          "description": "The consumer deployment manages only the Palo IN disk-encryption key and its rotation policy in this vault."
+        },
+        "in_secrets": {
+          "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-net-prod-gwc-palo-in/providers/Microsoft.KeyVault/vaults/kv-net-prod-gwc-in",
+          "principal_id": "00000000-0000-0000-0000-000000000002",
+          "principal_type": "ServicePrincipal",
+          "role_definition_id_or_name": "Key Vault Secrets Officer",
+          "skip_service_principal_aad_check": true,
+          "description": "The consumer deployment stores the future Palo IN initial administrator secret in this vault only."
+        }
+      }
+    },
+    "key": {
+      "keys": {
+        "disk": {
+          "name": "key-palo-in-disk-encryption",
+          "key_vault_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-net-prod-gwc-palo-in/providers/Microsoft.KeyVault/vaults/kv-net-prod-gwc-in",
+          "key_type": "RSA",
+          "key_size": 2048,
+          "key_opts": [
+            "encrypt",
+            "decrypt",
+            "wrapKey",
+            "unwrapKey"
+          ],
+          "expiration_date": "2027-01-20T00:00:00Z",
+          "rotation_manages_expiration": true,
+          "rotation_policy": {
+            "expire_after": "P90D",
+            "notify_before_expiry": "P30D",
+            "automatic": {
+              "time_after_creation": "P30D"
+            }
+          }
+        }
+      },
+      "tags": {
+        "Environment": "prod",
+        "ManagedBy": "Terragrunt",
+        "Project": "AzureLandingZone",
+        "Subscription": "Connectivity",
+        "Workload": "palo-in"
+      }
+    },
+    "des": {
+      "name": "des-net-prod-gwc-palo-in",
+      "location": "germanywestcentral",
+      "resource_group_name": "rg-net-prod-gwc-palo-in",
+      "key_vault_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-net-prod-gwc-palo-in/providers/Microsoft.KeyVault/vaults/kv-net-prod-gwc-in",
+      "key_vault_key_id": "https://kv-net-prod-gwc-in.vault.azure.net/keys/key-palo-in-disk-encryption",
+      "auto_key_rotation_enabled": true,
+      "encryption_type": "EncryptionAtRestWithCustomerKey",
+      "identity_type": "SystemAssigned",
+      "tags": {
+        "Environment": "prod",
+        "ManagedBy": "Terragrunt",
+        "Project": "AzureLandingZone",
+        "Subscription": "Connectivity",
+        "Workload": "palo-in"
+      }
+    }
+  },
+  "stack_inputs": {
+    "subscription_acronym": "net",
+    "environment": "prod",
+    "region_code": "gwc",
+    "location": "germanywestcentral",
+    "resource_group_name": "rg-net-prod-gwc-palo-in",
+    "tenant_id": "00000000-0000-0000-0000-000000000001",
+    "tags": {
+      "Environment": "prod",
+      "ManagedBy": "Terragrunt",
+      "Project": "AzureLandingZone",
+      "Subscription": "Connectivity",
+      "Workload": "palo-in"
+    },
+    "deployer_object_id": "00000000-0000-0000-0000-000000000002",
+    "vault": {
+      "name": "kv-net-prod-gwc-in",
+      "subnet_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/vnet-shared/subnets/pe",
+      "private_dns_zone_ids": [
+        "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dns/providers/Microsoft.Network/privateDnsZones/privatelink.vaultcore.azure.net"
+      ],
+      "pe_custom_network_interface_name": "nic-net-prod-gwc-kv-in"
+    },
+    "key": {
+      "name": "key-palo-in-disk-encryption",
+      "expiration_date": "2027-01-20T00:00:00Z"
+    },
+    "des": {
+      "name": "des-net-prod-gwc-palo-in"
+    },
+    "appliances": {
+      "workload": "palo-in",
+      "subnet_mgmt_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/vnet-shared/subnets/mgmt",
+      "subnet_untrust_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/vnet-shared/subnets/untrust",
+      "subnet_trust_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/vnet-shared/subnets/trust",
+      "firewalls": {
+        "in-01": {
+          "mgmt_ip": "10.64.200.10",
+          "untrust_ip": "10.64.200.26",
+          "trust_ip": "10.64.200.43",
+          "zone": "1"
+        },
+        "in-02": {
+          "mgmt_ip": "10.64.200.11",
+          "untrust_ip": "10.64.200.27",
+          "trust_ip": "10.64.200.44",
+          "zone": "2"
+        }
+      },
+      "vm_size": "Standard_D8s_v4",
+      "vm_image": {
+        "publisher": "paloaltonetworks",
+        "offer": "vmseries-flex",
+        "sku": "byol",
+        "version": "12.1.706"
+      },
+      "panos_version": "12.1.7-h6",
+      "enable_boot_diagnostics": true,
+      "external_load_balancer": {
+        "name": "elb-net-prod-gwc-palo-in-untrust",
+        "public_ip_name": "pip-net-prod-gwc-palo-in-elb",
+        "probe": {
+          "port": 443
+        },
+        "rules": {}
+      }
+    }
+  }
+}

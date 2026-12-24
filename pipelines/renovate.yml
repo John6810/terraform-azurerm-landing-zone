@@ -1,0 +1,133 @@
+# Renovate — scheduled dependency watcher.
+#
+# Runs the Renovate CLI against this repo on a weekly schedule and opens
+# PRs for Terraform provider / registry-module updates, per the rules in
+# /renovate.json (PR-only, never auto-merge — a Renovate PR is a SIGNAL;
+# merge only when a module actually needs the newer provider).
+#
+# A second job emits an advisory "provider freshness" report: for '~>'
+# ranged providers Renovate stays silent on in-range releases (no lock
+# files are committed in this repo), so this report is what tells you
+# e.g. that a new azapi minor shipped (and may embed a newer subnet API
+# version — see modules/NetworkStack/README.md @2025-05-01 note).
+#
+# ── One-time setup ───────────────────────────────────────────────────
+# 1. Create the pipeline from this YAML (suggested name: Renovate).
+# 2. Grant the project build service account these permissions on the
+#    Modules repo (Project Settings → Repositories → Modules → Security →
+#    "<project> Build Service"):
+#      - Contribute: Allow
+#      - Create branch: Allow
+#      - Contribute to pull requests: Allow
+# 3. No PAT needed — the job authenticates with $(System.AccessToken).
+
+trigger: none          # scheduled only
+
+schedules:
+  - cron: '0 6 * * 1'  # Mondays 06:00 UTC — pairs with the CI weekly sweep
+    displayName: 'Weekly dependency scan'
+    branches:
+      include:
+        - main
+    always: true        # run even when nothing changed
+
+pool:
+  vmImage: ubuntu-latest
+
+# Set ticketAreaPath and ticketParentEpic on the definition for optional placement.
+
+jobs:
+  - job: renovate
+    displayName: 'Run Renovate'
+    steps:
+      - checkout: none   # Renovate clones the repo itself via the platform API
+
+      - bash: |
+          set -euo pipefail
+          cat > renovate-config.cjs <<'EOF'
+          module.exports = {
+            platform: 'azure',
+            // Derived from ADO predefined variables (auto-exposed as env vars)
+            // so the config follows any org/project/repo rename — never hardcode.
+            // System.CollectionUri = org URL; System.TeamProject/Build.Repository.Name = project/repo.
+            endpoint: process.env.SYSTEM_COLLECTIONURI,
+            token: process.env.RENOVATE_TOKEN,
+            repositories: [`${process.env.SYSTEM_TEAMPROJECT}/${process.env.BUILD_REPOSITORY_NAME}`],
+            gitAuthor: 'Renovate Bot <renovate-bot@contoso.example>',
+            // repo-level rules live in /renovate.json (committed)
+            onboarding: false,
+            requireConfig: 'optional',
+            exitCodeForErrors: true,
+            reportType: 'file',
+            reportPath: process.env.RENOVATE_RUN_REPORT,
+          };
+          EOF
+          # Renovate majors move fast — `latest` keeps the manager parsers
+          # current; pin a major here if a release ever breaks the run.
+          # NB: the CLI has no --config flag — config file is passed via the
+          # RENOVATE_CONFIG_FILE env var.
+          export RENOVATE_CONFIG_FILE="$(pwd)/renovate-config.cjs"
+          # GITHUB_COM_TOKEN raises GitHub API rate limits so Renovate can
+          # resolve the Terraform CLI version (hashicorp/terraform releases) and
+          # any github-hosted deps. Unset it when the secret var isn't configured
+          # (arrives empty or as the literal '$(githubComToken)' macro) so the
+          # run stays token-less instead of sending a bogus token.
+          case "${GITHUB_COM_TOKEN:-}" in
+            ''|'$('*) unset GITHUB_COM_TOKEN; echo "No githubComToken set — GitHub-hosted version checks may be rate-limited (advisory)." ;;
+          esac
+          RENOVATE_RUN_REPORT=$(mktemp)
+          export RENOVATE_RUN_REPORT
+          trap 'rm -f "$RENOVATE_RUN_REPORT"' EXIT
+          npx --yes renovate || {
+            rc=$?
+            echo "##vso[task.logissue type=error]Renovate failed (exit $rc). See the scan log."
+            exit "$rc"
+          }
+          # Renovate can return zero after marking an individual branch or PR as failed.
+          if ! failed=$(jq -ers --arg repo "$SYSTEM_TEAMPROJECT/$BUILD_REPOSITORY_NAME" '
+            if length != 1 then error("expected one Renovate report") else .[0] end
+            | .repositories[$repo].branches
+            | if type != "array" then error("missing repository branches") else . end
+            | map(select(.result == "error" or .prBlockedBy == "Error") | .branchName // "(unknown branch)")
+            | join(", ")
+          ' "$RENOVATE_RUN_REPORT"); then
+            echo "##vso[task.logissue type=error]Could not verify the Renovate publication report."
+            exit 1
+          fi
+          if [[ -n "$failed" ]]; then
+            echo "##vso[task.logissue type=error]Renovate could not publish updates for: $failed. See the scan log."
+            exit 1
+          fi
+        displayName: 'Renovate scan'
+        env:
+          RENOVATE_TOKEN: $(System.AccessToken)
+          GITHUB_COM_TOKEN: $(githubComToken)   # optional secret PAT (public read) — raises GitHub rate limits
+          LOG_LEVEL: info
+
+  - job: freshness
+    displayName: 'Provider freshness report (advisory)'
+    steps:
+      - checkout: self
+
+      - bash: python3 -m pip install -r scripts/requirements-ci.txt
+        displayName: 'Install HCL parser'
+
+      - bash: |
+          set -euo pipefail
+          python3 -m unittest discover -s scripts -p test_provider_inventory.py
+          python3 scripts/provider_inventory.py | tee "$BUILD_ARTIFACTSTAGINGDIRECTORY/provider-requirements.jsonl"
+        displayName: 'Inventory declared provider requirements'
+
+      - publish: '$(Build.ArtifactStagingDirectory)/provider-requirements.jsonl'
+        artifact: provider-inventory
+        displayName: 'Publish provider inventory (JSON Lines)'
+
+      - bash: |
+          set -euo pipefail
+          python3 scripts/provider_inventory.py --check-registry < "$BUILD_ARTIFACTSTAGINGDIRECTORY/provider-requirements.jsonl"
+        displayName: 'Compare watched providers with Terraform Registry'
+        env:
+          SYSTEM_ACCESSTOKEN: $(System.AccessToken)   # required by ado-upsert-workitem.sh
+          TICKET_WORK_ITEM_TYPE: Issue
+          TICKET_PARENT_EPIC: $(ticketParentEpic)     # parent dependency tickets to the Watch Epic
+          TICKET_AREA_PATH: $(ticketAreaPath)         # stamp area path (empty = none)

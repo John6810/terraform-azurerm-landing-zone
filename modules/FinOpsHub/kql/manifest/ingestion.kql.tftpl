@@ -1,0 +1,104 @@
+${price_script}
+
+// Les schemas et la normalisation FOCUS sont ceux du module partage.
+// Les tables historiques restent disponibles pour les mois anterieurs.
+.create-merge table PlatformCosts_raw (
+${lineage_schema},
+${raw_schema}
+)
+
+.create-or-alter table PlatformCosts_raw ingestion parquet mapping "PlatformCosts_raw_mapping"
+```
+${raw_mapping}
+```
+
+.create-or-alter function with (folder='Platform', docstring='Normalise les couts en conservant le lignage export/fichier.')
+PlatformCosts_transform()
+{${transform_body}
+}
+
+.create-merge table PlatformCosts_final_v1_2 (
+${lineage_schema},
+${final_schema}
+)
+
+.alter-merge table PlatformCosts_raw policy retention softdelete = 0d recoverability = disabled
+
+.alter-merge table PlatformCosts_final_v1_2 policy retention softdelete = ${retention_days}d
+
+.alter table PlatformCosts_final_v1_2 policy update
+```
+[{"IsEnabled":true,"Source":"PlatformCosts_raw","Query":"PlatformCosts_transform()","IsTransactional":true,"PropagateIngestionProperties":true}]
+```
+
+.create-merge table PlatformExportManifests (
+    PlatformExportId:string, PlatformExportRunId:string, ExportSubmittedTime:datetime,
+    PeriodStart:datetime, PeriodEnd:datetime, ExpectedRows:long, ExpectedParts:long,
+    Parts:dynamic, PlatformCopyRunId:string, PlatformCopyStartedTime:datetime, SourceLocation:string
+)
+
+.create-or-alter table PlatformExportManifests ingestion json mapping "PlatformExportManifests_mapping"
+```
+[
+ {"Column":"PlatformExportId","Properties":{"Path":"$.exportConfig.resourceId"}},
+ {"Column":"PlatformExportRunId","Properties":{"Path":"$.runInfo.runId"}},
+ {"Column":"ExportSubmittedTime","Properties":{"Path":"$.runInfo.submittedTime"}},
+ {"Column":"PeriodStart","Properties":{"Path":"$.runInfo.startDate"}},
+ {"Column":"PeriodEnd","Properties":{"Path":"$.runInfo.endDate"}},
+ {"Column":"ExpectedRows","Properties":{"Path":"$.dataRowCount"}},
+ {"Column":"ExpectedParts","Properties":{"Path":"$.blobCount"}},
+ {"Column":"Parts","Properties":{"Path":"$.blobs"}},
+ {"Column":"PlatformCopyRunId","Properties":{"Path":"$.PlatformCopyRunId"}},
+ {"Column":"PlatformCopyStartedTime","Properties":{"Path":"$.PlatformCopyStartedTime"}},
+ {"Column":"SourceLocation","Properties":{"Transform":"SourceLocation"}}
+]
+```
+
+.alter-merge table PlatformExportManifests policy retention softdelete = ${retention_days}d
+
+// Une notification de manifeste peut etre rejouee : une declaration par RunId.
+// Les lignes de cout identiques restent distinctes et comptent chacune une fois.
+.create-or-alter function with (folder='Platform', docstring='Controle exact des partitions et lignes annoncees par chaque manifeste.')
+PlatformExportStatus()
+{
+    let _manifests = materialize(PlatformExportManifests
+        | where isnotempty(PlatformCopyRunId)
+        | summarize arg_max(ingestion_time(), *) by PlatformExportId, PlatformExportRunId, PlatformCopyRunId
+        | extend ExportMonth = startofmonth(PeriodStart));
+    let _expected = _manifests
+        | mv-expand Part = Parts
+        | extend PlatformSourcePart = tostring(Part.blobName), ExpectedPartRows = tolong(Part.dataRowCount)
+        | summarize ExpectedPartRows = sum(ExpectedPartRows), Occurrences = count(), BadDeclaration = countif(isempty(PlatformSourcePart) or isnull(ExpectedPartRows) or ExpectedPartRows < 0)
+            by PlatformExportId, PlatformExportRunId, PlatformCopyRunId, PlatformSourcePart;
+    let _actual = PlatformCosts_final_v1_2
+        | summarize ActualPartRows = count(), FirstCharge = min(ChargePeriodStart), LastCharge = max(ChargePeriodStart)
+            by PlatformExportId, PlatformExportRunId, PlatformCopyRunId, PlatformSourcePart;
+    let _checks = _expected
+        | join kind=fullouter (_actual) on PlatformExportId, PlatformExportRunId, PlatformCopyRunId, PlatformSourcePart
+        | extend
+            PlatformExportId = coalesce(PlatformExportId, PlatformExportId1),
+            PlatformExportRunId = coalesce(PlatformExportRunId, PlatformExportRunId1),
+            PlatformCopyRunId = coalesce(PlatformCopyRunId, PlatformCopyRunId1)
+        | summarize
+            DeclaredRows = sum(ExpectedPartRows), IngestedRows = sum(ActualPartRows),
+            CheckedParts = count(),
+            InvalidParts = countif(isnull(ExpectedPartRows) or BadDeclaration > 0 or Occurrences != 1 or coalesce(ActualPartRows, long(0)) != ExpectedPartRows),
+            RejectedParts = countif(isnull(ExpectedPartRows) or BadDeclaration > 0 or Occurrences != 1 or ActualPartRows > ExpectedPartRows),
+            FirstCharge = min(FirstCharge), LastCharge = max(LastCharge)
+            by PlatformExportId, PlatformExportRunId, PlatformCopyRunId;
+    _manifests
+    | lookup kind=leftouter (_checks) on PlatformExportId, PlatformExportRunId, PlatformCopyRunId
+    | extend IngestedRows = coalesce(IngestedRows, long(0)), InvalidParts = coalesce(InvalidParts, long(0))
+    | extend ValidManifest = coalesce(ExpectedRows >= 0 and ExpectedParts >= 0
+        and array_length(Parts) == ExpectedParts
+        and coalesce(CheckedParts, long(0)) == ExpectedParts
+        and coalesce(DeclaredRows, long(0)) == ExpectedRows
+        and isnotnull(ExportSubmittedTime) and isnotnull(PlatformCopyStartedTime) and PeriodStart == ExportMonth
+        and PeriodEnd >= PeriodStart and PeriodEnd < datetime_add('month', 1, ExportMonth), false)
+    | extend IsRejected = not(ValidManifest) or coalesce(RejectedParts, long(0)) > 0
+        or coalesce(FirstCharge < ExportMonth, false) or coalesce(LastCharge >= datetime_add('month', 1, ExportMonth), false)
+    | extend IsReady = ValidManifest and not(IsRejected) and InvalidParts == 0 and IngestedRows == ExpectedRows
+    | project PlatformExportId, PlatformExportRunId, PlatformCopyRunId, ExportMonth,
+        ExportSubmittedTime, PlatformCopyStartedTime, ExpectedRows, IngestedRows, ExpectedParts, InvalidParts,
+        IsReady, IsRejected
+}

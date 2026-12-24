@@ -1,0 +1,69 @@
+{
+  "terraform": {
+    "required_version": ">= 1.12.0",
+    "required_providers": {
+      "azapi": {
+        "source": "Azure/azapi",
+        "version": "~> 2.14"
+      }
+    }
+  },
+  "resource": {
+    "azapi_resource": {
+      "this": {
+        "type": "Microsoft.ApiManagement/service/apis@2025-09-01-preview",
+        "name": "finops",
+        "parent_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example/providers/Microsoft.ApiManagement/service/apim-example",
+        "body": {
+          "properties": {
+            "displayName": "finops",
+            "mcpProperties": {
+              "endpoints": {
+                "message": {
+                  "uriTemplate": "/mcp"
+                }
+              },
+              "transportType": "streamable"
+            },
+            "path": "finops",
+            "protocols": [
+              "https"
+            ],
+            "serviceUrl": "https://finops.example.com",
+            "subscriptionRequired": true,
+            "type": "mcp"
+          }
+        },
+        "schema_validation_enabled": false,
+        "response_export_values": [],
+        "create_headers": {
+          "If-Match": "*"
+        },
+        "update_headers": {
+          "If-Match": "*"
+        },
+        "delete_headers": {
+          "If-Match": "*"
+        },
+        "lifecycle": {
+          "ignore_changes": [
+            "body.properties.subscriptionRequired"
+          ]
+        }
+      },
+      "policy": {
+        "type": "Microsoft.ApiManagement/service/apis/policies@2025-09-01-preview",
+        "name": "policy",
+        "parent_id": "${azapi_resource.this.id}",
+        "body": {
+          "properties": {
+            "format": "xml",
+            "value": "<policies>\n    <inbound>\n        <validate-jwt header-name=\"Authorization\" require-scheme=\"Bearer\" require-expiration-time=\"true\" require-signed-tokens=\"true\" failed-validation-httpcode=\"401\" failed-validation-error-message=\"Unauthorized\">\n            <openid-config url=\"https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/v2.0/.well-known/openid-configuration\" validate-connectivity=\"false\" />\n            <audiences>\n                <audience>00000000-0000-0000-0000-000000000003</audience>\n            </audiences>\n            <issuers>\n                <issuer>https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/v2.0</issuer>\n            </issuers>\n            <required-claims>\n                <claim name=\"ver\" match=\"all\">\n                    <value>2.0</value>\n                </claim>\n                <claim name=\"tid\" match=\"all\">\n                    <value>00000000-0000-0000-0000-000000000002</value>\n                </claim>\n                <claim name=\"azp\" match=\"any\">\n                    <value>00000000-0000-0000-0000-000000000004</value>\n                </claim>\n                <claim name=\"roles\" match=\"all\">\n                    <value>FinOps.Read</value>\n                </claim>\n            </required-claims>\n        </validate-jwt>\n    </inbound>\n    <backend>\n        <forward-request buffer-request-body=\"false\" buffer-response=\"false\" follow-redirects=\"false\" />\n    </backend>\n    <outbound>\n        <set-header name=\"Authorization\" exists-action=\"delete\" />\n        <set-header name=\"Proxy-Authorization\" exists-action=\"delete\" />\n        <set-header name=\"Ocp-Apim-Subscription-Key\" exists-action=\"delete\" />\n    </outbound>\n    <on-error>\n        <set-header name=\"Authorization\" exists-action=\"delete\" />\n        <set-header name=\"Proxy-Authorization\" exists-action=\"delete\" />\n        <set-header name=\"Ocp-Apim-Subscription-Key\" exists-action=\"delete\" />\n    </on-error>\n</policies>"
+          }
+        },
+        "schema_validation_enabled": true,
+        "response_export_values": []
+      }
+    }
+  }
+}

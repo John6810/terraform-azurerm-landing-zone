@@ -1,0 +1,56 @@
+<policies>
+  <inbound>
+    <!-- Own both API policies; no inherited token logging or token replacement. -->
+    <validate-jwt header-name="Authorization" require-scheme="Bearer" require-expiration-time="true" require-signed-tokens="true" failed-validation-httpcode="401" failed-validation-error-message="Unauthorized">
+      <openid-config url="${openid_config}" validate-connectivity="false" />
+      <audiences>
+%{ for audience in audiences ~}
+        <audience>${audience}</audience>
+%{ endfor ~}
+      </audiences>
+      <issuers><issuer>${issuer}</issuer></issuers>
+      <required-claims>
+        <claim name="tid" match="all"><value>${tenant_id}</value></claim>
+        <claim name="ver" match="all"><value>${token_version}</value></claim>
+%{ if length(client_ids) > 0 ~}
+        <claim name="${client_claim}" match="any">
+%{ for client_id in client_ids ~}
+          <value>${client_id}</value>
+%{ endfor ~}
+        </claim>
+%{ endif ~}
+        <claim name="scp" match="all" separator=" ">
+%{ for scope in scopes ~}
+          <value>${scope}</value>
+%{ endfor ~}
+        </claim>
+        <claim name="roles" match="any">
+%{ for role in roles ~}
+          <value>${role}</value>
+%{ endfor ~}
+        </claim>
+      </required-claims>
+    </validate-jwt>
+    <!-- Request direction only. Never copy this value into the client response. -->
+    <set-header name="Authorization" exists-action="override"><value>@(context.Request.Headers.GetValueOrDefault("Authorization", ""))</value></set-header>
+%{ if rest ~}
+    <set-backend-service backend-id="${backend_name}" />
+%{ if backend_origin_header != null ~}
+    <set-header name="Origin" exists-action="override"><value>${backend_origin_header}</value></set-header>
+%{ endif ~}
+%{ endif ~}
+  </inbound>
+  <backend>
+    <forward-request buffer-request-body="false" buffer-response="false" follow-redirects="false" />
+  </backend>
+  <outbound>
+    <set-header name="Authorization" exists-action="delete" />
+    <set-header name="Proxy-Authorization" exists-action="delete" />
+    <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+  </outbound>
+  <on-error>
+    <set-header name="Authorization" exists-action="delete" />
+    <set-header name="Proxy-Authorization" exists-action="delete" />
+    <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+  </on-error>
+</policies>

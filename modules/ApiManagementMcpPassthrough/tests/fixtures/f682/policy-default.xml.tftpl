@@ -1,0 +1,47 @@
+<policies>
+  <inbound>
+    <!-- Deliberately isolated from inherited policies that may log or replace tokens. -->
+    <validate-jwt header-name="Authorization" require-scheme="Bearer" require-expiration-time="true" require-signed-tokens="true" failed-validation-httpcode="401" failed-validation-error-message="Unauthorized">
+      <openid-config url="https://login.microsoftonline.com/${tenant_id}/v2.0/.well-known/openid-configuration" validate-connectivity="false" />
+      <audiences>
+%{ for audience in audiences ~}
+        <audience>${audience}</audience>
+%{ endfor ~}
+      </audiences>
+      <issuers>
+        <issuer>https://login.microsoftonline.com/${tenant_id}/v2.0</issuer>
+      </issuers>
+      <required-claims>
+        <claim name="ver" match="all"><value>2.0</value></claim>
+        <claim name="tid" match="all"><value>${tenant_id}</value></claim>
+        <claim name="azp" match="any">
+%{ for client_id in client_ids ~}
+          <value>${client_id}</value>
+%{ endfor ~}
+        </claim>
+        <claim name="roles" match="all">
+%{ for role in roles ~}
+          <value>${role}</value>
+%{ endfor ~}
+        </claim>
+      </required-claims>
+    </validate-jwt>
+%{ if backend_origin_header != null ~}
+    <set-header name="Origin" exists-action="override"><value>${backend_origin_header}</value></set-header>
+%{ endif ~}
+    <!-- Original Authorization and MCP headers pass through unchanged. -->
+  </inbound>
+  <backend>
+    <forward-request buffer-request-body="false" buffer-response="false" follow-redirects="false" />
+  </backend>
+  <outbound>
+    <set-header name="Authorization" exists-action="delete" />
+    <set-header name="Proxy-Authorization" exists-action="delete" />
+    <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+  </outbound>
+  <on-error>
+    <set-header name="Authorization" exists-action="delete" />
+    <set-header name="Proxy-Authorization" exists-action="delete" />
+    <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+  </on-error>
+</policies>

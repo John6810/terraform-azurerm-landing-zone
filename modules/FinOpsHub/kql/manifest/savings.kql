@@ -1,0 +1,21 @@
+.create-or-alter function with (folder='Prices', docstring='Grilles tarifaires Platform completes et normalisees.')
+Prices()
+{
+    database('Ingestion').PlatformPrices()
+}
+
+.create-or-alter function with (folder='Platform', docstring='Economies de consommation, qualite des tarifs et ecarts signes.')
+Savings()
+{
+    Costs()
+    | where ChargeCategory == 'Usage'
+    | extend PriceStatus=case(
+        x_SourceChanges !contains 'PlatformPriceChecked', 'Unverified',
+        x_SourceChanges contains 'PlatformPriceMissing', 'Missing',
+        'Ready')
+    | extend PriceVerified=PriceStatus == 'Ready'
+    | extend
+        TotalSavings=iff(PriceVerified, ListCost-EffectiveCost, real(null)),
+        CommitmentSavings=iff(PriceVerified, ContractedCost-EffectiveCost, real(null)),
+        NegotiatedSavings=iff(PriceVerified, ListCost-ContractedCost, real(null))
+}

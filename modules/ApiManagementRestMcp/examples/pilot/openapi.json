@@ -1,0 +1,90 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Example module catalogue",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/modules/{name}": {
+      "get": {
+        "operationId": "get-module",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Catalogue module with name, inputs, outputs, dependencies and revision"
+          }
+        }
+      }
+    },
+    "/api/modules": {
+      "get": {
+        "operationId": "search-modules",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching modules"
+          }
+        }
+      }
+    },
+    "/api/preview": {
+      "post": {
+        "operationId": "preview-terragrunt",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authorized preview; no deployment"
+          },
+          "403": {
+            "description": "Caller cannot preview for this destination"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PreviewRequest": {
+        "type": "object",
+        "required": [
+          "module",
+          "destination"
+        ],
+        "properties": {
+          "module": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

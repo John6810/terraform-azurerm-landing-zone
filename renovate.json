@@ -1,0 +1,74 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":separateMajorReleases"
+  ],
+
+  "description": "The scheduled Azure DevOps pipeline checks Terraform providers and registry modules for updates. Review dependency PRs against the affected modules before merging.",
+
+  "timezone": "Europe/Brussels",
+
+  "prHourlyLimit": 20,
+  "prConcurrentLimit": 20,
+  "automerge": false,
+
+  "labels": ["renovate", "dependencies"],
+
+  "ignorePaths": [
+    "**/.terraform/**",
+    "modules/PrivateDnsZones/tests/fixtures/legacy/**"
+  ],
+
+  "terraform": {
+    "enabled": true
+  },
+
+  "packageRules": [
+    {
+      "description": "The ALZ management AVM 0.10.0 requires AzureRM ~> 4.35. Revisit this limit when upgrading that AVM.",
+      "matchManagers": ["terraform"],
+      "matchFileNames": ["modules/AlzManagement/version.tf"],
+      "matchDatasources": ["terraform-provider"],
+      "matchPackageNames": ["hashicorp/azurerm"],
+      "allowedVersions": "<5.0.0"
+    },
+    {
+      "description": "Group minor+patch provider updates across every module — single PR.",
+      "matchManagers": ["terraform"],
+      "matchDepTypes": ["required_provider"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Terraform providers (non-major)",
+      "groupSlug": "terraform-providers-nonmajor"
+    },
+    {
+      "description": "Major provider bumps isolated — review breaking changes individually.",
+      "matchManagers": ["terraform"],
+      "matchDepTypes": ["required_provider"],
+      "matchUpdateTypes": ["major"],
+      "labels": ["renovate", "dependencies", "major-bump"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "AVM / registry module bumps — 1 PR per module to keep diffs small.",
+      "matchManagers": ["terraform"],
+      "matchDepTypes": ["module"],
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "description": "AVM / registry module MAJOR bumps isolated with cool-down period.",
+      "matchManagers": ["terraform"],
+      "matchDepTypes": ["module"],
+      "matchUpdateTypes": ["major"],
+      "labels": ["renovate", "dependencies", "major-bump"],
+      "minimumReleaseAge": "7 days"
+    }
+  ],
+
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["security"],
+    "minimumReleaseAge": "0 days"
+  }
+}

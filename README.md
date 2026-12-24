@@ -1,6 +1,6 @@
 # Azure landing zones with Terraform
 
-This repository is a reading guide to my work on Azure infrastructure. The deployment code and environment configurations are private. This repository contains no Terraform modules.
+This repository is a reading guide to my work on Azure infrastructure. The deployment code and environment configurations are private.
 
 ## Start with the engineering decisions
 
@@ -10,3 +10,5 @@ This repository is a reading guide to my work on Azure infrastructure. The deplo
 4. **[Diagnosing a private endpoint outage](https://jonathan-aerts.dev/blog/terraform-plan-no-changes)** follows a DNS failure that a clean Terraform plan missed.
 
 [Jonathan Aerts](https://jonathan-aerts.dev/en) · [More technical articles](https://jonathan-aerts.dev/blog)
+
+[Terraform module library and usage](./MODULES.md)

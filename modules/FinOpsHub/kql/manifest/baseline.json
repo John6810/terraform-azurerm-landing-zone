@@ -1,0 +1,18 @@
+{
+  "modules_revision": "0a94da8ec91604867ec8f3cfe79218a8a2dc2dfc",
+  "platform_revision": "57edb1f6ab197050c43993f6ef0c59d6ae3c0941",
+  "sha256_lf": {
+    "costs-final-schema.kql": "857b77dec7fd2f1f3ff3badd697a8e3e9e17b5e7f3ebce3227d6b1a01aa9190d",
+    "costs-mapping.json": "ec274ade4323f0f0e5f47498fe13f7932a00bbe119aac8de76d39d4061edc9aa",
+    "costs-raw-schema.kql": "9b1110b96828c33f39118ac0d3ffd5c57ffdf7110d85f4d9af994fe15c3a53af",
+    "costs-transform.kql": "52d255ea8b1944fcf21604a2d8056b1bca77005fa5558a583219ff0f41a5ab6c",
+    "costs.kql": "30946cb9c7a75fd684a31ed9052390927aaa830299c3dbba7b4c0495e2c3065b",
+    "ingestion.kql.tftpl": "0810de9c99753124c77d4ef2f95d1d54472521b94edfe669f0f3936b2b136092",
+    "prices-mapping.json": "ecd968b52065914a27f001b6496a973ea034f1cec076b47844c1690f36f3d280",
+    "prices-raw-schema.kql": "3f3f791a4d2a6389503025de735e3f32482c842a79ee88d35945b1b10ef0e592",
+    "prices-transform.kql": "cb53862dbdac666868dc75cc21b5dc8e5d719f81309094d61ce21a8828a962c9",
+    "prices.kql.tftpl": "b0377f47e68a4395252e32885af77d28ea650831cba52000a95e820b4d675efd",
+    "pricing-units.kql": "5263d2d163290c954dfa8a2cdab48ff7aa8608b6872e4d249c5617357de24f4d",
+    "savings.kql": "5818bf57bbe69444ad67056e8c3392f7ad4d4c6298298548d78b5ef66f33a116"
+  }
+}
