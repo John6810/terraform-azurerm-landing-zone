@@ -22,6 +22,19 @@ Browse the 105 module directories below. The [quickstart](README.md) shows how t
 | [FlowLogs](./modules/FlowLogs/) | VNet Flow Logs + optional Traffic Analytics (modern VNet-targeted API) |
 | [DdosProtection](./modules/DdosProtection/) | DDoS Protection Plan |
 | [ExpressRouteCircuit](./modules/ExpressRouteCircuit/) | ExpressRoute Circuit with optional Private + Microsoft peering |
+| [vwan](./modules/vwan/) | Virtual WAN + Hubs + VPN Sites + S2S connections |
+| [Ipam](./modules/Ipam/) | IP address pools in Azure Virtual Network Manager for allocating address space |
+
+### Application delivery & API Management
+
+| Submodule | Description |
+|-----------|-------------|
+| [ApplicationGateway](./modules/ApplicationGateway/) | Application Gateway WAF v2 with DRS 2.1 managed rules |
+| [ApiManagement](./modules/ApiManagement/) | Native Azure API Management service with Naming, SKU, networking and optional identity |
+| [ApiManagementMcpPassthrough](./modules/ApiManagementMcpPassthrough/) | Entra-protected Streamable HTTP MCP publication on an existing API Management gateway |
+| [ApiManagementRestMcp](./modules/ApiManagementRestMcp/) | Explicit REST operation allowlist published as native MCP tools, with delegated authorization on both APIs |
+| [ApplicationGatewayManaged](./modules/ApplicationGatewayManaged/) | Terraform-managed WAF_v2 gateway, WAF policy and public IP |
+| [WafStack](./modules/WafStack/) | Certificate vault, gateway identity and Application Gateway WAF deployment |
 
 ### Compute & Containers
 
@@ -32,13 +45,11 @@ Browse the 105 module directories below. The [quickstart](README.md) shows how t
 | [KubernetesClusterExtension](./modules/KubernetesClusterExtension/) | ARM-managed AKS cluster extension (Microsoft.KubernetesConfiguration) |
 | [ArgoCDBootstrap](./modules/ArgoCDBootstrap/) | Argo CD repo connection + root Application CRD (assumes Argo CD already installed) |
 | [ContainerRegistry](./modules/ContainerRegistry/) | ACR Premium with zone redundancy, RBAC, and lock |
-| [ApplicationGateway](./modules/ApplicationGateway/) | Application Gateway WAF v2 with DRS 2.1 managed rules |
-| [ApiManagement](./modules/ApiManagement/) | Native Azure API Management service with Naming, SKU, networking and optional identity |
-| [ApiManagementMcpPassthrough](./modules/ApiManagementMcpPassthrough/) | Entra-protected Streamable HTTP MCP publication on an existing API Management gateway |
-| [ApiManagementRestMcp](./modules/ApiManagementRestMcp/) | Explicit REST operation allowlist published as native MCP tools, with delegated authorization on both APIs |
-| [FoundryProjectCapabilityHost](./modules/FoundryProjectCapabilityHost/) | Basic Agents capability host under an existing Foundry project, with explicit ownership and destruction protection |
 | [Vm-Windows](./modules/Vm-Windows/) | Windows VM (NIC, Entra login, MSI, optional CMK disks + data disks) |
 | [ComputeGallery](./modules/ComputeGallery/) | Compute Gallery (Shared Image Gallery) + optional Trusted-Launch image definition |
+| [ContainerAppEnvironment](./modules/ContainerAppEnvironment/) | Shared networking and logging environment for Azure Container Apps |
+| [ContainerApp](./modules/ContainerApp/) | Azure Container App running in an existing Container Apps environment |
+| [Vm-Custom](./modules/Vm-Custom/) | Linux virtual machines using a marketplace or custom image |
 
 ### Azure Virtual Desktop (AVD)
 
@@ -51,6 +62,7 @@ Browse the 105 module directories below. The [quickstart](README.md) shows how t
 | [AvdScalingPlan](./modules/AvdScalingPlan/) | AVD Autoscale plan (schedule-based start/stop/drain) |
 | [AvdImageTemplate](./modules/AvdImageTemplate/) | Azure Image Builder template (azapi): marketplace base → scripts → Compute Gallery version |
 | [AvdStack](./modules/AvdStack/) | Composite: HostPool + Application Groups + Workspace (+ Scaling Plan, + Session Hosts) wired end-to-end |
+| [AvdInsightsCollector](./modules/AvdInsightsCollector/) | Data collection rule and session-host associations for Azure Virtual Desktop Insights |
 
 ### Security & Identity
 
@@ -65,13 +77,28 @@ Browse the 105 module directories below. The [quickstart](README.md) shows how t
 | [ManagedIdentity](./modules/ManagedIdentity/) | User-Assigned Managed Identity with federated credentials and RBAC |
 | [RbacAssignments](./modules/RbacAssignments/) | Bulk RBAC assignments for Entra ID groups and managed identities |
 | [RoleAssignment](./modules/RoleAssignment/) | Thin single-grant `azurerm_role_assignment` wrapper (cross-scope, no azuread dep) |
+| [DiskEncryptionSet](./modules/DiskEncryptionSet/) | Disk Encryption Set for managed disks using a customer-managed key |
+| [DomainServices](./modules/DomainServices/) | Microsoft Entra Domain Services managed domain |
+| [ManagedHsm](./modules/ManagedHsm/) | Azure Key Vault Managed HSM pool |
+| [ManagedHsmRoleAssignments](./modules/ManagedHsmRoleAssignments/) | Local RBAC assignments on an activated Managed HSM |
+| [ManagedHsmStack](./modules/ManagedHsmStack/) | Managed HSM with a Private Endpoint |
+| [RoleDefinition](./modules/RoleDefinition/) | Custom Azure RBAC role definition with optional assignments |
 
 ### Network Security (NVA)
 
 | Submodule | Description |
 |-----------|-------------|
 | [PaloCluster](./modules/PaloCluster/) | Palo Alto VM-Series HA cluster (ILB, CMK encryption, App Insights) |
-| [vwan](./modules/vwan/) | Virtual WAN + Hubs + VPN Sites + S2S connections |
+| [PaloInStack](./modules/PaloInStack/) | Private network foundation with optional Palo Alto appliances |
+
+### Security Operations
+
+| Submodule | Description |
+|-----------|-------------|
+| [SecurityCenterWorkspace](./modules/SecurityCenterWorkspace/) | Redirect Defender for Cloud telemetry to a central LAW |
+| [SecurityCenterPricing](./modules/SecurityCenterPricing/) | Subscription-level Microsoft Defender for Cloud plans and pricing tiers |
+| [SecurityCenterSubscription](./modules/SecurityCenterSubscription/) | Microsoft Defender for Cloud security contact and notification settings |
+| [SecuritySentinel](./modules/SecuritySentinel/) | SOC workspace with Microsoft Sentinel onboarding and optional connectors and analytics rules |
 
 ### Monitoring & Observability
 
@@ -88,8 +115,44 @@ Browse the 105 module directories below. The [quickstart](README.md) shows how t
 | [DiagnosticSettings](./modules/DiagnosticSettings/) | Diagnostic Settings to LAW, Storage, Event Hub, or partner |
 | [EntraDiagnosticSettings](./modules/EntraDiagnosticSettings/) | Tenant Entra diagnostic categories and existing LAW, Storage or Event Hub destinations |
 | [Ampls](./modules/Ampls/) | Azure Monitor Private Link Scope with scoped services and PE |
-| [SecurityCenterWorkspace](./modules/SecurityCenterWorkspace/) | Redirect Defender for Cloud telemetry to a central LAW |
+| [ActivityLogAlerts](./modules/ActivityLogAlerts/) | Subscription activity-log alerts for events such as Azure Service Health incidents |
+| [AlertProcessingRule](./modules/AlertProcessingRule/) | Route matching alerts to action groups at selected scopes |
+| [ApplicationInsights](./modules/ApplicationInsights/) | Workspace-based Application Insights linked to an existing Log Analytics workspace |
+| [LogAnalyticsWorkspace](./modules/LogAnalyticsWorkspace/) | Log Analytics workspace for storing and querying telemetry |
+| [LogAnalyticsWorkspaceTable](./modules/LogAnalyticsWorkspaceTable/) | Manage tables in an existing Log Analytics workspace |
+| [OtelIngestion](./modules/OtelIngestion/) | OpenTelemetry ingestion using Application Insights and Azure Monitor data collection resources |
+
+### Data & Messaging
+
+| Submodule | Description |
+|-----------|-------------|
+| [PostgreSqlFlexible](./modules/PostgreSqlFlexible/) | PostgreSQL Flexible Server with databases, parameters and optional private endpoints |
+| [SqlDatabase](./modules/SqlDatabase/) | Azure SQL logical server and databases with optional elastic pools |
+| [SqlManagedInstance](./modules/SqlManagedInstance/) | Azure SQL Managed Instance with optional Microsoft Entra administration |
+| [EventGridSystemTopic](./modules/EventGridSystemTopic/) | Key Vault Event Grid system topic with a webhook subscription |
+| [ServiceBus](./modules/ServiceBus/) | Service Bus namespace with optional queues, topics and subscriptions |
+
+### AI & Foundry
+
+| Submodule | Description |
+|-----------|-------------|
+| [FoundryProjectCapabilityHost](./modules/FoundryProjectCapabilityHost/) | Basic Agents capability host under an existing Foundry project, with explicit ownership and destruction protection |
+| [CognitiveAccount](./modules/CognitiveAccount/) | Microsoft Foundry account with optional projects and model deployments |
+
+### Developer Infrastructure
+
+| Submodule | Description |
+|-----------|-------------|
+| [DevCenter](./modules/DevCenter/) | Azure Dev Center for Dev Box and Deployment Environments |
+| [DevCenterProject](./modules/DevCenterProject/) | Team project in an existing Azure Dev Center |
+| [ManagedDevOpsPool](./modules/ManagedDevOpsPool/) | Managed DevOps Pools agent pool for Azure Pipelines |
+
+### Cost Management
+
+| Submodule | Description |
+|-----------|-------------|
 | [FinOpsHub](./modules/FinOpsHub/) | FinOps Hub (Cost Management with ADX + ADF) |
+| [ConsumptionBudget](./modules/ConsumptionBudget/) | Resource-group or subscription budget with actual and forecast cost notifications |
 
 ### Governance & Policy
 
@@ -102,6 +165,7 @@ Browse the 105 module directories below. The [quickstart](README.md) shows how t
 | [PolicyAssignment](./modules/PolicyAssignment/) | Policy assignments (MG/Sub/RG) with optional MSI + inline DINE/Modify role grants |
 | [PolicyExemption](./modules/PolicyExemption/) | Policy exemptions (MG/Sub/RG) — canonical 3-scope dispatch pattern |
 | [PolicyRemediation](./modules/PolicyRemediation/) | Policy remediation tasks (MG/Sub/RG/Resource) for DINE/Modify effects |
+| [SubscriptionFeatures](./modules/SubscriptionFeatures/) | Register named Azure preview features at subscription scope |
 
 ### Platform / Foundation
 
@@ -116,40 +180,3 @@ Browse the 105 module directories below. The [quickstart](README.md) shows how t
 Management consumers replacing Terragrunt-generated resource logic should use
 the [adoption guide](./docs/management-module-adoption.md) for input contracts,
 resource addresses, state transfers and compatibility validation.
-
-### Other modules
-
-- [ActivityLogAlerts](./modules/ActivityLogAlerts/)
-- [AlertProcessingRule](./modules/AlertProcessingRule/)
-- [ApplicationGatewayManaged](./modules/ApplicationGatewayManaged/)
-- [ApplicationInsights](./modules/ApplicationInsights/)
-- [AvdInsightsCollector](./modules/AvdInsightsCollector/)
-- [CognitiveAccount](./modules/CognitiveAccount/)
-- [ConsumptionBudget](./modules/ConsumptionBudget/)
-- [ContainerApp](./modules/ContainerApp/)
-- [ContainerAppEnvironment](./modules/ContainerAppEnvironment/)
-- [DevCenter](./modules/DevCenter/)
-- [DevCenterProject](./modules/DevCenterProject/)
-- [DiskEncryptionSet](./modules/DiskEncryptionSet/)
-- [DomainServices](./modules/DomainServices/)
-- [EventGridSystemTopic](./modules/EventGridSystemTopic/)
-- [Ipam](./modules/Ipam/)
-- [LogAnalyticsWorkspace](./modules/LogAnalyticsWorkspace/)
-- [LogAnalyticsWorkspaceTable](./modules/LogAnalyticsWorkspaceTable/)
-- [ManagedDevOpsPool](./modules/ManagedDevOpsPool/)
-- [ManagedHsm](./modules/ManagedHsm/)
-- [ManagedHsmRoleAssignments](./modules/ManagedHsmRoleAssignments/)
-- [ManagedHsmStack](./modules/ManagedHsmStack/)
-- [OtelIngestion](./modules/OtelIngestion/)
-- [PaloInStack](./modules/PaloInStack/)
-- [PostgreSqlFlexible](./modules/PostgreSqlFlexible/)
-- [RoleDefinition](./modules/RoleDefinition/)
-- [SecurityCenterPricing](./modules/SecurityCenterPricing/)
-- [SecurityCenterSubscription](./modules/SecurityCenterSubscription/)
-- [SecuritySentinel](./modules/SecuritySentinel/)
-- [ServiceBus](./modules/ServiceBus/)
-- [SqlDatabase](./modules/SqlDatabase/)
-- [SqlManagedInstance](./modules/SqlManagedInstance/)
-- [SubscriptionFeatures](./modules/SubscriptionFeatures/)
-- [Vm-Custom](./modules/Vm-Custom/)
-- [WafStack](./modules/WafStack/)
