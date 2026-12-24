@@ -8,7 +8,7 @@ Deploys an Azure Container Registry (ACR) with Premium SKU, zone redundancy, geo
 
 ```hcl
 module "container_registry" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ContainerRegistry?ref=v0.2.89"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ContainerRegistry?ref=main"
 
   subscription_acronym = "api"
   environment          = "prod"

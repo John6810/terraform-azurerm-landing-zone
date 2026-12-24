@@ -1,7 +1,7 @@
 # Contoso example. Replace the fictional Git URL with your own module repository.
 # MODULES_REF must be the full published commit, never a floating branch.
 terraform {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ApiManagementMcpPassthrough?ref=${get_env("MODULES_REF")}"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ApiManagementMcpPassthrough?ref=${get_env("MODULES_REF", "main")}"
 }
 
 dependency "apim" {

@@ -20,7 +20,7 @@ Grant a managed identity `Storage Blob Data Reader` on a specific storage accoun
 
 ```hcl
 module "role_assignment" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/RoleAssignment?ref=main"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/RoleAssignment?ref=main"
 
   scope                = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app-prod-gwc-data/providers/Microsoft.Storage/storageAccounts/stappprodgwcdata"
   principal_id         = "11111111-1111-1111-1111-111111111111"

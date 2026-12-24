@@ -8,7 +8,7 @@ Deploys an **Azure Compute Gallery** (Shared Image Gallery) and, optionally, a s
 
 ```hcl
 module "compute_gallery" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ComputeGallery?ref=v0.3.0"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ComputeGallery?ref=main"
 
   subscription_acronym = "avd"
   environment          = "nprd"

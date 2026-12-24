@@ -10,7 +10,7 @@ Deploys an Azure Application Gateway v2 (WAF_v2 SKU) with a WAF Policy (Microsof
 
 ```hcl
 module "application_gateway" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ApplicationGateway?ref=v0.2.89"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ApplicationGateway?ref=main"
 
   subscription_acronym = "api"
   environment          = "prod"

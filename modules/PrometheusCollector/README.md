@@ -8,7 +8,7 @@ Creates a Prometheus-forwarder Data Collection Rule (DCR) and associates it with
 
 ```hcl
 module "prometheus_collector" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/PrometheusCollector?ref=v0.2.42"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/PrometheusCollector?ref=main"
 
   subscription_acronym        = "api"
   environment                 = "prod"

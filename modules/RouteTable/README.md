@@ -8,7 +8,7 @@ Creates an Azure Route Table with a configurable set of routes and optional mana
 
 ```hcl
 module "route_table" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/RouteTable?ref=v0.2.6"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/RouteTable?ref=main"
 
   subscription_acronym          = "api"
   environment                   = "prod"

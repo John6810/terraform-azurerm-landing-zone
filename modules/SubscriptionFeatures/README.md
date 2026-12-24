@@ -40,7 +40,7 @@ provider "azapi" {
 }
 
 module "subscription_features" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/SubscriptionFeatures?ref=<published-sha>"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/SubscriptionFeatures?ref=main"
 
   subscription_id = "00000000-0000-0000-0000-000000000000"
   features = {

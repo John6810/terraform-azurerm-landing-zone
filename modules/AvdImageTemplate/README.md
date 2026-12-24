@@ -25,7 +25,7 @@ The default shape matches the AVD golden-image flow:
 
 ```hcl
 module "avd_image_template" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/AvdImageTemplate?ref=v0.4.0"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/AvdImageTemplate?ref=main"
 
   template_name     = "it-win11-avd-m365-dev"
   location          = "germanywestcentral"

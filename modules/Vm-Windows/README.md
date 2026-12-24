@@ -10,7 +10,7 @@ The local admin user is created at provisioning (Azure constraint — cannot be 
 
 ```hcl
 module "vm_app" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/Vm-Windows?ref=v0.2.72"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/Vm-Windows?ref=main"
 
   subscription_acronym = "api"
   environment          = "prod"

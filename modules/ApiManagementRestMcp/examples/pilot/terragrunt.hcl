@@ -1,7 +1,7 @@
 # Synthetic example: replace IDs, roles, backend and OpenAPI in the consumer.
 # The provider configuration and remote state belong to the consumer root.
 terraform {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ApiManagementRestMcp?ref=${get_env("MODULES_REF")}" # Full published main SHA.
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ApiManagementRestMcp?ref=${get_env("MODULES_REF", "main")}" # Full published main SHA.
 }
 
 inputs = {

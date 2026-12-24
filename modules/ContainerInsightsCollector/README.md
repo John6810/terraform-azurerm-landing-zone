@@ -14,7 +14,7 @@ Creates an explicit Data Collection Rule (DCR) and DCR Association (DCRA) that r
 
 ```hcl
 module "container_insights" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ContainerInsightsCollector?ref=v0.2.84"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ContainerInsightsCollector?ref=main"
 
   subscription_acronym       = "api"
   environment                = "prod"

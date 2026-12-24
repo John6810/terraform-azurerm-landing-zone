@@ -27,7 +27,7 @@ The Resource Group is **caller-provided** (`resource_group_name`) — repo conve
 
 ```hcl
 module "hsm_stack" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ManagedHsmStack?ref=v0.3.0"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ManagedHsmStack?ref=main"
 
   subscription_acronym = "idt"
   environment          = "prod"

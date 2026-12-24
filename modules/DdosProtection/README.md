@@ -8,7 +8,7 @@ Creates an Azure DDoS Protection Plan. Names follow the `ddos-{subscription_acro
 
 ```hcl
 module "ddos_protection" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/DdosProtection?ref=v0.2.89"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/DdosProtection?ref=main"
 
   subscription_acronym = "con"
   environment          = "prod"

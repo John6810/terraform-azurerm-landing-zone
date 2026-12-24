@@ -8,7 +8,7 @@ Deploys the Azure Landing Zone management group hierarchy, subscription placemen
 
 ```hcl
 module "alz_architecture" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/AlzArchitecture?ref=v0.2.36"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/AlzArchitecture?ref=main"
 
   architecture_name   = "prod"
   management_root_id  = "/providers/Microsoft.Management/managementGroups/00000000-0000-0000-0000-000000000001"

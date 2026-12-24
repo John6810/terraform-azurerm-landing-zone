@@ -8,7 +8,7 @@ Deploys Palo Alto VM-Series firewalls on Azure. The caller supplies an existing 
 
 ```hcl
 module "palo_rg" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ResourceGroup?ref=v0.2.25"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ResourceGroup?ref=main"
 
   subscription_acronym = "net"
   environment          = "prod"
@@ -19,7 +19,7 @@ module "palo_rg" {
 }
 
 module "palo_cluster" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/PaloCluster?ref=v0.2.25"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/PaloCluster?ref=main"
 
   subscription_acronym = "net"
   environment          = "prod"

@@ -8,7 +8,7 @@ Creates a zone-redundant NAT Gateway using the StandardV2 SKU together with its 
 
 ```hcl
 module "nat_gateway" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/NatGateway?ref=v0.2.40"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/NatGateway?ref=main"
 
   subscription_acronym = "con"
   environment          = "prod"

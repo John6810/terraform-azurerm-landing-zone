@@ -32,7 +32,7 @@ CAF secure-by-default guidance requires the AVD control plane to be private wher
 
 ```hcl
 module "avd_pool" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/AvdHostPool?ref=v0.2.31"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/AvdHostPool?ref=main"
 
   subscription_acronym = "avd"
   environment          = "nprd"

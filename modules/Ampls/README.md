@@ -38,7 +38,7 @@ Creates an Azure Monitor Private Link Scope (AMPLS), links scoped services (Log 
 
 ```hcl
 module "ampls" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/Ampls?ref=v0.2.63"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/Ampls?ref=main"
 
   name                = "pls-mgm-prod-gwc-management"
   resource_group_name = "rg-mgm-prod-gwc-management"
@@ -71,7 +71,7 @@ module "ampls" {
 
 ```hcl
 module "ampls" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/Ampls?ref=v0.2.63"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/Ampls?ref=main"
 
   subscription_acronym = "mgm"
   environment          = "prod"

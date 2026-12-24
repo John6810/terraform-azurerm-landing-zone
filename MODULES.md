@@ -1,37 +1,6 @@
-# Terraform Azure Landing Zone
+# Terraform module catalogue
 
-Reusable Azure Terraform modules in an **[AVM](https://azure.github.io/Azure-Verified-Modules/)-style monorepo**, under [`./modules/`](./modules/), covering networking, compute, AVD, identity, security, monitoring, governance/policy and NVA. This checkout has no deployable root Terraform module; consume the individual modules from downstream configurations.
-
-Built for [Terragrunt](https://terragrunt.gruntwork.io/) isolation but usable standalone with any Terraform workflow.
-
-## Quick start
-
-Choose a module and read its README for required inputs, ownership and prerequisites. Use [`ResourceGroup`](./modules/ResourceGroup/) when a downstream configuration needs to own a resource group.
-
-### Use a module from Git
-
-`git.contoso.example` is a fictional host used in the module examples.
-Replace the example repository URL with your Git remote and select a tag or commit available there.
-Keep the `//modules/<Name>` path to select the module.
-
-```hcl
-module "kv" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/KeyVault?ref=v0.1.0"
-  # ...
-}
-```
-
-Use the module's documented examples and tests as contract references. Deployment and state management belong to the downstream repository.
-
-## Codex agents
-
-[AGENTS.md](./AGENTS.md) defines repository instructions. [Agent workflows](./docs/agent-workflows.md) describes seven project roles, the review/fix/architecture skills, current tool discovery and validation. Roles inherit the model selected in the session, including Astra.
-
-The [Azure module architecture guide](./docs/azure-module-architecture.md) covers ownership, private access, AVM choices and consumer compatibility. [Maintained engineering references](./docs/agent-knowledge/README.md) provide verified guidance on Terraform tests, composition and state migrations.
-
-## Submodules
-
-Browse `./modules/` for the full catalogue. Each submodule has its own README, `*.tf` files, and tests.
+Browse the 105 module directories below. The [quickstart](README.md) shows how to consume a module from GitHub. Examples use the public main branch. Pin a public commit SHA for repeatable builds.
 
 ### Networking
 
@@ -138,7 +107,7 @@ Browse `./modules/` for the full catalogue. Each submodule has its own README, `
 
 | Submodule | Description |
 |-----------|-------------|
-| [Naming](./modules/Naming/) | House naming convention wrapper (uses `Azure/naming/azurerm`) |
+| [Naming](./modules/Naming/) | Resource naming convention using `Azure/avm-utl-naming/azure` |
 | [ResourceGroup](./modules/ResourceGroup/) | Resource Groups (map-shape, 1..N per apply) with optional lock + role assignments |
 | [ResourceLock](./modules/ResourceLock/) | Management locks (CanNotDelete / ReadOnly) on any scope |
 | [StorageAccount](./modules/StorageAccount/) | Storage Account with containers, RBAC, and lock |
@@ -148,127 +117,39 @@ Management consumers replacing Terragrunt-generated resource logic should use
 the [adoption guide](./docs/management-module-adoption.md) for input contracts,
 resource addresses, state transfers and compatibility validation.
 
-## Examples
+### Other modules
 
-| Example | Description |
-|---------|-------------|
-| [ResourceGroup](./modules/ResourceGroup/README.md) | Resource-group module contract and usage |
-| [WafStack](./modules/WafStack/README.md) | Private certificate vault, identity and optional gateway composition |
-
-## Module Patterns
-
-The following conventions guide module design alongside [AVM specifications](https://azure.github.io/Azure-Verified-Modules/). Inspect each module's contract for scope-specific differences:
-
-### Naming Convention
-
-```
-{resource-prefix}-{subscription_acronym}-{environment}-{region_code}-{workload}
-```
-
-Example: `aks-api-prod-gwc-001`, `kv-mgm-prod-gwc-secrets`, `crapiprodgwc001` (ACR, no hyphens).
-
-Name composition is available through the [`Naming`](./modules/Naming/) submodule, which wraps [`Azure/naming/azurerm`](https://registry.terraform.io/modules/Azure/naming/azurerm/0.4.3). Check the target module's contract for generated names versus explicit-name inputs.
-
-### Common Interfaces
-
-| Interface | Pattern | Description |
-|-----------|---------|-------------|
-| **Collections** | `map(object)` | All iterable inputs use maps with arbitrary keys (safe at plan-time) |
-| **Role assignments** | `role_definition_id_or_name` | Unified field with `strcontains()` auto-detection of ID vs name |
-| **Locks** | `var.lock { kind, name }` | Optional management lock (CanNotDelete / ReadOnly). Each submodule accepts the same shape and delegates to the canonical [`ResourceLock`](./modules/ResourceLock/) submodule via a relative source (`../ResourceLock`) — single source of truth, no inline `azurerm_management_lock`. |
-| **Required vars** | `nullable = false` | All required variables enforce non-null at plan-time |
-| **Validations** | regex + contains | Naming vars, resource IDs, enum values validated at plan-time |
-| **Outputs** | `output "resource"` | Every submodule exposes the complete primary resource object |
-| **Tags** | `CreatedOn` auto-tag | Immutable creation timestamp via `time_static` |
-
-### Security Defaults
-
-| Default | Value | Submodules |
-|---------|-------|------------|
-| Public network access | `false` | KeyVault, StorageAccount, ACR, AKS, Grafana, AMW |
-| TLS version | `1.2` | StorageAccount |
-| RBAC authorization | `true` | KeyVault, KeyVaultStack |
-| Purge protection | `true` | KeyVault, KeyVaultStack, PaloCluster KV |
-| Shared access keys | `false` | StorageAccount |
-| `prevent_destroy` | `true` | KeyVault, KeyVaultStack, ACR, DDoS, StorageAccount, AKS, PaloCluster VMs/KV/Key/DES |
-| PE lifecycle ignore | `[private_dns_zone_group]` | All submodules with Private Endpoints (ALZ DINE policy compat) |
-
-## Requirements
-
-| Name | Version |
-|------|---------|
-| Terraform | >= 1.12.0 |
-| azurerm | 5.x for the migrated modules. Check the selected module's `version.tf` for its exact range. |
-| azapi | ~> 2.x (SubnetWithNsg, NatGateway, NetworkStack) |
-| azuread | ~> 3.0 (RbacAssignments) |
-| tls | ~> 4.0 (TlsSelfSignedCert) |
-| kubernetes | ~> 3.0 (ArgoCDBootstrap) |
-| time | >= 0.9.0 |
-| random | >= 3.3.2 (transitively via `Naming`) |
-
-### Upgrading a deployment root to AzureRM 5
-
-Terraform selects one AzureRM version for the entire root. Review a refreshed
-plan with the current module revision and lockfile, then update the module
-revision, provider constraint and lockfile together. Review account and cluster
-replacements, public access, authentication, retention and encryption before
-applying the new plan. AzureRM 5 defaults to no automatic Azure resource
-provider registrations. Verify that the target subscription already has the
-namespaces required by the resources it deploys.
-[AzureRM 5 upgrade guide](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/guides/5.0-upgrade-guide)
-
-`AlzManagement` still resolves AzureRM 4.x because its latest published
-management AVM, 0.10.0, requires `~> 4.35`. A root that combines it with
-5.x-only modules must keep its previous module revisions until the constraints
-are compatible, or adopt independent deployment roots with a reviewed state
-migration. [ALZ management requirements](modules/AlzManagement/README.md#requirements)
-
-Before upgrading an existing registry, check Docker Content Trust and the
-customer-managed encryption key. For SQL, confirm TLS 1.2, preserve database
-and pool enclave settings, and compare every backup retention period and its
-immutability. For SQL managed instances, review the connection policy and TDE
-protector. For Grafana, check the supported major version and SKU.
-[ContainerRegistry](modules/ContainerRegistry/README.md) ·
-[SqlDatabase](modules/SqlDatabase/README.md) ·
-[SqlManagedInstance](modules/SqlManagedInstance/README.md) ·
-[Grafana](modules/Grafana/README.md)
-
-## Versioning & Releases
-
-This monorepo uses **single global SemVer tags** for the whole module family:
-
-```
-v<MAJOR>.<MINOR>.<PATCH>
-```
-
-Examples: `v0.1.0`, `v0.2.0`, `v1.0.0`. One tag = one coordinated release of every submodule. Consumers pin to a single version and get a consistent set.
-
-### Bump rules
-
-| Change | Bump |
-|--------|------|
-| Add an optional variable / new output / new submodule | **MINOR** |
-| Add a required variable, rename / remove an existing variable or output, change a default in a way that triggers replace, restructure a submodule | **MAJOR** |
-| Bug fix with no surface change | **PATCH** |
-| `azurerm` provider major bump | **MAJOR** (forces consumer plan review) |
-
-Releases in the `v0.x.y` series are pre-1.0 — minor versions MAY include breaking changes.
-
-### How a release is cut
-
-1. Merge changes to `main` (`terraform validate`/`fmt` clean on touched modules, applicable tests and composition checks green).
-2. Tag the commit: `git tag v<X.Y.Z> && git push origin v<X.Y.Z>`.
-3. Pushing the tag triggers the [`Release`](pipelines/release.yml) Azure DevOps pipeline, which builds the terraform-docs bundle + auto-generated release notes (git log since the previous tag) and publishes them as a pipeline artifact. Azure DevOps has no "GitHub Release" object — the artifact + run summary is the equivalent.
-4. If the repo is connected to an HCP Terraform private registry, the tag is auto-imported as a new version.
-
-### Legacy per-module tags
-
-Two per-module tags exist from the pre-AVM-restructure period:
-- `Naming/v0.1.0`
-- `ResourceGroup/v1.0.0`
-
-They pin to the pre-restructure layout (modules at root, not under `modules/`). Existing consumers using them keep working — but new consumers should pin to `v0.1.0` or later.
-
-## License
-
-This project is licensed under the MPL-2.0 License — see the [LICENSE](LICENSE) file for details.
+- [ActivityLogAlerts](./modules/ActivityLogAlerts/)
+- [AlertProcessingRule](./modules/AlertProcessingRule/)
+- [ApplicationGatewayManaged](./modules/ApplicationGatewayManaged/)
+- [ApplicationInsights](./modules/ApplicationInsights/)
+- [AvdInsightsCollector](./modules/AvdInsightsCollector/)
+- [CognitiveAccount](./modules/CognitiveAccount/)
+- [ConsumptionBudget](./modules/ConsumptionBudget/)
+- [ContainerApp](./modules/ContainerApp/)
+- [ContainerAppEnvironment](./modules/ContainerAppEnvironment/)
+- [DevCenter](./modules/DevCenter/)
+- [DevCenterProject](./modules/DevCenterProject/)
+- [DiskEncryptionSet](./modules/DiskEncryptionSet/)
+- [DomainServices](./modules/DomainServices/)
+- [EventGridSystemTopic](./modules/EventGridSystemTopic/)
+- [Ipam](./modules/Ipam/)
+- [LogAnalyticsWorkspace](./modules/LogAnalyticsWorkspace/)
+- [LogAnalyticsWorkspaceTable](./modules/LogAnalyticsWorkspaceTable/)
+- [ManagedDevOpsPool](./modules/ManagedDevOpsPool/)
+- [ManagedHsm](./modules/ManagedHsm/)
+- [ManagedHsmRoleAssignments](./modules/ManagedHsmRoleAssignments/)
+- [ManagedHsmStack](./modules/ManagedHsmStack/)
+- [OtelIngestion](./modules/OtelIngestion/)
+- [PaloInStack](./modules/PaloInStack/)
+- [PostgreSqlFlexible](./modules/PostgreSqlFlexible/)
+- [RoleDefinition](./modules/RoleDefinition/)
+- [SecurityCenterPricing](./modules/SecurityCenterPricing/)
+- [SecurityCenterSubscription](./modules/SecurityCenterSubscription/)
+- [SecuritySentinel](./modules/SecuritySentinel/)
+- [ServiceBus](./modules/ServiceBus/)
+- [SqlDatabase](./modules/SqlDatabase/)
+- [SqlManagedInstance](./modules/SqlManagedInstance/)
+- [SubscriptionFeatures](./modules/SubscriptionFeatures/)
+- [Vm-Custom](./modules/Vm-Custom/)
+- [WafStack](./modules/WafStack/)

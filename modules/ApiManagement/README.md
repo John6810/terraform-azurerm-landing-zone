@@ -14,7 +14,7 @@ primitive, not an application publication stack.
 
 ```hcl
 module "api_management" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ApiManagement?ref=<published-sha>"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ApiManagement?ref=main"
 
   resource_group_name  = "rg-app-nprd-gwc-portal"
   location             = "germanywestcentral"

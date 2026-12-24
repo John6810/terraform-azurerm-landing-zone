@@ -8,7 +8,7 @@ Applies management locks (CanNotDelete or ReadOnly) to one or more existing Azur
 
 ```hcl
 module "resource_lock" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ResourceLock?ref=v0.2.15"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ResourceLock?ref=main"
 
   locks = {
     rg_network = {

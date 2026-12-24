@@ -30,7 +30,7 @@ Delegated to the [`Naming`](../Naming/) submodule — upstream `Azure/naming` sl
 
 ```hcl
 module "law" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/LogAnalyticsWorkspace?ref=v0.3.0"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/LogAnalyticsWorkspace?ref=main"
 
   subscription_acronym = "sec"
   environment          = "prod"

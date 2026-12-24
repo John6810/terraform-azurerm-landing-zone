@@ -1,64 +1,4 @@
 {
- ".agents/skills/azure-module-architecture/SKILL.md": [
-  "100644",
-  "6c22cfa8c61f9d40b2c8fa01b8b6358227c5be62"
- ],
- ".agents/skills/fix-module/SKILL.md": [
-  "100644",
-  "082b14017e2bffa46ffd11ab91b067f5ce3e6ebe"
- ],
- ".agents/skills/module-review-rubric/SKILL.md": [
-  "100644",
-  "e721a8ac5498f457474eb637aa350b48f7a43cd1"
- ],
- ".agents/skills/review-module/SKILL.md": [
-  "100644",
-  "edcda03beb040e34ce1caf84b28c72e9673c7747"
- ],
- ".checkov.baseline": [
-  "100644",
-  "ef3c438926a6ca5f49254eef21b1730e24bdfc6a"
- ],
- ".checkov.yaml": [
-  "100644",
-  "3be2cb64d7d2d3d879d03501cf21bb291e1e4968"
- ],
- ".codex/agents/ado-pr-agent.toml": [
-  "100644",
-  "1500b0070086948c71edf8edaf27174e2c3e9aa2"
- ],
- ".codex/agents/azure-module-architect.toml": [
-  "100644",
-  "186e96a1f9eaa10802cf5cc359ce47b11de3504b"
- ],
- ".codex/agents/azure-pipeline-doctor.toml": [
-  "100644",
-  "1e930c0994592a60a87fca339c9a9ddd244ca4b3"
- ],
- ".codex/agents/azure-readiness-validator.toml": [
-  "100644",
-  "0d5df2ba72497b05cf238fad1e949d4368935d29"
- ],
- ".codex/agents/module-fixer.toml": [
-  "100644",
-  "ec8db4a186bf13dd9515e6809303f1403af0c68f"
- ],
- ".codex/agents/module-reviewer.toml": [
-  "100644",
-  "2916822deaebada36f546acc73d86e782187b4a2"
- ],
- ".codex/agents/release-orchestrator.toml": [
-  "100644",
-  "d4644b9e05ef6efc05ea82bd0d012dffeca60d28"
- ],
- ".codex/config.toml": [
-  "100644",
-  "c1c66946c9cd4dfb991ebd090ab3c71887498acd"
- ],
- ".codex/rules/modules.rules": [
-  "100644",
-  "adb3c7e210f6e935ebf7a2a2b7066e3041844659"
- ],
  ".gitattributes": [
   "100644",
   "756d6f1940fceea8e1cb3772d23d0de783bb551b"
@@ -71,13 +11,9 @@
   "100644",
   "7eb1b2818cde564a7626d388f8324c4a38b8766c"
  ],
- "AGENTS.md": [
-  "100644",
-  "db96546b1862d1609627a1ef99b689fe5aee5ba8"
- ],
  "CONTRIBUTING.md": [
   "100644",
-  "f1ede937e99410e4720ecaac69178b443bd89ad1"
+  "7110f8c2d51c2d8a576f300a0dc05c6610e44e10"
  ],
  "LICENSE": [
   "100644",
@@ -85,31 +21,7 @@
  ],
  "MODULES.md": [
   "100644",
-  "548cd2d64803b779c1f18ee7a95ca4b53d5fa685"
- ],
- "REVIEW/A3-edge-dns.md": [
-  "100644",
-  "f7a3e669b2c58867c486819c3d18325edc9715e1"
- ],
- "REVIEW/A4-data-storage-crypto.md": [
-  "100644",
-  "080d416c455fd195cbe97e9b567bb1c389f2100d"
- ],
- "REVIEW/A5-alz-gov-monitoring.md": [
-  "100644",
-  "424dfdd102483d527c42d14dfeaa7465433de5c9"
- ],
- "REVIEW/INDEX.md": [
-  "100644",
-  "da5205ab8577d1bab0aa8ed434a55927f25c5927"
- ],
- "REVIEW/pipelines-2026-11-09.md": [
-  "100644",
-  "f0fd8be0e94761cbd8cc14e8fee10813c85921f3"
- ],
- "docs/agent-knowledge/README.md": [
-  "100644",
-  "58fee26c1f0ba5089fdaa8430e0c71721b8af3e0"
+  "8194fea5f2577e903e280a9fa3fa53aba6c7064d"
  ],
  "docs/agent-knowledge/composition-contracts.md": [
   "100644",
@@ -121,15 +33,7 @@
  ],
  "docs/agent-knowledge/terraform-tests.md": [
   "100644",
-  "8809bd95ab48d688103ec2bb77e5f442ba1162c2"
- ],
- "docs/agent-workflows.md": [
-  "100644",
-  "a572dd0aa93e06b1de3aee8f33e867ca0bf26224"
- ],
- "docs/azure-module-architecture.md": [
-  "100644",
-  "325fd68885b2ecba0bf96ce0d6c59bb5a8b2c5a3"
+  "103791c42890891c84f57ac5da4e905410329f57"
  ],
  "docs/identity-module-adoption.md": [
   "100644",
@@ -141,7 +45,7 @@
  ],
  "modules/ActionGroup/README.md": [
   "100644",
-  "57458534d2b6eddd6121541d849c418296e3c7d4"
+  "e6f71901d46dc9bcabe253fa1cf4d0550a2abc82"
  ],
  "modules/ActionGroup/main.tf": [
   "100644",
@@ -189,7 +93,7 @@
  ],
  "modules/Aks/README.md": [
   "100644",
-  "7aefef8ba57ab1ee8337261511cb1b5ff7de67f7"
+  "df3e80989db27eb8daaba29f55cacbc939655479"
  ],
  "modules/Aks/main.tf": [
   "100644",
@@ -265,7 +169,7 @@
  ],
  "modules/AlzArchitecture/README.md": [
   "100644",
-  "7124ac516c2d99d07a262b8c89799057b786b8f3"
+  "949b608f68dc7d689db6bf798f37a2db8b278876"
  ],
  "modules/AlzArchitecture/main.tf": [
   "100644",
@@ -309,7 +213,7 @@
  ],
  "modules/AlzManagement/README.md": [
   "100644",
-  "589f01acb38ae6cdaaf6b7680c51c8e3cfc2fe93"
+  "a0f68502baa9fabc2cbbb305c094561dc2045879"
  ],
  "modules/AlzManagement/main.tf": [
   "100644",
@@ -333,7 +237,7 @@
  ],
  "modules/Ampls/README.md": [
   "100644",
-  "33135db2d2cc0962786386db7e89830113af09da"
+  "545a75be817ffd1132e4ccc590921333df612219"
  ],
  "modules/Ampls/dce_network.tf": [
   "100644",
@@ -361,7 +265,7 @@
  ],
  "modules/ApiManagement/README.md": [
   "100644",
-  "343f408c59f1c8afac54c25383a4c565b5738813"
+  "003045576a685561b0c78ab28b3a75e777e5fe8c"
  ],
  "modules/ApiManagement/examples/standard-v2/main.tf": [
   "100644",
@@ -397,7 +301,7 @@
  ],
  "modules/ApiManagementMcpPassthrough/examples/finops/terragrunt.hcl": [
   "100644",
-  "3a32e6597af7424d0a603ca35bc58e88195fb9b1"
+  "1601404611e2157d178ab04fdd7f78063052bf29"
  ],
  "modules/ApiManagementMcpPassthrough/examples/toolbox/README.md": [
   "100644",
@@ -405,11 +309,11 @@
  ],
  "modules/ApiManagementMcpPassthrough/examples/toolbox/terragrunt.hcl": [
   "100644",
-  "ad72c92f09ebb343910a86c502c168c881c7d615"
+  "b37b4a79039311a12757c90ee9356188808295a6"
  ],
  "modules/ApiManagementMcpPassthrough/examples/upgrade/README.md": [
   "100644",
-  "c7853abb038db2d455897ca94f6025b1a8ed543b"
+  "097afb366021dba88befb41903e6eba3098ca278"
  ],
  "modules/ApiManagementMcpPassthrough/main.tf": [
   "100644",
@@ -513,7 +417,7 @@
  ],
  "modules/ApiManagementRestMcp/examples/pilot/terragrunt.hcl": [
   "100644",
-  "ed217fd9cfa4d293170a44659c31392f03dfef9b"
+  "49619f20c9f2bacd6a7ff219919d202223934f13"
  ],
  "modules/ApiManagementRestMcp/locals.tf": [
   "100644",
@@ -565,7 +469,7 @@
  ],
  "modules/ApplicationGateway/README.md": [
   "100644",
-  "56d88b1471fec8361886b319376b46b419d5c47e"
+  "1e09cde94b5a5e17f484c0bd454b45933e1e4f2b"
  ],
  "modules/ApplicationGateway/main.tf": [
   "100644",
@@ -709,7 +613,7 @@
  ],
  "modules/AvdApplicationGroup/README.md": [
   "100644",
-  "9687aee15b4bc062aa54e837fcfe15ff654b27a7"
+  "7d924472592c5ad8bf655113339e9173d0117985"
  ],
  "modules/AvdApplicationGroup/main.tf": [
   "100644",
@@ -733,7 +637,7 @@
  ],
  "modules/AvdHostPool/README.md": [
   "100644",
-  "0bba9d99022adbe88c01780c15696801572783ba"
+  "1a36a9096b112fa1aa7378cfaff0ebb8f3a7aa8b"
  ],
  "modules/AvdHostPool/main.tf": [
   "100644",
@@ -757,7 +661,7 @@
  ],
  "modules/AvdImageTemplate/README.md": [
   "100644",
-  "0a466f9b8be7c98fe92e497910f58a1f6621572e"
+  "f642b4557da95f1285a99b429d43a0fb507af9c1"
  ],
  "modules/AvdImageTemplate/main.tf": [
   "100644",
@@ -781,7 +685,7 @@
  ],
  "modules/AvdInsightsCollector/README.md": [
   "100644",
-  "ca61d9e05bf6bc490dee6fb26b4ecced6eb38f91"
+  "a4179d8712ada428ae3b1441950077538428bf2c"
  ],
  "modules/AvdInsightsCollector/main.tf": [
   "100644",
@@ -805,7 +709,7 @@
  ],
  "modules/AvdScalingPlan/README.md": [
   "100644",
-  "fb1cf40640dfdf03c8ae67d6098fc2140f6ba764"
+  "99d053be4ba15cec19d8188410540f11f50ecba0"
  ],
  "modules/AvdScalingPlan/main.tf": [
   "100644",
@@ -829,7 +733,7 @@
  ],
  "modules/AvdSessionHost/README.md": [
   "100644",
-  "9efe4a9d0c7566b25f6dbb5bcc34278b5aaced75"
+  "feee89a6eeb0ebf6783573ac7002cb04f92d5a75"
  ],
  "modules/AvdSessionHost/main.tf": [
   "100644",
@@ -853,7 +757,7 @@
  ],
  "modules/AvdStack/README.md": [
   "100644",
-  "1f86360c0a66f2b662491386515173dcf7007ef0"
+  "a3326829843bb00801ee05559a88503ef2f93098"
  ],
  "modules/AvdStack/main.tf": [
   "100644",
@@ -877,7 +781,7 @@
  ],
  "modules/AvdWorkspace/README.md": [
   "100644",
-  "ec0eab9934a40532c97a42e450edb4012c3fb914"
+  "c130a8ee2f8af12fda625610f55d219a7a53eb38"
  ],
  "modules/AvdWorkspace/main.tf": [
   "100644",
@@ -901,7 +805,7 @@
  ],
  "modules/AzureMonitorWorkspace/README.md": [
   "100644",
-  "c83e288b8ebf62066616554c118bcfac6c73b2d0"
+  "c91b9f9198e340bac7c5a94f8f557f2026a65c8f"
  ],
  "modules/AzureMonitorWorkspace/main.tf": [
   "100644",
@@ -949,7 +853,7 @@
  ],
  "modules/ComputeGallery/README.md": [
   "100644",
-  "287616551aace9d37c6059b9688675f5a15d40d7"
+  "dc9f0ff624ae6b01ac9f989506d1a9b41ade5049"
  ],
  "modules/ComputeGallery/main.tf": [
   "100644",
@@ -973,7 +877,7 @@
  ],
  "modules/ConsumptionBudget/README.md": [
   "100644",
-  "d942164833d5928f5253c931dce3425352ebed38"
+  "b7d4696ec9b2374d3635a6454e33bd76120c2a48"
  ],
  "modules/ConsumptionBudget/main.tf": [
   "100644",
@@ -1045,7 +949,7 @@
  ],
  "modules/ContainerInsightsCollector/README.md": [
   "100644",
-  "1daca8a4e5b965c77b9ad73e8d78c58f62b953b8"
+  "724edd794133ae7ea83c29b907c32d17553a6193"
  ],
  "modules/ContainerInsightsCollector/main.tf": [
   "100644",
@@ -1069,7 +973,7 @@
  ],
  "modules/ContainerRegistry/README.md": [
   "100644",
-  "dc6b6b93518e553bd2e9018b050cc72746e0d9ae"
+  "ab206bd4cfc9ecec6ec27c49392c16d66c414017"
  ],
  "modules/ContainerRegistry/main.tf": [
   "100644",
@@ -1093,7 +997,7 @@
  ],
  "modules/DdosProtection/README.md": [
   "100644",
-  "7859b4d0fee2e6bcec4683179a22dd0a69440692"
+  "72f247050f4178f775733f803e673cb4e150576d"
  ],
  "modules/DdosProtection/main.tf": [
   "100644",
@@ -1165,7 +1069,7 @@
  ],
  "modules/DiagnosticSettings/README.md": [
   "100644",
-  "af87aacbc61d93fd2ab7aebf52fa4b05e931be93"
+  "226fef006b3eaf9aec1821070b1bcdcc9ec35816"
  ],
  "modules/DiagnosticSettings/main.tf": [
   "100644",
@@ -1257,7 +1161,7 @@
  ],
  "modules/DomainServices/README.md": [
   "100644",
-  "f8d57a0a44272344756ae514309609fbe5b65b25"
+  "e7e758e14b0fae8be06bec58c0bb659fcd47d797"
  ],
  "modules/DomainServices/ldap_security.tf": [
   "100644",
@@ -1353,7 +1257,7 @@
  ],
  "modules/EventGridSystemTopic/README.md": [
   "100644",
-  "ddd88ecb9a3c78f7b7eb28fbef032c7b0ec2d283"
+  "5f7f815bd18b10f4101795720c416a78bd90e3d2"
  ],
  "modules/EventGridSystemTopic/main.tf": [
   "100644",
@@ -1557,7 +1461,7 @@
  ],
  "modules/FlowLogs/README.md": [
   "100644",
-  "0cf3ecb87a6b0e674acb36376a490d17982b98ac"
+  "dc9acd9e740671358dd8504c1f1f67e301abda88"
  ],
  "modules/FlowLogs/dce_network.tf": [
   "100644",
@@ -1585,11 +1489,11 @@
  ],
  "modules/FoundryProjectCapabilityHost/README.md": [
   "100644",
-  "4c6b3944feb96dd1bdfec9933904ad347eac4de4"
+  "9b072acd73a4bf9708400e7bb8020e818bf51275"
  ],
  "modules/FoundryProjectCapabilityHost/examples/basic/terragrunt.hcl": [
   "100644",
-  "885c6025d402309253b6d1c8563fdff4013d9045"
+  "4222dbabae0dde6e9e7e5ea01f760397ab9c0d7a"
  ],
  "modules/FoundryProjectCapabilityHost/main.tf": [
   "100644",
@@ -1677,7 +1581,7 @@
  ],
  "modules/Ipam/README.md": [
   "100644",
-  "2fee2fa630f1a226c2d886fe3484c5d3e932181c"
+  "aadf4e58b0a82bcca61571b2ce57737b24d965f6"
  ],
  "modules/Ipam/main.tf": [
   "100644",
@@ -1701,7 +1605,7 @@
  ],
  "modules/KeyVault-Key/README.md": [
   "100644",
-  "ed57d850aedf6cde0fa13b98f4753ef3b0397c01"
+  "715de54cb13dd7d56eba3801a063d86ae20f6a70"
  ],
  "modules/KeyVault-Key/main.tf": [
   "100644",
@@ -1737,7 +1641,7 @@
  ],
  "modules/KeyVault-Secrets/README.md": [
   "100644",
-  "0266b581f587d65d8eb3bb7f026fc56389e30702"
+  "64db58d8e19278ff9cdbd2ea6e7c5ce5f970381b"
  ],
  "modules/KeyVault-Secrets/main.tf": [
   "100644",
@@ -1761,7 +1665,7 @@
  ],
  "modules/KeyVault/README.md": [
   "100644",
-  "e1c59eb559c4a78f8450fb31d2fd402a673e2094"
+  "050deb9e5c280e9b8a68cfa45e944288c8ce01d9"
  ],
  "modules/KeyVault/main.tf": [
   "100644",
@@ -1785,7 +1689,7 @@
  ],
  "modules/KeyVaultStack/README.md": [
   "100644",
-  "ec0d702b1adbc9b776318f146d93cf463f20d74c"
+  "0b4c60910cae143e17ac4d98a2237e116c5a3c5a"
  ],
  "modules/KeyVaultStack/main.tf": [
   "100644",
@@ -1809,7 +1713,7 @@
  ],
  "modules/KubernetesClusterExtension/README.md": [
   "100644",
-  "866fa2ca516e2b002cffbd8cd5909e2610d2d7d2"
+  "9040309c7b83d326dbc3c4424f6027a3b8328164"
  ],
  "modules/KubernetesClusterExtension/main.tf": [
   "100644",
@@ -1833,7 +1737,7 @@
  ],
  "modules/LogAnalyticsAlerts/README.md": [
   "100644",
-  "95afc9d6f266c08ff39cac21b9d0f14fcc7be760"
+  "3f4c6fcf38b94fc00667007d9ce59a807c0d7aca"
  ],
  "modules/LogAnalyticsAlerts/main.tf": [
   "100644",
@@ -1861,7 +1765,7 @@
  ],
  "modules/LogAnalyticsWorkspace/README.md": [
   "100644",
-  "c2ec1b5c6067320738204b1deccda66d9b40c6cc"
+  "b354b7b549b7e291c94b2528533f633d3ebf16a1"
  ],
  "modules/LogAnalyticsWorkspace/main.tf": [
   "100644",
@@ -1933,7 +1837,7 @@
  ],
  "modules/ManagedHsm/README.md": [
   "100644",
-  "b5d2857ba50a82a75a674b06e9377c58a8067ec4"
+  "c3e5a53a7a62ab7cc92d8b54a42898848b9a444f"
  ],
  "modules/ManagedHsm/main.tf": [
   "100644",
@@ -1961,11 +1865,11 @@
  ],
  "modules/ManagedHsmKeys/README.md": [
   "100644",
-  "a001bf327c6095fbcdb94de8faab90d2c99a313f"
+  "da1a0987900dcd105bc25d1bb548ef856853befc"
  ],
  "modules/ManagedHsmKeys/examples/terragrunt.hcl": [
   "100644",
-  "75ef733f1095acdb74fc4f6cb9d8c16961a06998"
+  "6f7771b3d2cbac8ea4983233bfac8b1311fe9840"
  ],
  "modules/ManagedHsmKeys/main.tf": [
   "100644",
@@ -2021,7 +1925,7 @@
  ],
  "modules/ManagedHsmStack/README.md": [
   "100644",
-  "60019bfb059afdd804bfec938dca2d259b03eac0"
+  "7effc1b7087603b3956a42cb545740d17adfa101"
  ],
  "modules/ManagedHsmStack/backup_identity_attachment.tf": [
   "100644",
@@ -2053,7 +1957,7 @@
  ],
  "modules/ManagedIdentity/README.md": [
   "100644",
-  "328339716c5205613bb7f742ba4f13bb73137065"
+  "dc1ea7bccc217ae532fe76f41289b993d2708336"
  ],
  "modules/ManagedIdentity/main.tf": [
   "100644",
@@ -2077,7 +1981,7 @@
  ],
  "modules/NSG/README.md": [
   "100644",
-  "9c45bd96a3c8ff83cdf20b3d7a8aeb52a3fe2eda"
+  "b9ecf823a746361ababf4de7ef9cf5d5ab198479"
  ],
  "modules/NSG/main.tf": [
   "100644",
@@ -2101,7 +2005,7 @@
  ],
  "modules/Naming/README.md": [
   "100644",
-  "be2c642ad39079591b9f0bf8bb74f765221595a5"
+  "d208d41753a59cf333d1dec9d6badd7e54fa81ac"
  ],
  "modules/Naming/main.tf": [
   "100644",
@@ -2125,7 +2029,7 @@
  ],
  "modules/NatGateway/README.md": [
   "100644",
-  "f3b7346af587a2711b662e5b074e928fc7c87acb"
+  "43bb226bb2f9a96c6780d311cf2cd6f02c7a00f9"
  ],
  "modules/NatGateway/main.tf": [
   "100644",
@@ -2173,7 +2077,7 @@
  ],
  "modules/NetworkWatcher/README.md": [
   "100644",
-  "f328a6cd76a2f3fd715ff1cf485e7959b0afd49f"
+  "52a04273f7de39aa3ccbafca39b82754e6ff9596"
  ],
  "modules/NetworkWatcher/main.tf": [
   "100644",
@@ -2221,7 +2125,7 @@
  ],
  "modules/PaloCluster/README.md": [
   "100644",
-  "a53d2ca0f5bc178d34db6e5b8562342bd700d815"
+  "cf7a2b5311d60d158c673db2fbd61c4bb78381d0"
  ],
  "modules/PaloCluster/des-rotation.tf": [
   "100644",
@@ -2361,7 +2265,7 @@
  ],
  "modules/PolicyAssignment/README.md": [
   "100644",
-  "e5eb7d6b95e77bc474a24db66075be3e25199b7d"
+  "bb6eb4889df65fdd6b66374cbcf550b7ed4ff8aa"
  ],
  "modules/PolicyAssignment/main.tf": [
   "100644",
@@ -2385,7 +2289,7 @@
  ],
  "modules/PolicyDefinition/README.md": [
   "100644",
-  "9c9423ee4c1a68868d36e764611aafe5ee23c390"
+  "78c3b908a8074294651cef8819ad3055a47d5e95"
  ],
  "modules/PolicyDefinition/main.tf": [
   "100644",
@@ -2409,7 +2313,7 @@
  ],
  "modules/PolicyExemption/README.md": [
   "100644",
-  "cbd1a889c308f7de74e2a27adf807522164dc1de"
+  "e22289b3330fc8ed025dbd2dd88c011e9e54d9b7"
  ],
  "modules/PolicyExemption/main.tf": [
   "100644",
@@ -2433,7 +2337,7 @@
  ],
  "modules/PolicyRemediation/README.md": [
   "100644",
-  "12cf725047e670066961c8d75bec9e8fff7a12a0"
+  "ac8824f02ff3ed8d4a2fd92bb9634a9a678be367"
  ],
  "modules/PolicyRemediation/main.tf": [
   "100644",
@@ -2457,7 +2361,7 @@
  ],
  "modules/PolicySetDefinition/README.md": [
   "100644",
-  "0eeef55fe712d5d8ce906cbbccf9bb446cd915c8"
+  "2ee4721d7b1f3815b8165fac9ddc7f70806d6c48"
  ],
  "modules/PolicySetDefinition/main.tf": [
   "100644",
@@ -2505,7 +2409,7 @@
  ],
  "modules/PrivateDnsZones/README.md": [
   "100644",
-  "718f52d3878a6a630b3f8903c850d12a11cd84ed"
+  "eca2a0fd43aa06fe30f0cf2650f570f9bbe18d54"
  ],
  "modules/PrivateDnsZones/additional_links.tf": [
   "100644",
@@ -2581,7 +2485,7 @@
  ],
  "modules/PrivateDnsZonesCorp/README.md": [
   "100644",
-  "f1db80f6c2ef314ff1a9db617b2da6a8bd51b49e"
+  "97bbb7a25aeb77e4f7e292eca164c48fc2cf6817"
  ],
  "modules/PrivateDnsZonesCorp/main.tf": [
   "100644",
@@ -2605,7 +2509,7 @@
  ],
  "modules/PrivateEndpoint/README.md": [
   "100644",
-  "1c0d09014275ebd806d39942dade2493fd313f2b"
+  "e5e380c24855cb29d51912ce44a9be4ea2aaf3b0"
  ],
  "modules/PrivateEndpoint/main.tf": [
   "100644",
@@ -2665,7 +2569,7 @@
  ],
  "modules/PrometheusAlertRules/README.md": [
   "100644",
-  "786ad334f97620d7544f34f9adcaa3c3a9a5fdb7"
+  "66117fa022d5d4d419b16ceed813fc192c884aba"
  ],
  "modules/PrometheusAlertRules/main.tf": [
   "100644",
@@ -2689,7 +2593,7 @@
  ],
  "modules/PrometheusCollector/README.md": [
   "100644",
-  "9ed280496923a29618578c648363ad0563a59df4"
+  "c5a1dcb0d97d07113e82f5b5c2ea5593ff33e64a"
  ],
  "modules/PrometheusCollector/main.tf": [
   "100644",
@@ -2717,7 +2621,7 @@
  ],
  "modules/RbacAssignments/README.md": [
   "100644",
-  "43a7f74f22770a2278935c7745180f88567d135e"
+  "420616e0ee8c88eb233c93be4f50b436f4543f66"
  ],
  "modules/RbacAssignments/main.tf": [
   "100644",
@@ -2741,7 +2645,7 @@
  ],
  "modules/ResourceGroup/README.md": [
   "100644",
-  "132b641ed6ebe47eeca625fb081b69d9935c0a87"
+  "a7e7f4d909258fa0559f6283c2bd176f77ca4bed"
  ],
  "modules/ResourceGroup/main.tf": [
   "100644",
@@ -2765,7 +2669,7 @@
  ],
  "modules/ResourceLock/README.md": [
   "100644",
-  "3bdc807e3b9b95da978d0f8eaa6cb1599dfcc27a"
+  "61e4470fb6d44da026f00f6bd4ab3b93ebfec934"
  ],
  "modules/ResourceLock/main.tf": [
   "100644",
@@ -2789,7 +2693,7 @@
  ],
  "modules/RoleAssignment/README.md": [
   "100644",
-  "75986edaba9cf8a38402d9068ed50955e5bae8ef"
+  "db3fc318bc1544f32b43aec342a6d9be9ec99f7e"
  ],
  "modules/RoleAssignment/main.tf": [
   "100644",
@@ -2833,7 +2737,7 @@
  ],
  "modules/RouteTable/README.md": [
   "100644",
-  "925fb936c07383def03c42c6d614a0dd005351df"
+  "4d15de093b2e8eaf31eb6dafe80ad1020329300b"
  ],
  "modules/RouteTable/main.tf": [
   "100644",
@@ -2857,7 +2761,7 @@
  ],
  "modules/SecurityCenterPricing/README.md": [
   "100644",
-  "ba2e72b3ec21d3a8f85d9803822c100753f692dc"
+  "37da08afb701a5380060854c94766854102b470d"
  ],
  "modules/SecurityCenterPricing/main.tf": [
   "100644",
@@ -2881,7 +2785,7 @@
  ],
  "modules/SecurityCenterSubscription/README.md": [
   "100644",
-  "2bd04df2503a3ba558a3e48f817ac35c15d84487"
+  "69cfc6ef3e64d48c53f0927c12b1d51283313aec"
  ],
  "modules/SecurityCenterSubscription/main.tf": [
   "100644",
@@ -2905,7 +2809,7 @@
  ],
  "modules/SecurityCenterWorkspace/README.md": [
   "100644",
-  "6954189a0720f552355e771181592b1163df01b5"
+  "5255dd00c99977db28296850b1870869181dae4e"
  ],
  "modules/SecurityCenterWorkspace/main.tf": [
   "100644",
@@ -2929,7 +2833,7 @@
  ],
  "modules/SecuritySentinel/README.md": [
   "100644",
-  "74589154659c7e59f45cc014df7eef8d87abc9a0"
+  "7b46c0d7d7db5786706fdf89f12e37a0f4fa3e49"
  ],
  "modules/SecuritySentinel/main.tf": [
   "100644",
@@ -3037,7 +2941,7 @@
  ],
  "modules/StorageAccount/README.md": [
   "100644",
-  "d58d21ea6769bd10b7713992ff3acddcb945b5de"
+  "b43203109aafbddc923f17a5734198fa1539461a"
  ],
  "modules/StorageAccount/main.tf": [
   "100644",
@@ -3101,7 +3005,7 @@
  ],
  "modules/SubnetWithNsg/README.md": [
   "100644",
-  "b9843a5d5c472588315bed33290cd6e3b85ba456"
+  "d42c72c45b80104ac0217b2a302cc3940c773441"
  ],
  "modules/SubnetWithNsg/main.tf": [
   "100644",
@@ -3125,7 +3029,7 @@
  ],
  "modules/SubscriptionFeatures/README.md": [
   "100644",
-  "935e198c15c9741a0d1f5b46209abcb1aad7c15e"
+  "50688a1f86e59216da595a2c49b665c52edf1478"
  ],
  "modules/SubscriptionFeatures/main.tf": [
   "100644",
@@ -3169,7 +3073,7 @@
  ],
  "modules/TlsSelfSignedCert/README.md": [
   "100644",
-  "01b89f232d71baf162ce6e81b9cbebdfa32ea586"
+  "01bd74a30e55dd27e3faf8a0c10bc1d622939714"
  ],
  "modules/TlsSelfSignedCert/main.tf": [
   "100644",
@@ -3193,7 +3097,7 @@
  ],
  "modules/VNetPeering/README.md": [
   "100644",
-  "4b7b458617699066d2d9815a822fac36b191bf07"
+  "55407dbaee6b85c165b44374c076de3c3c4a8784"
  ],
  "modules/VNetPeering/main.tf": [
   "100644",
@@ -3241,7 +3145,7 @@
  ],
  "modules/Vm-Windows/README.md": [
   "100644",
-  "57658ff53ab0bed27a4381c5f553e102d2ea4d5d"
+  "2bd46216bd167c01be2717810a880e501b01fe57"
  ],
  "modules/Vm-Windows/main.tf": [
   "100644",
@@ -3269,7 +3173,7 @@
  ],
  "modules/Vnet/README.md": [
   "100644",
-  "95c9e37b3a1b60d7427f1814eae36a8ca2a1e6cc"
+  "ca64c8a5b58dbce79358a0176b6af5726f5f12cc"
  ],
  "modules/Vnet/main.tf": [
   "100644",
@@ -3377,7 +3281,7 @@
  ],
  "modules/vwan/README.md": [
   "100644",
-  "daa290e8821041aa52d3884655a20e07a37f6867"
+  "9aa4460688ebf8d0671b0f3c4bcdad01590c8f1d"
  ],
  "modules/vwan/gateways.tf": [
   "100644",
@@ -3427,66 +3331,6 @@
   "100644",
   "f04a07e23d3157dc30e779791a103bc08e3a602d"
  ],
- "pipelines/README.md": [
-  "100644",
-  "d27e52f7b15fbe4410d1dd97bd8273959fb24801"
- ],
- "pipelines/advisor-retirement.yml": [
-  "100644",
-  "a027f48a53f573d244ff5fc5a52fba93e2d8f5c9"
- ],
- "pipelines/ci-modules.yml": [
-  "100644",
-  "9a8dd79e88ff579698ba67b95e7d8461b8db9189"
- ],
- "pipelines/drift-lint.yml": [
-  "100644",
-  "720118d8ba59a62c84c5653170828b21b941b3e7"
- ],
- "pipelines/iac-security.yml": [
-  "100644",
-  "4986f544fe4ba042ccdd666eadddeaf502d74642"
- ],
- "pipelines/publish-github.yml": [
-  "100644",
-  "d57e9c048bc4771822cb4620cddafdf6361dea9d"
- ],
- "pipelines/release.yml": [
-  "100644",
-  "184b21d346bfefa393abd610403b5dd575b1c8ac"
- ],
- "pipelines/renovate.yml": [
-  "100644",
-  "3b55458e916c1946df162b35b4925c398bf57671"
- ],
- "pipelines/templates/install-terraform.yml": [
-  "100644",
-  "ef42c9613fc2170d07ab3ed1bc3a504b2a4c0ee6"
- ],
- "pipelines/validation.md": [
-  "100644",
-  "4fc339950ca83be9e6438eada27d732739c934ec"
- ],
- "renovate.json": [
-  "100644",
-  "e6bf7cb997ab10a9e80f43ed897d545ef879ed51"
- ],
- "scripts/Register-HcpRegistryModules.ps1": [
-  "100644",
-  "f0f69e45d1cc21476c0f7e9b3ca9769f4882ccfe"
- ],
- "scripts/ado-upsert-workitem.sh": [
-  "100644",
-  "a9df688e7607736b4fac9feed0cb019f153fc180"
- ],
- "scripts/azure_rest_pages.py": [
-  "100644",
-  "f13366ac47f2bed86ce1ecb7a8b43d540a199981"
- ],
- "scripts/check-drift.sh": [
-  "100644",
-  "f787b5c0af8395ee371cdfd9d5d35d57e8a84801"
- ],
  "scripts/check-finops-network.py": [
   "100644",
   "ddbe7fdc3eb7b1432e4da62d12307d70299f5b7e"
@@ -3498,38 +3342,6 @@
  "scripts/check_composition.py": [
   "100644",
   "c8e1017493e3023599ee9c6aa9a8425b647c459e"
- ],
- "scripts/checkov_compat.py": [
-  "100644",
-  "9e8b9c49d209770f1b7f5d6ed831b71e63cb7fad"
- ],
- "scripts/checkov_gate.py": [
-  "100644",
-  "e251dc93e46fd1c4165eaa8c83fdb0da857ab853"
- ],
- "scripts/ci_modules.py": [
-  "100644",
-  "38180ea7207b24b092026420f3a4160abfa91951"
- ],
- "scripts/provider_inventory.py": [
-  "100644",
-  "a90370a0b976e64ce31bcdfdfc03137e83cf8098"
- ],
- "scripts/publication-scan-baseline.json": [
-  "100644",
-  "b59d6b488d05165ae97219f62f35ad848ad917ea"
- ],
- "scripts/publication_checks.py": [
-  "100644",
-  "daecd0c344412fce8fb4b3cdea8972d9da7c09f1"
- ],
- "scripts/publish_snapshot.py": [
-  "100644",
-  "4006909d41de79aa65f7f44e7f246bff20ec2d29"
- ],
- "scripts/release_metadata.py": [
-  "100644",
-  "b6a962f5d75ce3b69f6d7d097e59926166fa922a"
  ],
  "scripts/requirements-ci.txt": [
   "100644",
@@ -3554,22 +3366,6 @@
  "scripts/test-waf-modules.py": [
   "100644",
   "fd47fa4abaa17525e184fe3a249af777901e1ac2"
- ],
- "scripts/test_provider_inventory.py": [
-  "100644",
-  "16a3438454effd25ada99726605bbd4a408cb587"
- ],
- "scripts/test_publication_checks.py": [
-  "100644",
-  "ede8e8ae45d5ca3caf82050ab84ebf23830b5aad"
- ],
- "scripts/test_publish_snapshot.py": [
-  "100644",
-  "0693f33040eadc29c9ddc91e32a193c05d176279"
- ],
- "scripts/tests/test_pipelines.py": [
-  "100644",
-  "56a31ce82215e95ef6af0ee0482e8f52ddeca2a2"
  ],
  "tflint.tfvars": [
   "100644",

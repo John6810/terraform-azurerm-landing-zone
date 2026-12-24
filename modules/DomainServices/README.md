@@ -26,7 +26,7 @@ Defaults follow Microsoft's [Harden a managed domain](https://learn.microsoft.co
 
 ```hcl
 module "aadds" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/DomainServices?ref=v0.3.0"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/DomainServices?ref=main"
 
   subscription_acronym = "idt"
   environment          = "prod"

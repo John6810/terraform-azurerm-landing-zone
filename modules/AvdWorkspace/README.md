@@ -24,7 +24,7 @@ Deploys an AVD **Workspace** — the user-facing entry point that aggregates app
 
 ```hcl
 module "avd_ws" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/AvdWorkspace?ref=v0.2.34"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/AvdWorkspace?ref=main"
 
   subscription_acronym = "avd"
   environment          = "nprd"

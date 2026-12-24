@@ -8,7 +8,7 @@ Map-shape module dispatching Azure Policy exemptions to one of three scopes (Man
 
 ```hcl
 module "policy_exemptions" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/PolicyExemption?ref=v0.2.11"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/PolicyExemption?ref=main"
 
   exemptions = {
     "waiver-sandbox-rg-from-deny-public-ip" = {

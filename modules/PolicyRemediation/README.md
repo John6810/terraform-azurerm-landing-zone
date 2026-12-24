@@ -8,7 +8,7 @@ Map-shape module dispatching Azure Policy remediation tasks to one of four scope
 
 ```hcl
 module "policy_remediation" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/PolicyRemediation?ref=v0.2.13"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/PolicyRemediation?ref=main"
 
   remediations = {
     "remediate-law-vms-prod-sub" = {

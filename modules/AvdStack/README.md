@@ -25,7 +25,7 @@ It **consumes existing resource groups** (repo convention — it never creates R
 
 ```hcl
 module "avd" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/AvdStack?ref=v0.5.0"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/AvdStack?ref=main"
 
   subscription_acronym = "avd"
   environment          = "nprd"

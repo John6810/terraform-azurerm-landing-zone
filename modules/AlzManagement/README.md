@@ -34,7 +34,7 @@ Otherwise, the next `terraform apply` will update the workspace retention from 3
 
 ```hcl
 module "alz_management" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/AlzManagement?ref=v0.2.37"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/AlzManagement?ref=main"
 
   subscription_acronym = "mgm"
   environment          = "prod"

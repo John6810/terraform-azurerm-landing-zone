@@ -95,7 +95,7 @@ Both via the [`Naming`](../Naming/) submodule. The DCR shape mirrors AlzManageme
 
 ```hcl
 module "avd_law" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/LogAnalyticsWorkspace?ref=v0.3.0"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/LogAnalyticsWorkspace?ref=main"
 
   subscription_acronym = "avd"
   environment          = "prod"
@@ -106,7 +106,7 @@ module "avd_law" {
 }
 
 module "avd_insights" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/AvdInsightsCollector?ref=v0.3.0"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/AvdInsightsCollector?ref=main"
 
   subscription_acronym = "avd"
   environment          = "prod"

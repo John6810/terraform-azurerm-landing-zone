@@ -40,7 +40,7 @@ In-repo callers use the relative path shown below. External consumers must pin t
 
 ```hcl
 # External consumers (Terragrunt / standalone)
-source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/Naming?ref=v0.2.89"
+source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/Naming?ref=main"
 ```
 
 ### Standalone (inside another module)

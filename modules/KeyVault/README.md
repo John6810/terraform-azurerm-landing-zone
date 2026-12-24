@@ -28,7 +28,7 @@ This is the Azure-native pattern documented under [Key Vault RBAC guide](https:/
 
 ```hcl
 module "key_vault" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/KeyVault?ref=KeyVault/v1.0.0"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/KeyVault?ref=main"
 
   subscription_acronym = "api"
   environment          = "prod"

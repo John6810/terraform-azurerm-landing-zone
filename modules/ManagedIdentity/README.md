@@ -8,7 +8,7 @@ Creates a User Assigned Managed Identity with optional Federated Identity Creden
 
 ```hcl
 module "managed_identity" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ManagedIdentity?ref=v0.2.38"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ManagedIdentity?ref=main"
 
   subscription_acronym = "api"
   environment          = "prod"

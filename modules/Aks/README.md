@@ -125,7 +125,7 @@ updated.
 
 ```hcl
 module "aks" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/Aks?ref=v0.2.65"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/Aks?ref=main"
 
   subscription_acronym = "api"
   environment          = "prod"

@@ -17,7 +17,7 @@ La ressource est un **singleton par `resource_type` au niveau souscription** : p
 
 ```hcl
 module "defender_plans" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/SecurityCenterPricing?ref=v0.3.0"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/SecurityCenterPricing?ref=main"
 
   plans = {
     VirtualMachines = { tier = "Standard", subplan = "P2" }

@@ -96,7 +96,7 @@ Run in the consumer's root, which configures AzAPI authentication and its backen
 
 ```hcl
 module "agents_host" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/FoundryProjectCapabilityHost?ref=<FULL_PUBLISHED_SHA>"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/FoundryProjectCapabilityHost?ref=main"
 
   project_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-example/providers/Microsoft.CognitiveServices/accounts/foundry-example/projects/example"
   name       = "example-agents"

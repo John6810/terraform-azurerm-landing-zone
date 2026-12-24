@@ -8,7 +8,7 @@ Creates an Azure Virtual WAN with virtual hubs, VPN gateways, VPN sites, and sit
 
 ```hcl
 module "vwan" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/vwan?ref=v0.2.17"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/vwan?ref=main"
 }
 ```
 

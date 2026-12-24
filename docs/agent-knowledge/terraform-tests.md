@@ -1,6 +1,6 @@
 # Terraform test decisions
 
-Checked 2026-11-05 with Terraform **1.12.2**, matching [CI](../../pipelines/ci-modules.yml). Use the target module's current checker and working directory from [agent workflows](../agent-workflows.md).
+Checked 2026-11-05 with Terraform **1.12.2**. Use the target module's documented checker and run Terraform commands in its module directory.
 
 ## Isolate providers before running
 

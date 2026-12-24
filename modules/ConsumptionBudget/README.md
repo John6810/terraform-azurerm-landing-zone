@@ -39,7 +39,7 @@ Grounded in [Create and manage budgets](https://learn.microsoft.com/azure/cost-m
 
 ```hcl
 module "budget" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ConsumptionBudget?ref=v0.3.0"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ConsumptionBudget?ref=main"
 
   subscription_acronym = "con"
   environment          = "prod"

@@ -8,8 +8,6 @@ Deploys KQL-based scheduled query alert rules (`azurerm_monitor_scheduled_query_
 - Corrected the description of `auto_mitigation_enabled`: false is stateless; true maintains state and enables automatic resolution. Its default remains false.
 - Existing alert keys, names, addresses, provider requirements and other defaults are unchanged. Omitted dimensions generate no blocks.
 
-The repository uses global releases and generates the release changelog from
-Conventional Commits in the [Release pipeline](../../pipelines/release.yml).
 These notes describe this module's changes for the next global release.
 
 ## Breaking changes (v0.2.47)
@@ -24,7 +22,7 @@ Callers relying on Microsoft-hosted Azure DevOps agents or other clients without
 
 ```hcl
 module "log_analytics_alerts" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/LogAnalyticsAlerts?ref=v0.2.47"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/LogAnalyticsAlerts?ref=main"
 
   # REQUIRED after v0.2.47 if using Microsoft-hosted ADO agents:
   ingestion_public_network_access_enabled = true
@@ -51,7 +49,7 @@ The `azapi` provider is required for custom table creation via the `Microsoft.Op
 
 ```hcl
 module "log_analytics_alerts" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/LogAnalyticsAlerts?ref=v0.2.47"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/LogAnalyticsAlerts?ref=main"
 
   subscription_acronym = "mgm"
   environment          = "prod"
@@ -119,7 +117,7 @@ inputs = {
 
 ```hcl
 module "log_analytics_alerts" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/LogAnalyticsAlerts?ref=v0.2.47"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/LogAnalyticsAlerts?ref=main"
 
   # ... naming / location / law_id / action_group_ids ...
 

@@ -41,7 +41,7 @@ The downstream consumer is now expected to wire the RG, its lock, and its role a
 
 ```hcl
 module "key_vault_stack" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/KeyVaultStack?ref=v0.2.2"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/KeyVaultStack?ref=main"
 
   subscription_acronym = "api"
   environment          = "prod"

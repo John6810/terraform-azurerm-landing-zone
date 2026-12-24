@@ -8,7 +8,7 @@ Creates one or more Azure Private Endpoints to securely connect PaaS services (K
 
 ```hcl
 module "private_endpoint" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/PrivateEndpoint?ref=PrivateEndpoint/v1.0.0"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/PrivateEndpoint?ref=main"
 
   location            = "germanywestcentral"
   resource_group_name = "rg-api-prod-gwc-aks"

@@ -8,7 +8,7 @@ Creates an Azure Monitor Action Group with email and Azure App push notification
 
 ```hcl
 module "action_group" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ActionGroup?ref=v0.2.45"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ActionGroup?ref=main"
 
   subscription_acronym = "mgm"
   environment          = "prod"

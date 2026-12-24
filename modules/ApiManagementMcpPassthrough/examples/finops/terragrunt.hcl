@@ -1,7 +1,7 @@
 # Contoso example. Replace the fictional Git URL with your own module repository.
 # All settings are nonsecret; no token is a Terraform input.
 terraform {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ApiManagementMcpPassthrough?ref=${get_env("MODULES_REF")}" # full published SHA
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ApiManagementMcpPassthrough?ref=${get_env("MODULES_REF", "main")}" # full published SHA
 }
 
 dependency "apim" {

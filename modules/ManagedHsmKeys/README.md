@@ -50,7 +50,7 @@ published full commit and retain the consumer's existing provider/backend setup:
 
 ```hcl
 terraform {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ManagedHsmKeys?ref=<FULL_COMMIT_SHA>"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ManagedHsmKeys?ref=main"
 }
 
 dependency "hsm" {

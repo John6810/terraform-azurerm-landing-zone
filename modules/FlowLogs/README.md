@@ -18,7 +18,7 @@ One `azurerm_network_watcher_flow_log` resource is created per entry in `var.vne
 
 ```hcl
 module "flow_logs" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/FlowLogs?ref=v0.2.56"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/FlowLogs?ref=main"
 
   subscription_acronym = "con"
   environment          = "nprd"

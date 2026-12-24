@@ -12,7 +12,7 @@ without changing the AVM composition, version, zone addresses or default links.
 
 ```hcl
 module "dns_rg" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ResourceGroup?ref=v0.2.9"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ResourceGroup?ref=main"
 
   subscription_acronym = "con"
   environment          = "prod"
@@ -23,7 +23,7 @@ module "dns_rg" {
 }
 
 module "private_dns_zones" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/PrivateDnsZones?ref=v0.2.9"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/PrivateDnsZones?ref=main"
 
   location             = "germanywestcentral"
   resource_group_name  = module.dns_rg.name

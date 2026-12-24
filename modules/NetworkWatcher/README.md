@@ -27,7 +27,7 @@ Apply **once** with this block present, then delete it. This tells Terraform: "t
 
 ```hcl
 module "network_watcher" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/NetworkWatcher?ref=v0.2.1"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/NetworkWatcher?ref=main"
 
   subscription_acronym = "con"
   environment          = "prod"

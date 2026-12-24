@@ -8,7 +8,7 @@ Deploys one or more **Windows session host VMs** for an AVD host pool. Each VM g
 
 ```hcl
 module "avd_sh" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/AvdSessionHost?ref=v0.2.32"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/AvdSessionHost?ref=main"
 
   subscription_acronym = "avd"
   environment          = "nprd"

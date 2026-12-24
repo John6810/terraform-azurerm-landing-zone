@@ -19,7 +19,7 @@ Grounded in Microsoft guidance ([Design a Log Analytics workspace architecture](
 
 ```hcl
 module "sentinel" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/SecuritySentinel?ref=v0.2.91"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/SecuritySentinel?ref=main"
 
   subscription_acronym = "sec"
   environment          = "prod"

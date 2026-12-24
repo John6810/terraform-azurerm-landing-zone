@@ -49,7 +49,7 @@ Built-in roles (name → what it grants): **Administrator** (security domain, ba
 
 ```hcl
 module "hsm" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ManagedHsm?ref=v0.3.0"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ManagedHsm?ref=main"
 
   subscription_acronym = "idt"
   environment          = "prod"

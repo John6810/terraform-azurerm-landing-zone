@@ -8,7 +8,7 @@ Assigns Azure RBAC roles to Entra ID groups (resolved by display name) and to ma
 
 ```hcl
 module "rbac_assignments" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/RbacAssignments?ref=v0.2.75"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/RbacAssignments?ref=main"
 
   group_assignments = {
     aks_cluster_admin = {

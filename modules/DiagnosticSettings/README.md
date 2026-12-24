@@ -8,7 +8,7 @@ Creates Azure Monitor Diagnostic Settings on multiple Azure resources, forwardin
 
 ```hcl
 module "diagnostic_settings" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/DiagnosticSettings?ref=v0.3.0"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/DiagnosticSettings?ref=main"
 
   diagnostic_settings = {
     vnet = {

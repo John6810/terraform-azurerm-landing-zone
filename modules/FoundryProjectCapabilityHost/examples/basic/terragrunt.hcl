@@ -1,6 +1,6 @@
 # Consumer-owned providers, backend and project. All example names are fictional.
 terraform {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/FoundryProjectCapabilityHost?ref=${get_env("MODULES_REF")}"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/FoundryProjectCapabilityHost?ref=${get_env("MODULES_REF", "main")}"
 }
 
 dependency "project" {

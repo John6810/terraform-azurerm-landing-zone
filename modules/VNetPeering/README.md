@@ -8,7 +8,7 @@ Creates Azure VNet peerings. Each entry in the map creates one peering direction
 
 ```hcl
 module "vnet_peering" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/VNetPeering?ref=v0.2.5"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/VNetPeering?ref=main"
 
   peerings = {
     "hub-to-spoke" = {

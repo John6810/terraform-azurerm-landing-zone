@@ -29,7 +29,7 @@ This follows the same tombstone approach used by NetworkWatcher v0.2.1, KeyVault
 
 ```hcl
 module "avd_app_group" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/AvdApplicationGroup?ref=v0.2.33"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/AvdApplicationGroup?ref=main"
 
   subscription_acronym = "avd"
   environment          = "nprd"

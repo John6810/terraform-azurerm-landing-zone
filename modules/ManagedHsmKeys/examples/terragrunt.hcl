@@ -1,7 +1,7 @@
 # Fictional example. Supply a published full SHA and the existing provider/backend
 # configuration from the consumer; this example does not create or activate a HSM.
 terraform {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ManagedHsmKeys?ref=<FULL_COMMIT_SHA>"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ManagedHsmKeys?ref=main"
 }
 
 dependency "hsm" {

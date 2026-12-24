@@ -10,7 +10,7 @@ state key and all access-policy/Origin settings.
 
 ```hcl
 terraform {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ApiManagementMcpPassthrough?ref=${get_env("MODULES_REF")}" # new full published SHA
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ApiManagementMcpPassthrough?ref=${get_env("MODULES_REF", "main")}" # new full published SHA
 }
 
 # Existing inputs remain, including api_management_id and access_policy.

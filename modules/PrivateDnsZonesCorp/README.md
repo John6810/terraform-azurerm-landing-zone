@@ -8,7 +8,7 @@ Deploys a configurable list of **corporate-internal Azure Private DNS zones** (e
 
 ```hcl
 module "corp_dns_rg" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/ResourceGroup?ref=v0.2.9"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/ResourceGroup?ref=main"
 
   subscription_acronym = "con"
   environment          = "nprd"
@@ -19,7 +19,7 @@ module "corp_dns_rg" {
 }
 
 module "corp_dns_zones" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/PrivateDnsZonesCorp?ref=v0.2.88"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/PrivateDnsZonesCorp?ref=main"
 
   resource_group_name = module.corp_dns_rg.name
 

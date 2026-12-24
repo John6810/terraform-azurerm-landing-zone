@@ -45,7 +45,7 @@ never destroyed or recreated. Requires Terraform ≥ 1.8 + azapi ≥ 2.1 (both s
 
 ```hcl
 module "security_center_subscription" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/SecurityCenterSubscription?ref=v0.3.0"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/SecurityCenterSubscription?ref=main"
 
   # Functional: this is the parent_id — the contact is created on THIS subscription.
   subscription_id = "00000000-0000-0000-0000-000000000000"

@@ -58,7 +58,7 @@ Note: Certificates already issued will remain valid until their original expiry 
 
 ```hcl
 module "tls_cert" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/TlsSelfSignedCert?ref=v0.2.70"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/TlsSelfSignedCert?ref=main"
 
   cert_name    = "lb-internal-mtls"
   key_vault_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-contoso-security/providers/Microsoft.KeyVault/vaults/kv-contoso-security"
@@ -78,7 +78,7 @@ module "tls_cert" {
 
 ```hcl
 module "tls_cert" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/TlsSelfSignedCert?ref=v0.2.70"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/TlsSelfSignedCert?ref=main"
 
   # cert_name is null → name computed as cert-{acr}-{env}-{region}-{workload}
   subscription_acronym = "aks"

@@ -32,7 +32,7 @@ Migration recipe for every subnet entry:
 
 ```hcl
 module "subnet" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/SubnetWithNsg?ref=v0.2.58"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/SubnetWithNsg?ref=main"
 
   virtual_network_id = "/subscriptions/.../virtualNetworks/vnet-api-prod-gwc-spoke"
 
@@ -57,7 +57,7 @@ module "subnet" {
 
 ```hcl
 module "subnet" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/SubnetWithNsg?ref=v0.2.58"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/SubnetWithNsg?ref=main"
 
   virtual_network_id = "/subscriptions/.../virtualNetworks/vnet-api-prod-gwc-spoke"
 
@@ -95,7 +95,7 @@ module "subnet" {
 
 ```hcl
 module "subnet" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/SubnetWithNsg?ref=v0.2.58"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/SubnetWithNsg?ref=main"
 
   virtual_network_id = "/subscriptions/.../virtualNetworks/vnet-api-prod-gwc-spoke"
 
@@ -118,7 +118,7 @@ module "subnet" {
 
 ```hcl
 module "subnet" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/SubnetWithNsg?ref=v0.2.58"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/SubnetWithNsg?ref=main"
 
   virtual_network_id = "/subscriptions/.../virtualNetworks/vnet-api-prod-gwc-spoke"
 

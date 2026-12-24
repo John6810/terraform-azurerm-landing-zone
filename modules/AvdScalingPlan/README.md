@@ -8,7 +8,7 @@ Deploys an AVD **Autoscale Plan** that controls session host VM lifecycle (start
 
 ```hcl
 module "avd_scaling" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/AvdScalingPlan?ref=v0.2.35"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/AvdScalingPlan?ref=main"
 
   subscription_acronym = "avd"
   environment          = "nprd"

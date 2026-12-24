@@ -8,7 +8,7 @@ Map-shape module dispatching Azure Policy assignments to one of three scopes (Ma
 
 ```hcl
 module "policy_assignments" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/PolicyAssignment?ref=v0.2.10"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/PolicyAssignment?ref=main"
 
   assignments = {
     "require-tag-environment" = {

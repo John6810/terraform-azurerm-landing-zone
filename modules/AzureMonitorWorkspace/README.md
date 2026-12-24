@@ -8,7 +8,7 @@ Creates an Azure Monitor Workspace (managed Prometheus metrics store) with an op
 
 ```hcl
 module "azure_monitor_workspace" {
-  source = "git::https://git.contoso.example/infra/terraform-azure-modules.git//modules/AzureMonitorWorkspace?ref=v0.2.41"
+  source = "git::https://github.com/John6810/terraform-azurerm-landing-zone.git//modules/AzureMonitorWorkspace?ref=main"
 
   subscription_acronym = "mgm"
   environment          = "prod"
