@@ -1,5 +1,7 @@
 # Azure landing zones with Terraform
 
+Reusable Terraform modules for Azure landing zones, covering networking, identity, governance and observability.
+
 <!-- published-module-quickstart -->
 ## Use a Terraform module
 
@@ -23,9 +25,7 @@ output "name_segments" {
 Run `terraform init -backend=false` and `terraform validate`. This example can be validated without Azure credentials. For repeatable builds, replace `main` with the full commit SHA from [the public history](https://github.com/John6810/terraform-azurerm-landing-zone/commits/main/).
 <!-- end-published-module-quickstart -->
 
-This repository is a reading guide to my work on Azure infrastructure. The deployment code and environment configurations are private.
-
-## Start with the engineering decisions
+## Engineering notes
 
 1. **[Building the first landing zone](https://jonathan-aerts.dev/blog/azure-landing-zone)** covers network design, naming conventions and module interfaces.
 2. **[Deploying a second landing zone](https://jonathan-aerts.dev/blog/second-landing-zone-real-test)** shows which parts of the design we could reuse and where we kept separate configuration.
