@@ -68,12 +68,17 @@ variable "workload" {
 
 variable "computer_name_prefix" {
   type        = string
-  description = "Windows computer name prefix (≤ 13 chars; 2 digits appended → 15 total NetBIOS max). Lowercase alphanumeric. Defaults to '{workload}{env}'."
+  description = "Explicit Windows hostname prefix. Use up to 13 lowercase alphanumeric characters, or 12 for a pool of 100 VMs. The instance number is appended."
   default     = null
 
   validation {
     condition     = var.computer_name_prefix == null || can(regex("^[a-z][a-z0-9]{0,12}$", var.computer_name_prefix))
     error_message = "computer_name_prefix must be 1-13 lowercase alphanumeric chars (starts with a letter)."
+  }
+
+  validation {
+    condition     = var.computer_name_prefix == null ? true : var.vm_count <= 99 || length(var.computer_name_prefix) <= 12
+    error_message = "Use a computer_name_prefix of at most 12 characters for a pool with VM 100."
   }
 }
 

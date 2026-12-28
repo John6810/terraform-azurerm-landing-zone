@@ -169,11 +169,11 @@
  ],
  "modules/AlzArchitecture/README.md": [
   "100644",
-  "c2a509a6dcae44cd73a54122ea72feb72e906c9c"
+  "d565cec40010e125e6901213b03969100cf7a07c"
  ],
  "modules/AlzArchitecture/main.tf": [
   "100644",
-  "e260e1e27e155fb1edfd51c9552cf4547d074f99"
+  "4e285c2bc08e2683523ee71e94e4561cb9931d37"
  ],
  "modules/AlzArchitecture/output.tf": [
   "100644",
@@ -185,7 +185,7 @@
  ],
  "modules/AlzArchitecture/tests/basic.tftest.hcl": [
   "100644",
-  "3dc44f7fe52bf1580d6976397e2b0669fd4bc892"
+  "f7f21930ba99155f35f246f25c26b2fd5b64cfe2"
  ],
  "modules/AlzArchitecture/tests/fixtures/platform-key-vault-inputs.json": [
   "100644",
@@ -205,7 +205,7 @@
  ],
  "modules/AlzArchitecture/variables.tf": [
   "100644",
-  "3d84a775ea4fcf91d9a55ba6a5aa0dfcf4fd0d58"
+  "edbdfdbb58a172c727a78c06b99308e8b42992ee"
  ],
  "modules/AlzArchitecture/version.tf": [
   "100644",
@@ -3145,11 +3145,11 @@
  ],
  "modules/Vm-Windows/README.md": [
   "100644",
-  "2bd46216bd167c01be2717810a880e501b01fe57"
+  "accdb2d3cb108aa0638be75eb6520fc505948a94"
  ],
  "modules/Vm-Windows/main.tf": [
   "100644",
-  "2b97b51fe212588b1079a452e0225a552bca1df5"
+  "b19f5ed28783416ba54bd2498d5243ce7a2ba1cc"
  ],
  "modules/Vm-Windows/output.tf": [
   "100644",
@@ -3157,11 +3157,15 @@
  ],
  "modules/Vm-Windows/tests/basic.tftest.hcl": [
   "100644",
-  "a7ac02a4d98ec88b3e21fbd6c7b5afee63b99e34"
+  "2537b61e220443b8022513f84d01023ae4247a31"
+ ],
+ "modules/Vm-Windows/tests/computer_names.tftest.hcl": [
+  "100644",
+  "76a4b158eb40e4fce3c87f3838b9cb807b9cebd4"
  ],
  "modules/Vm-Windows/variables.tf": [
   "100644",
-  "9b422649cc7b5054296e35645b1ccd5dc6ff6f93"
+  "27337dfa2b1978b5c9101a4865be0860540c337f"
  ],
  "modules/Vm-Windows/version.tf": [
   "100644",

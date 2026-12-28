@@ -90,7 +90,11 @@ inputs = {
 | NIC         | `nic-{...}-{NN}`                                                     |
 | OS Disk     | `osdisk-vm-{...}-{NN}`                                               |
 | Data Disk   | `disk-vm-{...}-{NN}-{disk_key}`                                      |
-| Computer    | `{computer_name_prefix or workload+env}{NN}` — max 15 NetBIOS chars  |
+| Computer    | `{workload}{environment}{index}` by default, up to 15 characters |
+
+The instance index runs from `01` to `100`. When a convention-based hostname would exceed 15 characters, the module keeps the beginning of the workload, appends the first six hex characters of the SHA-256 digest of `{workload}{environment}`, then appends the environment and full index. For example, `accounting` in `prod` gives `acc9afdc3prod01`. The length budget is calculated per VM, so growing a pool from 99 to 100 preserves the first 99 hostnames.
+
+Set `computer_name_prefix` to choose an exact prefix, up to 13 characters for pools of 1–99 VMs or 12 characters for a pool of 100. Choose distinct prefixes for pools that need guaranteed uniqueness in a shared domain. With the explicit VM base `name` and no hostname override, the module removes hyphens and uses the first 12 characters before appending the index. Changing a deployed VM's hostname requires replacement. [AzureRM Windows VM documentation](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/resources/windows_virtual_machine#computer_name-1)
 
 ## Required Inputs
 

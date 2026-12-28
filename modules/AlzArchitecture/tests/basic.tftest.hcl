@@ -39,10 +39,6 @@ variables {
   dcr_change_tracking_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-mgm-prod-gwc-management/providers/Microsoft.Insights/dataCollectionRules/dcr-mgm-prod-gwc-01-changetracking"
   dcr_defender_sql_id    = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-mgm-prod-gwc-management/providers/Microsoft.Insights/dataCollectionRules/dcr-mgm-prod-gwc-01-defendersql"
 
-  # coalesce(null, "") returns an evaluation error. This happy-path fixture
-  # supplies a value; it does not demonstrate that the default-null path works.
-  private_dns_zone_resource_group_name = "rg-dns-prod-gwc-privatedns"
-
   subscription_placement = {
     management = {
       subscription_id       = "00000000-0000-0000-0000-000000000001"
@@ -64,6 +60,45 @@ run "happy_minimal" {
   assert {
     condition     = var.architecture_name == "core"
     error_message = "architecture_name must default to 'core'."
+  }
+
+  assert {
+    condition     = !contains(keys(local.policy_default_values), "private_dns_zone_subscription_id") && !contains(keys(local.policy_default_values), "private_dns_zone_resource_group_name")
+    error_message = "Omitting the DNS resource group must leave both shared scope parameters to the ALZ assignment."
+  }
+}
+
+run "private_dns_scope_null" {
+  command = plan
+  variables { private_dns_zone_resource_group_name = null }
+
+  assert {
+    condition     = !contains(keys(local.policy_default_values), "private_dns_zone_subscription_id") && !contains(keys(local.policy_default_values), "private_dns_zone_resource_group_name")
+    error_message = "A null DNS resource group must omit both shared scope parameters."
+  }
+}
+
+run "private_dns_scope_empty" {
+  command = plan
+  variables { private_dns_zone_resource_group_name = "" }
+
+  assert {
+    condition     = !contains(keys(local.policy_default_values), "private_dns_zone_subscription_id") && !contains(keys(local.policy_default_values), "private_dns_zone_resource_group_name")
+    error_message = "An empty DNS resource group must omit both shared scope parameters."
+  }
+}
+
+run "private_dns_scope_configured" {
+  command = plan
+  variables { private_dns_zone_resource_group_name = "rg-example-dns" }
+
+  assert {
+    condition = (
+      local.policy_default_values.private_dns_zone_resource_group_name == jsonencode({ value = "rg-example-dns" }) &&
+      local.policy_default_values.private_dns_zone_subscription_id == jsonencode({ value = var.connectivity_subscription_id }) &&
+      local.policy_default_values.private_dns_zone_region == jsonencode({ value = var.location })
+    )
+    error_message = "The AVM must receive the configured DNS resource group, connectivity subscription and region as ALZ policy parameters."
   }
 }
 

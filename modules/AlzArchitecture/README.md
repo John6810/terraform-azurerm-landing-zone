@@ -156,7 +156,7 @@ and run `terraform init -upgrade` in that root. Review the provider selections i
 | backup_exclusion_tags | Tags to exclude from VM Backup policy | `list(string)` | `["NoBackup"]` | No |
 | vmss_policy_not_scopes | Resource IDs excluded (notScopes) from Deploy-VMSS-Monitoring / Deploy-VMSS-ChangeTrack at mg-lz (e.g. AKS node RGs). Default `[]` = no exclusion (non-breaking). | `list(string)` | `[]` | No |
 | aks_allowed_container_images_regex | Regex for the MCSB `ensureAllowedContainerImagesInKubernetesCluster` rule (Deploy-ASC-Monitoring @ mg-lzr). Overrides the inert ALZ default `^(.+){0}$`. Default = MCR + any `*.azurecr.io`. Effect stays **Audit** (not set here). See note below. | `string` | `^(mcr\.microsoft\.com\|[a-z0-9]+\.azurecr\.io)/.*$` | No |
-| private_dns_zone_resource_group_name | Resource group for private DNS zones | `string` | `""` | No |
+| private_dns_zone_resource_group_name | Shared private DNS zone resource group in the connectivity subscription | `string` | `null` | No |
 
 ## Outputs
 
@@ -180,12 +180,13 @@ The [fixture](tests/basic.tftest.hcl) uses a bare management-group identifier fo
 `management_root_id`, forwarded as `parent_resource_id`, and explicitly mocks
 `alz`, `azapi` and `azurerm`. Recheck child providers/aliases when dependencies change.
 
-**Current input limitation:** `private_dns_zone_resource_group_name` is evaluated
-through `coalesce(var.private_dns_zone_resource_group_name, "")` in `main.tf`.
-If its value is null or empty, that expression has no usable argument and raises
-an evaluation error. The happy-path fixture supplies a nonempty value; it does
-not prove the default-null path is supported. This documentation update does not
-change that implementation. See the [test reference](../../docs/agent-knowledge/terraform-tests.md).
+For `Deploy-Private-DNS-Zones`, set `private_dns_zone_resource_group_name` to the existing
+group that hosts the zones in `connectivity_subscription_id`. If the name is omitted,
+`null` or `""`, the wrapper leaves both DNS scope parameters to the selected ALZ
+assignment. With the initiative defaults, each policy then uses its individual zone ID.
+The standard assignment contains example IDs. Before enabling remediation, supply a
+shared DNS group or configure valid individual zone IDs in the selected library.
+[Upstream DNS policy assignment](https://github.com/Azure/Azure-Landing-Zones-Library/blob/ce9abc99856ff46a535e503f3c116c922a11d6ae/platform/alz/policy_assignments/Deploy-Private-DNS-Zones.alz_policy_assignment.json)
 
 ## Verification and changelog
 
@@ -198,7 +199,8 @@ terraform validate
 terraform test
 ```
 
-The existing eight tests are retained. Seven additional mock-plan tests cover
+The DNS mock plans cover omitted, null, empty and configured resource groups.
+Seven Key Vault mock-plan tests cover
 omitted/null compatibility, 30 and another positive integer, rejected zero,
 negative and fractional inputs, and exact preservation of all other scopes and
 mg-plat parameters. `tests/fixtures/policy-assignments-baseline.json` captures the

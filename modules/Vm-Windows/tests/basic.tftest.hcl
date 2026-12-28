@@ -188,6 +188,11 @@ run "name_escape_hatch" {
     condition     = output.vm_names["01"] == "vm-custom-name-01"
     error_message = "Escape-hatch name must produce 'vm-custom-name-01'."
   }
+
+  assert {
+    condition     = azurerm_windows_virtual_machine.this["01"].computer_name == "vmcustomname01"
+    error_message = "The explicit VM base name must retain its existing derived hostname."
+  }
 }
 
 ###############################################################

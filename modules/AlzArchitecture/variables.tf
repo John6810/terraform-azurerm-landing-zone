@@ -303,7 +303,7 @@ variable "private_dns_zone_resource_group_name" {
   type        = string
   default     = null
   nullable    = true
-  description = "Resource group for private DNS zones. Null means no specific RG is required by the DINE policy (distinct from empty string)."
+  description = "Shared private DNS zone resource group in the connectivity subscription. Omit or set to null or an empty string to inherit the DNS scope from the selected ALZ assignment."
 }
 
 ###############################################################

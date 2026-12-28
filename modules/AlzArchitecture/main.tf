@@ -28,9 +28,17 @@ module "alz_architecture" {
 
   # ── Policy Assignments Modifications ────────────────────────
   policy_assignments_to_modify = local.policy_assignments_to_modify
+  policy_default_values        = local.policy_default_values
+}
 
-  # ── Policy Default Values ───────────────────────────────────
-  policy_default_values = {
+locals {
+  # The initiative builds shared zone IDs whenever the DNS subscription is set.
+  private_dns_zone_scope = var.private_dns_zone_resource_group_name == null || var.private_dns_zone_resource_group_name == "" ? {} : {
+    private_dns_zone_subscription_id     = jsonencode({ value = var.connectivity_subscription_id })
+    private_dns_zone_resource_group_name = jsonencode({ value = var.private_dns_zone_resource_group_name })
+  }
+
+  policy_default_values = merge(local.private_dns_zone_scope, {
     amba_alz_management_subscription_id            = jsonencode({ value = var.management_subscription_id })
     amba_alz_resource_group_location               = jsonencode({ value = var.location })
     amba_alz_resource_group_name                   = jsonencode({ value = var.amba_resource_group_name })
@@ -65,8 +73,6 @@ module "alz_architecture" {
     # unlike default_location (undeclared → provider hard-fails, see #10884).
     resource_group_name_mdfc                  = jsonencode({ value = var.mdfc_export_resource_group_name })
     resource_group_name_service_health_alerts = jsonencode({ value = var.service_health_resource_group_name })
-    private_dns_zone_subscription_id          = jsonencode({ value = var.connectivity_subscription_id })
     private_dns_zone_region                   = jsonencode({ value = var.location })
-    private_dns_zone_resource_group_name      = jsonencode({ value = coalesce(var.private_dns_zone_resource_group_name, "") })
-  }
+  })
 }

@@ -34,26 +34,36 @@ locals {
     : module.naming["this"].result.network_interface.name
   )
 
-  # Computer name: use explicit prefix if provided, else derive from convention segments
-  # or from the VM base name when escape hatch is active (strip "vm-" prefix, max 12 chars).
-  computer_name = (
+  computer_name_prefix = (
     var.computer_name_prefix != null
     ? var.computer_name_prefix
     : (
       var.name != null
       ? substr(replace(var.name, "-", ""), 0, 12)
-      : "${coalesce(var.workload, "vm")}${coalesce(var.environment, "")}"
+      : "${var.workload}${var.environment}"
     )
   )
 
+  vm_suffixes = [for i in range(var.vm_count) : format("%02d", i + 1)]
+
   vms = {
-    for i in range(var.vm_count) : format("%02d", i + 1) => {
-      index         = i
-      suffix        = format("%02d", i + 1)
-      vm_name       = "${local.vm_base_name}-${format("%02d", i + 1)}"
-      computer_name = "${local.computer_name}${format("%02d", i + 1)}"
-      nic_name      = "${local.nic_base_name}-${format("%02d", i + 1)}"
-      zone          = length(var.availability_zones) > 0 ? element(var.availability_zones, i) : null
+    for i, suffix in local.vm_suffixes : suffix => {
+      index   = i
+      suffix  = suffix
+      vm_name = "${local.vm_base_name}-${suffix}"
+      # Shorten only overflowing convention names. Keep the environment and full instance suffix.
+      computer_name = (
+        var.computer_name_prefix != null || length(local.computer_name_prefix) + length(suffix) <= 15
+        ? "${local.computer_name_prefix}${suffix}"
+        : join("", [
+          substr(var.workload, 0, 15 - length(suffix) - length(var.environment) - 6),
+          substr(sha256(local.computer_name_prefix), 0, 6),
+          var.environment,
+          suffix,
+        ])
+      )
+      nic_name = "${local.nic_base_name}-${suffix}"
+      zone     = length(var.availability_zones) > 0 ? element(var.availability_zones, i) : null
     }
   }
 
