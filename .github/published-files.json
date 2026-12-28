@@ -169,11 +169,11 @@
  ],
  "modules/AlzArchitecture/README.md": [
   "100644",
-  "949b608f68dc7d689db6bf798f37a2db8b278876"
+  "c2a509a6dcae44cd73a54122ea72feb72e906c9c"
  ],
  "modules/AlzArchitecture/main.tf": [
   "100644",
-  "e1b8d318313b54cc89eb420cb38e441146957c05"
+  "e260e1e27e155fb1edfd51c9552cf4547d074f99"
  ],
  "modules/AlzArchitecture/output.tf": [
   "100644",

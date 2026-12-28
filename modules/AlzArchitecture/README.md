@@ -59,7 +59,11 @@ inputs = {
 
 ## AVM module version note
 
-The wrapper pins `Azure/avm-ptn-alz/azurerm` at `0.24.0`. When upgrading from `0.21.0`, review the consumer plan for management group hierarchy, subscription placement, policy assignments and RBAC. With telemetry enabled (the existing default), the AVM forgets the previous telemetry records and creates an empty ARM deployment at subscription scope. The deployment identity needs permission to manage `Microsoft.Resources/deployments` there. Set `enable_telemetry = false` to opt out.
+[main.tf](./main.tf) pins the version of `Azure/avm-ptn-alz/azurerm` used by this wrapper.
+
+When upgrading from `0.24.0` to `0.24.1`, check the planned role assignments if your architecture uses VM scale set policy definition `516187d4-ef64-4a1b-ad6b-a7348502976c`. The AVM now applies its permission override to `userAssignedIdentityResourceId`. Management group resource provider registration is optional and this wrapper uses the empty default. [Upstream patch](https://github.com/Azure/terraform-azurerm-avm-ptn-alz/compare/v0.24.0...v0.24.1)
+
+When upgrading from `0.21.0`, review the consumer plan for management group hierarchy, subscription placement, policy assignments and RBAC. With telemetry enabled (the existing default), the AVM forgets the previous telemetry records and creates an empty ARM deployment at subscription scope. The deployment identity needs permission to manage `Microsoft.Resources/deployments` there. Set `enable_telemetry = false` to opt out.
 
 The AVM requires AzAPI `>= 2.12.0, < 3.0.0`. If the consumer locks an older version, run `terraform init -upgrade` and review the root lockfile. The upstream Interfaces module now retains a previously generated role assignment UUID when switching away from random naming and back. OpenTofu users now resolve the same constraints as Terraform. [Upstream changes from 0.21.0 to 0.24.0](https://github.com/Azure/terraform-azurerm-avm-ptn-alz/compare/v0.21.0...v0.24.0)
 

@@ -8,7 +8,7 @@
 
 module "alz_architecture" {
   source             = "Azure/avm-ptn-alz/azurerm"
-  version            = "0.24.0"
+  version            = "0.24.1"
   enable_telemetry   = var.enable_telemetry
   architecture_name  = var.architecture_name
   parent_resource_id = var.management_root_id
